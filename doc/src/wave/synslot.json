@@ -1,0 +1,39 @@
+{
+ "signal": [
+  {
+   "name": "phase",
+   "wave": "3....4...3....4...",
+   "data": [
+    "matrix L (1 024)",
+    "window L (512)",
+    "matrix R (1 024)",
+    "window R (512)"
+   ]
+  },
+  {
+   "name": "C[m] write",
+   "wave": "0.1.0....0.1.0...."
+  },
+  {
+   "name": "pcm_l valid",
+   "wave": "0....1..0........."
+  },
+  {
+   "name": "staging[j]",
+   "wave": "x....5...........x",
+   "data": [
+    "L[0..31] held"
+   ]
+  },
+  {
+   "name": "pcm push (L, R)",
+   "wave": "0.............1..0"
+  }
+ ],
+ "config": {
+  "hscale": 1.1
+ },
+ "head": {
+  "text": "one time slot, not to scale: 2 \u00d7 (1 024 + 512) MAC; left samples wait in a 32-entry staging RAM, the right channel pushes pairs"
+ }
+}

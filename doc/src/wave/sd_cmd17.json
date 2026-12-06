@@ -1,0 +1,40 @@
+{
+ "signal": [
+  {
+   "name": "CS",
+   "wave": "10................|.1"
+  },
+  {
+   "name": "MOSI",
+   "wave": "x3.....=..........|x.",
+   "data": [
+    "CMD17 0x51, ARG, CRC",
+    "0xFF \u2026"
+   ]
+  },
+  {
+   "name": "MISO",
+   "wave": "z.......=..4..5...|6z",
+   "data": [
+    "0xFF",
+    "R1 0x00",
+    "token 0xFE",
+    "CRC16"
+   ]
+  },
+  {
+   "name": "buffer we",
+   "wave": "0.............1...|0."
+  },
+  {
+   "name": "STATUS.BUSY",
+   "wave": "01................|0."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "block read: command, R1, wait for the 0xFE token, 512 bytes into the sector buffer, CRC16 check"
+ }
+}

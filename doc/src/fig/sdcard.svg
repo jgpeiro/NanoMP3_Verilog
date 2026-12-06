@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220">
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+<rect x="10.0" y="40.0" width="120.0" height="70.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="70.0" y="59.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">registers</text>
+<text x="70.0" y="71.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">CTRL, DIV, CS</text>
+<text x="70.0" y="80.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">DATA (byte)</text>
+<text x="70.0" y="88.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">CMD, ARG, RESP</text>
+<text x="70.0" y="97.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">STATUS</text>
+<rect x="160.0" y="30.0" width="150.0" height="90.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="235.0" y="59.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">command engine</text>
+<text x="235.0" y="71.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">48-bit frame + CRC7</text>
+<text x="235.0" y="80.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">wait R1 (≤ 8 bytes)</text>
+<text x="235.0" y="88.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">R3/R7: + 4 bytes</text>
+<text x="235.0" y="97.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">busy wait on MISO</text>
+<rect x="340.0" y="30.0" width="150.0" height="90.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="415.0" y="59.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">block engine</text>
+<text x="415.0" y="71.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">wait token 0xFE</text>
+<text x="415.0" y="80.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">512 data bytes</text>
+<text x="415.0" y="88.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">CRC16 check</text>
+<text x="415.0" y="97.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">timeout 100 ms</text>
+<rect x="520.0" y="30.0" width="100.0" height="90.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="570.0" y="59.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">SPI shifter</text>
+<text x="570.0" y="71.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">mode 0</text>
+<text x="570.0" y="80.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">SCK = clk/(2·(DIV+1))</text>
+<text x="570.0" y="88.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">397 kHz init</text>
+<text x="570.0" y="97.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">13.5 MHz run</text>
+<rect x="650.0" y="30.0" width="100.0" height="90.0" rx="3" fill="#d6f0f1" stroke="#4fb3b8" stroke-width="1.1"/>
+<text x="700.0" y="59.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#165b5e" text-anchor="middle">TF card</text>
+<text x="700.0" y="71.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">83 SCK</text>
+<text x="700.0" y="80.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">82 MOSI (CMD)</text>
+<text x="700.0" y="88.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">84 MISO (DAT0)</text>
+<text x="700.0" y="97.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">81 CS (DAT3)</text>
+<rect x="340.0" y="140.0" width="150.0" height="60.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="415.0" y="158.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">sector buffer</text>
+<text x="415.0" y="170.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">512 B (+ 3 spare)</text>
+<text x="415.0" y="179.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">CPU reads 32-bit words</text>
+<text x="415.0" y="187.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">from 0x2200_0400</text>
+<path d="M130.0,75.0 L160.0,75.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<path d="M310.0,75.0 L340.0,75.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<path d="M490.0,75.0 L520.0,75.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<path d="M620.0,75.0 L650.0,75.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<path d="M415.0,120.0 L415.0,140.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="10.0" y="140.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="700" fill="#333" text-anchor="start">one sector read (CMD17):</text>
+<text x="10.0" y="152.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">CMD 8 + R1 1–8 + token ≤ ~100 +</text>
+<text x="10.0" y="164.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">512 + 2 CRC bytes ≈ 530 bytes</text>
+<text x="10.0" y="176.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">= 4 240 SCK at 13.5 MHz ≈ 0.31 ms</text>
+<text x="10.0" y="188.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">128 kbit/s needs 31 sectors/s: 1 %</text>
+</svg>

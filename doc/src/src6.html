@@ -1,0 +1,134 @@
+<div class="main">
+<h1 id="sdram">SDRAM Controller</h1>
+<p>The 8 MB SDRAM in the FPGA package holds the framebuffers, the GUI assets, the file read-ahead buffer, the directory cache and the firmware heap ([[f_sdram_map]]). Its controller serves three ports and refreshes the memory; it runs on <code>clk_sys</code>, and the SDRAM clock is the rPLL's phase-shifted CLKOUTP.</p>
+<fig id="f_sdram_map" src="fig/sdram_map.svg">SDRAM map (CPU addresses 0x1000_0000 + offset).</fig>
+
+<h2 id="sdramgeo">Geometry and commands</h2>
+<p>The device is 2M × 32: four banks of 2 048 rows of 256 columns, so a row is 1 KB. The controller maps CPU byte addresses as bank = addr[11:10], row = addr[22:12], column = addr[9:2] ([[f_sdram]]). A framebuffer line, 480 pixels of 16 bits in a 1 KB stride, is exactly one row, and consecutive lines fall into different banks. The controller uses burst length 1 with one READ or WRITE command per clock, which gives arbitrary burst lengths within a row with a simple state machine. At 54 MHz the timing is CAS latency 2, tRCD 2, tRP 2, tWR 2, tRC 4 clocks, and an auto-refresh every 7.8 µs (421 clocks), conservative for 4 096 refreshes per 64 ms.</p>
+<fig id="f_sdram" src="fig/sdram.svg">SDRAM controller: three ports and the refresh timer, the arbiter, the command engine and the address mapping.</fig>
+
+<h2 id="sdramarb">Ports and arbitration</h2>
+<p>The arbiter grants whole bursts. <b>P0, display line fetch</b>, has the highest priority and a deadline: line y + 1 must be in the line buffer before line y ends. A line is ACT, 240 READs, PRE: about 246 clocks of the 3 150 a line lasts ([[f_w_sdram_rd]]), 7.8 % of the SDRAM's time. <b>P1, blitter</b>, works in bursts of up to one row and is preempted between rows. <b>P2, CPU</b>, has single-word accesses with a one-word posted write buffer: a write is acknowledged when it enters the buffer, a read waits 6–14 clocks depending on what the arbiter is doing ([[f_w_sdram_wr]]). Refresh is issued between bursts when due and forced after a second interval.</p>
+<fig id="f_w_sdram_rd" src="fig/w_sdram_rd.svg">A display line fetch: 240 reads in one row.</fig>
+<fig id="f_w_sdram_wr" src="fig/w_sdram_wr.svg">A CPU write with byte mask, then a refresh.</fig>
+<p>Worst-case load: line fetch 7.8 %, refresh 1.4 %, the blitter redrawing a quarter of the screen in every frame (≈ 17 000 of the 900 000 clocks of a frame, 1.9 %), the CPU's buffers (the file stream at 40 KB/s is less than 0.1 %). The SDRAM is never the bottleneck; its role is capacity.</p>
+
+<h1 id="disp">Display Subsystem</h1>
+<p>The display controller (DISP, 0x2400_0000) generates the LCD timing and composes four layers per pixel ([[f_display]]): <b>L0</b>, an RGB565 framebuffer in SDRAM for everything static or rarely changing, drawn with the blitter; <b>L1</b>, the spectrum visualizer; <b>L2</b>, a character layer for all dynamic text; <b>L3</b>, a 32 × 32 sprite for pop-ups. The CPU never redraws the screen per frame: it changes a few text cells, moves the progress bar with two FILL commands and lets the hardware animate the bars.</p>
+<fig id="f_display" src="fig/display.svg">Display subsystem: timing, line fetch, the four layers and the compositor.</fig>
+
+<h2 id="lcdtiming">LCD timing</h2>
+<p>The timing generator counts pixel enables (one in six clocks) into a horizontal counter of 525 and a vertical counter of 286 ([[f_w_lcd_line]], [[f_w_lcd_frame]]). HS, VS and DE are registered and aligned with the RGB outputs. At the start of the vertical blank the controller latches FB_BASE (double buffering without tearing), the visualizer updates its bars, and IRQ 6 tells the firmware that a new frame starts.</p>
+<fig id="f_w_lcd_line" src="fig/w_lcd_line.svg">One LCD line.</fig>
+<fig id="f_w_lcd_frame" src="fig/w_lcd_frame.svg">One LCD frame and the events at its vertical blank.</fig>
+
+<h2 id="fb">Framebuffer and line fetch</h2>
+<p>The framebuffer is 512 × 272 words of 16 bits with a 1 KB stride, of which 480 columns are shown; two of them (FB0, FB1) allow drawing off-screen. During line y the fetch unit requests line y + 1 from the SDRAM (port P0) into the free half of a ping-pong line buffer (one BSRAM, 2 × 512 × 16). The compositor reads the other half. Because the fetch takes 246 of 3 150 clocks, a delayed grant (a blitter row in progress, a refresh) never risks the deadline.</p>
+
+<h2 id="textlayer">Text layer</h2>
+<p>The text layer covers the screen with 60 × 17 cells of 8 × 16 pixels. A cell is 16 bits ([[f_r_cell]]): a glyph code and two 4-bit palette indices; background index 0 is transparent, so text floats over the framebuffer. The palette has 16 entries of RGB565 plus a blend bit: a background with the blend bit is mixed 50 % with the layers below ((a &gt;&gt; 1 &amp; 0x7BEF) + (b &gt;&gt; 1 &amp; 0x7BEF)), which gives the translucent highlight bars of the GUI for free.</p>
+<fig id="f_r_cell" src="fig/r_cell.svg">A text cell.</fig>
+<p>The font ROM has 256 glyphs of 8 × 16 (4 KB, two blocks, writable by the CPU): ASCII and Latin-1 letters, box drawing, and in codes 0x01–0x1F the player's icons (play, pause, stop, next, previous, folder, note, speaker, SD card, repeat, shuffle, battery-style level segments). For each cell the layer reads the next cell and its glyph row during the last pixels of the current cell ([[f_w_text]]). Every text row has a scroll register {SPLIT, OFFSET}: columns from SPLIT to 59 show the row shifted left by OFFSET pixels, wrapping within that span. The firmware increments OFFSET every other frame for titles longer than their field, which gives a smooth marquee without rewriting cells.</p>
+<fig id="f_w_text" src="fig/w_text.svg">Text layer timing for one cell boundary.</fig>
+
+<h2 id="vislayer">Visualizer layer</h2>
+<p>The visualizer draws up to 32 vertical bars in a rectangle ([[f_vis]]). Its input is the 32 bins that L3D latches at every COMMIT. Once per frame, during the vertical blank, it converts each bin to a level (8 · log2 with a 3-bit mantissa from a small table, minus an offset, clamped to 0 … 63) and updates two 6-bit registers per bar: the bar height follows a rising level at once and falls by DECAY per frame; the peak cap is held HOLD frames and then falls by PDECAY. At pixel time a divider-free counter finds the bar under x, and a comparison of y with the height decides between a gradient colour from a 64-entry table and transparency. The SEGMENT option darkens every fourth row for an LED-meter look. The whole layer is a few hundred LUTs and gives the GUI its liveliest element at zero CPU cost.</p>
+<fig id="f_vis" src="fig/vis.svg">The visualizer layer.</fig>
+
+<h2 id="sprite">Sprite</h2>
+<p><i>Not in version 1.0: the sprite layer was removed to fit the device, and the volume pop-up is drawn in the text layer ([[a_asbuilt]]).</i> L3 is one 32 × 32 sprite with 2 bits per pixel (transparent and three colours from the palette), fetched from SDRAM at the vertical blank into distributed RAM. The GUI uses it for pop-ups that must appear over everything without disturbing the framebuffer: the volume indicator while the encoder turns, the seek position, a "card removed" warning.</p>
+
+<h2 id="blitter">Blitter</h2>
+<p>The blitter draws into the framebuffer through SDRAM port P1. The CPU writes the parameters and then BLT_CMD; BLT_STATUS.BUSY falls when the operation ends, and a second command can be queued while the first runs. Four operations cover the GUI:</p>
+<ul>
+<li><b>FILL</b> (dst, w, h, c0): rectangles, the progress bar, clearing.</li>
+<li><b>GRAD</b> (dst, w, h, c0, c1): a vertical gradient, interpolated per row with a DDA per colour channel; backgrounds, the cover-art panel, buttons.</li>
+<li><b>COPY</b> (src, dst, w, h, colour key): icons and bitmaps from the ASSETS area, optionally with a transparent key colour.</li>
+<li><b>EXPAND</b> (src, dst, w, h, c0, c1, transparent): 1-bit-per-pixel images to two colours, for the large clock digits (16 × 32) and the small proportional font used for labels.</li>
+</ul>
+<p>A FILL writes one row per burst ([[f_w_blit]]); a full-screen FILL takes 272 rows × ≈ 246 clocks, about 1.2 ms; a 16 × 32 digit with EXPAND about 15 µs.</p>
+<fig id="f_w_blit" src="fig/w_blit.svg">A blitter FILL: one row per SDRAM burst.</fig>
+
+<h2 id="dispregs">Registers</h2>
+<tab id="t_dispregs" cap="DISP registers (base 0x2400_0000)">
+<table>
+<tr><th style="width:15%">Offset</th><th style="width:16%">Name</th><th>Info</th></tr>
+<tr><td>0x000</td><td>CTRL</td><td>[0] enable, [4:1] layer enables L0–L3, [5] VIS segment mask, [6] test pattern</td></tr>
+<tr><td>0x004</td><td>FB_BASE</td><td>SDRAM byte address of the displayed framebuffer, latched at the vertical blank</td></tr>
+<tr><td>0x008</td><td>STATUS</td><td>[8:0] current line, [9] vertical blank, [31:16] frame counter</td></tr>
+<tr><td>0x00C</td><td>IRQ</td><td>[0] vertical sync (W1C), [8] enable</td></tr>
+<tr><td>0x040–0x080</td><td>ROW_SCROLL[17]</td><td>[5:0] SPLIT column, [24:16] OFFSET in pixels</td></tr>
+<tr><td>0x100–0x13C</td><td>PALETTE[16]</td><td>[15:0] RGB565, [16] blend</td></tr>
+<tr><td>0x180–0x1A4</td><td>VIS_*</td><td>X0, Y0, W, H; N, BW, GAP; DECAY, PDECAY, HOLD; OFFSET, GAIN; PEAKC</td></tr>
+<tr><td>0x200–0x2FC</td><td>GRAD[64]</td><td>visualizer gradient, RGB565 per row band</td></tr>
+<tr><td>0x300–0x37C</td><td>VIS_IN[32]</td><td>last bins from L3D (readable, writable for tests)</td></tr>
+<tr><td>0x380–0x38C</td><td>SPR_*</td><td>X, Y, SDRAM address, enable</td></tr>
+<tr><td>0x400–0x41C</td><td>BLT_*</td><td>CMD (op, flags, go), DST, SRC, W/H, C0, C1, STRIDE, STATUS</td></tr>
+<tr><td>0x1000–0x1FEF</td><td>TEXT</td><td>1 020 cells, one per word, row-major</td></tr>
+<tr><td>0x2000–0x2FFF</td><td>FONT</td><td>256 glyphs × 16 bytes</td></tr>
+</table>
+</tab>
+
+<h1 id="sd">SD Card Interface</h1>
+<p>The TF card is used in SPI mode, which every SD card supports and which needs only four pins. At 13.5 MHz it reads about 1.5 MB/s, nearly forty times what a 320 kbit/s file needs, so the 4-bit SD bus would add complexity for nothing. The SD block (0x2200_0000) has a byte shifter, a command engine that sends a command and collects its response, and a block engine that moves a 512-byte sector to or from a buffer with CRC16 ([[f_sdcard]]).</p>
+<fig id="f_sdcard" src="fig/sdcard.svg">SD block: registers, command engine, block engine, SPI shifter and sector buffer.</fig>
+
+<h2 id="sdinit">SPI mode and initialisation</h2>
+<p>The SPI clock is clk_sys / (2 · (DIV + 1)): DIV = 67 gives 397 kHz for initialisation, DIV = 1 gives 13.5 MHz afterwards. The firmware's <code>disk_initialize</code> follows the standard sequence: 80 clocks with CS high, CMD0 (go idle, with its fixed CRC), CMD8 (interface condition, 0x1AA, which tells SD v2 cards from v1), then ACMD41 with HCS until the card leaves the idle state (up to 1 s), CMD58 to read the OCR and its CCS bit (block or byte addressing), and CMD16 = 512 for byte-addressed cards. MMC and SD v1 cards are handled by the same code paths as FatFs's generic SPI driver. Mode 0 bit timing is in [[f_w_sd_bits]].</p>
+<fig id="f_w_sd_bits" src="fig/w_sd_bits.svg">SPI mode 0, one byte.</fig>
+
+<h2 id="sdblk">Block engine</h2>
+<p>For a read, the firmware writes ARG (the block address), CMD = 17 and BLK = READ. The block engine sends the command, waits for R1, waits up to 100 ms for the 0xFE data token, stores 512 bytes in the buffer, reads and checks the CRC16, and raises DONE or an error bit ([[f_w_sd_cmd17]]). The CPU then reads the buffer as 128 words from 0x2200_0400. A sector costs about 0.31 ms of SPI time and about 1 000 CPU cycles of copying; FatFs's multi-block reads (CMD18) are used for the file read-ahead, saving the command and token overhead between sectors. Writes (CMD24/25) are implemented in hardware but unused by the read-only firmware.</p>
+<fig id="f_w_sd_cmd17" src="fig/w_sd_cmd17.svg">A single-block read.</fig>
+<tab id="t_sdregs" cap="SD registers (base 0x2200_0000)">
+<table>
+<tr><th style="width:10%">Offset</th><th style="width:12%">Name</th><th>Info</th></tr>
+<tr><td>0x00</td><td>CTRL</td><td>[0] CS (1 = asserted), [1] CRC check enable, [2] multi-block</td></tr>
+<tr><td>0x04</td><td>DIV</td><td>SPI clock divider</td></tr>
+<tr><td>0x08</td><td>DATA</td><td>write: send a byte; read: last byte received</td></tr>
+<tr><td>0x0C, 0x10</td><td>CMD, ARG</td><td>command index (write starts it) and argument</td></tr>
+<tr><td>0x14</td><td>RESP</td><td>[7:0] R1, [31:8] / RESP2: extra bytes of R3 and R7</td></tr>
+<tr><td>0x18</td><td>STATUS</td><td>[0] BUSY, [1] DONE, [2] TIMEOUT, [3] CRC_ERR, [4] TOKEN_ERR (W1C)</td></tr>
+<tr><td>0x1C</td><td>BLK</td><td>1 read block, 2 write block, 3 stop transmission</td></tr>
+<tr><td>0x400–0x5FF</td><td>BUF</td><td>512-byte sector buffer</td></tr>
+</table>
+</tab>
+
+<h1 id="io">UART, Keys and Indicators</h1>
+<p>The remaining peripherals are small: the UART to the BL616, the keys and the encoder, the LEDs and the WS2812 ([[f_gpio]]).</p>
+<fig id="f_gpio" src="fig/gpio.svg">Keys, encoder, LEDs and the WS2812 driver.</fig>
+
+<h2 id="uart">UART</h2>
+<p>The UART (0x2100_0000) is 8N1 with a 16-bit divider: DIV = 468 gives 115 139 baud (−0.05 %), DIV = 53 gives exactly 1 Mbaud ([[f_w_uart]]). It has 64-byte RX and TX FIFOs in distributed RAM and an RX interrupt. The BL616 bridges it to USB; on the PC it is the board's second serial port (the first is the JTAG side).</p>
+<fig id="f_w_uart" src="fig/w_uart.svg">One UART character.</fig>
+<note><p>The BL616 watches the serial stream for its own console escape (Ctrl+X, Ctrl+C, Enter). The NanoMP3 shell never sends these characters and does not use Ctrl+X; a user who types the sequence reaches the BL616 console instead of the shell, which is also how the MS5351 is configured (assumption A2).</p></note>
+
+<h2 id="keys">Keys and encoder</h2>
+<p>S1 and S2 pass through two synchronising flip-flops and a debouncer that changes the level only after 5 ms of stable input ([[f_w_key]]). The GPIO block turns level changes into events: press, release and long press (held 600 ms, configurable), each a W1C bit in KEY_EV. The KY-040 encoder's A and B are decoded as a Gray sequence; one detent is a full cycle of four states and counts ±1 in a signed register that reading clears ([[f_w_enc]]). Its push switch is a third debounced key.</p>
+<fig id="f_w_key" src="fig/w_key.svg">Debouncing and key events.</fig>
+<fig id="f_w_enc" src="fig/w_enc.svg">Encoder decoding.</fig>
+
+<h2 id="leds">LEDs and the WS2812</h2>
+<p>LED 0 blinks as a heartbeat from the main loop, LED 1 lights during SD transfers and LED 2 on a decoding error. The WS2812 driver sends 24 bits in GRB order with the usual timings (0: 0.35 µs high, 0.8 µs low; 1: 0.7 µs high, 0.6 µs low; 68 clocks per bit) whenever GPIO.RGB is written, then holds the line low for the reset time ([[f_w_ws2812]]). The firmware sets the colour from the audio peaks once per frame: a small VU meter on the board.</p>
+<fig id="f_w_ws2812" src="fig/w_ws2812.svg">WS2812 bit timing.</fig>
+<tab id="t_ioregs" cap="UART, GPIO and SYS registers">
+<table>
+<tr><th style="width:22%">Address</th><th style="width:15%">Name</th><th>Info</th></tr>
+<tr><td>0x2100_0000</td><td>UART.DATA</td><td>write: TX FIFO; read: RX FIFO (bit 31 = empty)</td></tr>
+<tr><td>0x2100_0004</td><td>UART.STATUS</td><td>RX count, TX free, RX overrun (W1C)</td></tr>
+<tr><td>0x2100_0008, _000C</td><td>UART.DIV, IRQ_EN</td><td>baud divider; RX interrupt enable</td></tr>
+<tr><td>0x2300_0000</td><td>GPIO.KEYS</td><td>[0] S1, [1] S2, [2] encoder switch (debounced levels)</td></tr>
+<tr><td>0x2300_0004</td><td>GPIO.KEY_EV</td><td>[2:0] press, [10:8] release, [18:16] long (W1C)</td></tr>
+<tr><td>0x2300_0008</td><td>GPIO.ENC</td><td>signed 8-bit detent count, cleared by reading</td></tr>
+<tr><td>0x2300_000C, _0010</td><td>GPIO.LED, RGB</td><td>[5:0] LEDs (1 = on); [23:0] WS2812 colour GRB</td></tr>
+<tr><td>0x2300_0014</td><td>GPIO.CFG</td><td>[0] encoder present, [15:8] long-press time in 10 ms</td></tr>
+<tr><td>0x2000_0000, _0004</td><td>SYS.ID, VERSION</td><td>"NMP3"; build date as BCD</td></tr>
+<tr><td>0x2000_0008</td><td>SYS.CTRL</td><td>[0] software reset, [1] tick enable</td></tr>
+<tr><td>0x2000_000C, _0010</td><td>SYS.CYCLE_LO, HI</td><td>64-bit clock counter</td></tr>
+<tr><td>0x2000_0014</td><td>SYS.MS</td><td>milliseconds since reset; tick IRQ every increment</td></tr>
+<tr><td>0x2000_0018, _001C</td><td>SYS.IRQ_PEND, MASK</td><td>interrupt sources as in [[t_irq]]</td></tr>
+<tr><td>0x2000_0020, _0024</td><td>SYS.CLKMON11, 13</td><td>edges of pins 11 and 13 in the last 1 ms (22 579 and 24 576 expected)</td></tr>
+<tr><td>0x2000_0028</td><td>SYS.BUSERR</td><td>address of the last unmapped access</td></tr>
+</table>
+</tab>
+</div>

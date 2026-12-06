@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<defs><marker id="ahc84063" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c84063"/></marker></defs>
+<defs><marker id="ah777777" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777777"/></marker></defs>
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="260" fill="#ffffff"/>
+<rect x="20.0" y="90.0" width="110.0" height="40.0" rx="14" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="75.0" y="111.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#333333" text-anchor="middle">IDLE</text>
+<rect x="160.0" y="90.0" width="110.0" height="40.0" rx="14" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="215.0" y="111.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#5e4a0e" text-anchor="middle">OPEN</text>
+<rect x="300.0" y="90.0" width="110.0" height="40.0" rx="14" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1.1"/>
+<text x="355.0" y="111.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#1d4a80" text-anchor="middle">PRIME</text>
+<rect x="440.0" y="90.0" width="110.0" height="40.0" rx="14" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="495.0" y="111.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#24562e" text-anchor="middle">PLAY</text>
+<rect x="440.0" y="180.0" width="110.0" height="40.0" rx="14" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="495.0" y="201.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#382c6b" text-anchor="middle">PAUSE</text>
+<rect x="600.0" y="90.0" width="110.0" height="40.0" rx="14" fill="#fde3c8" stroke="#e39b4f" stroke-width="1.1"/>
+<text x="655.0" y="111.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#7d420c" text-anchor="middle">DRAIN</text>
+<rect x="300.0" y="180.0" width="110.0" height="40.0" rx="14" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="355.0" y="201.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="9" font-weight="700" fill="#7a1c38" text-anchor="middle">ERROR</text>
+<path d="M130.0,110.0 L160.0,110.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="145.0" y="104.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">play</text>
+<path d="M270.0,110.0 L300.0,110.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="285.0" y="104.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">sync ok</text>
+<path d="M410.0,110.0 L440.0,110.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="425.0" y="104.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">FIFO ≥ ½</text>
+<path d="M550.0,110.0 L600.0,110.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="575.0" y="104.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">EOF</text>
+<path d="M480.0,130.0 L480.0,180.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="468.0" y="160.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="end">pause</text>
+<path d="M510.0,180.0 L510.0,130.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="522.0" y="160.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="start">pause</text>
+<path d="M655.0,90.0 L655.0,60.0 L215.0,60.0 L215.0,90.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="435.0" y="55.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">FIFO low: next file opened while the old tail plays (gapless)</text>
+<path d="M655.0,130.0 L655.0,240.0 L75.0,240.0 L75.0,130.0" fill="none" stroke="#777777" stroke-width="1.3" marker-end="url(#ah777777)"/>
+<text x="560.0" y="236.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">end of list (repeat off) or stop</text>
+<path d="M190.0,130.0 L300.0,196.0" fill="none" stroke="#c84063" stroke-width="1.3" marker-end="url(#ahc84063)"/>
+<text x="205.0" y="172.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#c84063" text-anchor="middle">no sync in 64 KB</text>
+<path d="M330.0,180.0 L250.0,130.0" fill="none" stroke="#777777" stroke-width="1.3" marker-end="url(#ah777777)"/>
+<text x="300.0" y="146.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="start">skip: next file</text>
+<text x="20.0" y="20.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start" font-style="italic">player.c: one call per loop iteration, never blocks longer than one frame of work (≈ 0.3 ms)</text>
+<text x="20.0" y="32.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#777" text-anchor="start">PLAY: keep the reservoir one frame ahead and SPE up to two granules ahead; stop feeding when the PCM FIFO is above ¾</text>
+</svg>

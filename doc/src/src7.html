@@ -1,0 +1,157 @@
+<div class="main">
+<h1 id="fw">Firmware</h1>
+<p>The firmware is C for RV32IMC, compiled with <code>-Os</code>, without an operating system. It owns everything that makes decisions: the file system, the player, the frame parser, the GUI and the shell. Its one rule is that no function blocks for long: the main loop calls each task in turn, and each task does a bounded amount of work and returns.</p>
+
+<h2 id="fwstruct">Structure</h2>
+<p>[[f_fw_struct]] shows the modules. The application layer (player, GUI, shell, playlist) sits on the MP3 layer (frame parsing, scalefactors, the L3D driver), ID3 parsing and FatFs, which sit on thin hardware drivers, one per peripheral.</p>
+<fig id="f_fw_struct" src="fig/fw_struct.svg">Firmware modules.</fig>
+
+<h2 id="fwmem">Memory layout</h2>
+<p>As built, the firmware has two parts ([[a_asbuilt]]): the 16 KB on-chip RAM holds the boot loader, the drivers, the MP3 front end, all variables and the stack (about 12.3 KB used), and the rest of the code (FatFs, player, GUI, shell, about 31 KB) runs from SDRAM, loaded from <code>NANOMP3.BIN</code> on the card at boot. [[f_fw_mem]] shows the layout of the original single-RAM plan. Anything large lives in SDRAM through a small allocator (<code>sbrk</code> over the HEAP area): the FatFs sector window, the 256 KB read-ahead ring, the directory cache and the GUI's asset index. Constant tables needed per sample rate (scalefactor band boundaries, the reorder map, the bin map) are generated at run time from the 9 × 2 sfb tables of the standard, which are a few hundred bytes.</p>
+<fig id="f_fw_mem" src="fig/fw_mem.svg">RAM layout.</fig>
+
+<h2 id="mainloop">Main loop</h2>
+<pre>for (;;) {                              // fw/main.c, version 1.0
+    int work = player_poll();           // top up the read-ahead ring by 4 KB (8 sectors),
+                                        // feed L3D one frame when SPE is idle
+    uint32_t ev = gpio_events();        // key events and encoder steps -> GUI or player
+    int enc = gpio_encoder();
+    if (ev || enc) gui_input(ev, enc);
+    shell_poll();                       // bytes from the UART FIFO, commands on CR/LF
+    if (disp_frame_count() != last)     // DISP.STATUS frame counter, once per 16.7 ms
+        gui_frame();                    // time digits, progress bar, marquee, page logic
+    led_heartbeat();
+    stats_tick();                       // loads and warnings once per second
+}</pre>
+<p>The worst case between two calls of <code>player_poll</code> is a FatFs operation that walks a cluster chain or reads a directory: a few milliseconds. The PCM FIFO holds 23 ms and L3D keeps up to two granules (26 ms) ahead in the spectral buffers, so playback is safe even then; the prefetch ring means the player itself almost never waits for the card.</p>
+
+<h2 id="player">Player</h2>
+<p>The player is a state machine ([[f_player_fsm]]). OPEN opens the file, parses the ID3v2 tag (skipping it), looks for a Xing/Info or VBRI header in the first frame to get the frame count and the seek table, and finds the first two consecutive valid headers. PRIME decodes until the PCM FIFO is half full, then starts the audio (Chapter 8). PLAY feeds frames while the FIFO is below three quarters. At the end of the file, DRAIN lets the last granules play while the next file is opened. If its sample rate is the same, its first frame follows the last frame of the previous file without a gap in the PCM stream. Files from LAME also record the encoder delay and padding in their LAME tag; the player trims them, at the start by asking AUD to discard that many frames (AUD.SKIP) and at the end by stopping at the right sample of the last granule, so gapless albums play without the small silences the encoder added.</p>
+<fig id="f_player_fsm" src="fig/player_fsm.svg">The player state machine.</fig>
+<p>Seeking uses the Xing table of contents (100 points) for VBR files and a linear estimate for CBR files; the player then resynchronises on a header, issues FLUSH, and discards the first granule's output, which lacks its overlap. Damaged data never stops the player: a bad header triggers a resync search, a frame whose main data is missing in the reservoir is replaced by a ZERO command, and L3D's error bits are counted and reported.</p>
+
+<h2 id="feeding">Feeding the decoder</h2>
+<p>[[f_feed]] is the work per frame. The firmware reads the header and side information from the read-ahead ring, copies the main data into the reservoir with 32-bit stores, and for each granule and channel positions bit reader A, reads the scalefactors, builds the gain table and writes the descriptor. Then it queues the commands. Its cost is 10–13 k cycles per MPEG-1 frame: less than 1 % of the CPU at 38 frames per second.</p>
+<fig id="f_feed" src="fig/feed.svg">Feeding one frame to L3D.</fig>
+<pre>static void queue_granule(int gr, int nch, const frame_t *f) {
+    for (int ch = 0; ch &lt; nch; ch++) {
+        int slot = next_slot();                 // waits until the slot's HUFF is done
+        bsseek(f-&gt;part2_start[gr][ch]);         // software bit reader
+        scalefac_read(f, gr, ch, &amp;sf);          // words read back from RES
+        build_gains(f, gr, ch, &amp;sf, eq_q, desc[slot].gain);
+        desc_write(slot, f, gr, ch);            // words 0..3
+        l3d_cmd(L3D_HUFF, slot, ch);
+    }
+    if (nch == 2 &amp;&amp; f-&gt;mode_ext &amp; MS) l3d_cmd(L3D_STEREO, MS_ON, 0);
+    if (nch == 2 &amp;&amp; f-&gt;mode_ext &amp; IS) stereo_is(f, gr);   // waits for HUFF ch1
+    for (int ch = 0; ch &lt; nch; ch++)
+        if (f-&gt;bt[gr][ch] != 2 || f-&gt;mixed[gr][ch])
+            l3d_cmd(L3D_ALIAS, alias_range(f, gr, ch), ch);
+    l3d_cmd(L3D_COMMIT, nch == 1 ? COMMIT_MONO : 0, 0);
+}</pre>
+
+<h2 id="fatfs">FatFs port</h2>
+<p>FatFs R0.16 is configured read-only (FF_FS_READONLY = 1, FF_FS_MINIMIZE = 1), with long file names in a static buffer (FF_USE_LFN = 1, FF_MAX_LFN = 255), code page 437 and UTF-8 strings for the API (FF_LFN_UNICODE = 2), exFAT off. <code>diskio.c</code> implements <code>disk_initialize</code>, <code>disk_status</code> and <code>disk_read</code> on the SD block engine, with multi-block reads. A 256 KB read-ahead ring in SDRAM sits between FatFs and the player: the player tops it up by one 4 KB chunk (8 sectors, one multi-block read) per main-loop pass, so it reads frames from SDRAM, not from the card.</p>
+
+<h2 id="tags">Tags and the playlist</h2>
+<p><code>id3.c</code> reads the title, artist, album, year and track number from ID3v2.2, 2.3 and 2.4 (ISO-8859-1, UTF-16 with BOM and UTF-8 text frames, converted to the font's Latin-1 subset) and from ID3v1 at the end of the file if there is no ID3v2. Embedded pictures are skipped. The playlist is the current directory: <code>playlist.c</code> scans it into the SDRAM directory cache (name, size, type, tag summary filled lazily), sorts it by name with directories first, and provides next, previous, shuffle (a Fisher-Yates permutation) and repeat (off, one, all).</p>
+
+<h1 id="gui">Graphical User Interface</h1>
+<p>The GUI is drawn on the 480×272 LCD with the four display layers. Its look is a dark "neon" theme with a deep blue gradient background, light text, and two accent colours, pink and cyan, which also colour the spectrum bars. This chapter shows the four pages at the panel's native size, as the hardware will compose them.</p>
+
+<h2 id="look">Design language</h2>
+<p>Three kinds of text are used, each from the cheapest layer that can show it: <b>dynamic text</b> (titles, times, lists, statistics) in the 8 × 16 text layer; <b>labels</b> in a small proportional font, drawn once into the framebuffer with EXPAND; <b>large digits</b> for the playing time, 16 × 32 glyphs drawn with EXPAND when the second changes. Panels, gradients and the cover-art placeholder are blitter GRAD and FILL operations into the framebuffer. The text palette is fixed per theme ([[f_palette]]); index 10 has the blend bit, for translucent selection bars.</p>
+<fig id="f_palette" src="fig/palette.svg">Text-layer palette of the "neon" theme.</fig>
+
+<h2 id="pagenow">Now Playing</h2>
+<p>The Now Playing page ([[f_gui_now]]) has a status bar (application name, folder, SD card state, volume, time of day), the cover-art panel, the title (marquee if long), artist and album with year and track number, format chips (MPEG version and layer, bitrate, sample rate, channel mode), the big playing time with the duration, the play state, a progress bar and the spectrum analyzer. The bottom row shows what the keys do on this page. MP3 files rarely carry album art that this firmware could decode, so the panel is a generated "record" in the accent gradient; a BMP named <code>cover.bmp</code> in the folder, if present, is copied into ASSETS and shown instead.</p>
+<fig id="f_gui_now" src="fig/gui_now.svg" class="lcd">Now Playing page (480×272).</fig>
+<p>Per frame the firmware updates the time digits (once per second), the progress bar (two FILLs when it moves by a pixel), the marquee offset (one register), and nothing else: the bars move by themselves.</p>
+
+<h2 id="pagebrowse">Browse</h2>
+<p>The Browse page ([[f_gui_browse]]) lists the current folder, folders first, with icons from the font's icon glyphs and durations from the tag summary or the Xing header. The selection is a translucent bar (palette index 10) with an accent edge; the playing track has a play icon. Thirteen rows are visible; the list scrolls by rewriting text rows, and the scroll bar on the right is two FILLs.</p>
+<fig id="f_gui_browse" src="fig/gui_browse.svg" class="lcd">Browse page.</fig>
+
+<h2 id="pagesettings">Settings and equalizer</h2>
+<p>The Settings page ([[f_gui_settings]]) has the 10-band graphic equalizer on the left (31 Hz to 16 kHz, ±12 dB in 1.5 dB steps, presets flat, rock, pop, jazz, classical, bass, vocal) and the options on the right: volume, repeat, shuffle, visualizer style (bars, segmented bars, off), theme, gapless, baud rate, the audio clock source, and an About box. The equalizer acts through the gain table ([[gains]]), so moving a slider takes effect at the next granule with no extra hardware.</p>
+<fig id="f_gui_settings" src="fig/gui_settings.svg" class="lcd">Settings page with the equalizer.</fig>
+
+<h2 id="pagesys">System</h2>
+<p>The System page ([[f_gui_info]]) is the engineering view: frames decoded, errors and resyncs, L3D load and the busy share of each engine (from CYC_SPE and CYC_SYN), CPU load (from the idle time of the main loop), the PCM FIFO level, underruns, reservoir fill, the SD card's type, capacity and measured read speed, the measured clock frequencies of pins 11 and 13 and the chosen audio clock, peak meters and the uptime.</p>
+<fig id="f_gui_info" src="fig/gui_info.svg" class="lcd">System page.</fig>
+
+<h2 id="input">Input model</h2>
+<p>Two keys are enough when every page shows what they do. S1 is the "primary" key of the page (play/pause, move down, select), S2 the "secondary" (next, open, change); a long press of S2 goes back or into Browse, a long press of S1 opens the page menu, in which S1 cycles the pages ([[f_pages]]). The optional encoder adjusts the focused value: volume on Now Playing, scrolling in Browse, the selected slider in Settings. Its push button acts as S2.</p>
+<fig id="f_pages" src="fig/pages.svg">Page navigation.</fig>
+<tab id="t_keys" cap="Key functions per page">
+<table>
+<tr><th style="width:16%">Page</th><th style="width:18%">S1</th><th style="width:20%">S2</th><th style="width:18%">long S2</th><th>Encoder</th></tr>
+<tr><td>Now Playing</td><td>play / pause</td><td>next track</td><td>Browse</td><td>volume (sprite pop-up)</td></tr>
+<tr><td>Browse</td><td>move down</td><td>open folder / play file</td><td>parent / back</td><td>scroll</td></tr>
+<tr><td>Settings</td><td>next item</td><td>change value</td><td>back</td><td>adjust value</td></tr>
+<tr><td>System</td><td>next page</td><td>reset statistics</td><td>back</td><td>—</td></tr>
+</table>
+</tab>
+
+<h2 id="guibudget">Frame budget</h2>
+<p>A GUI frame (once per 16.7 ms) costs the firmware about 2 000 cycles when only the time and progress change, about 40 000 when a page changes (new text rows, a few FILL and EXPAND commands) and about 150 000 for a full redraw with gradients and labels: 0.2 %, 4 % and 17 % of a frame's 900 000 clocks. Full redraws happen only on page changes; the steady state of the player, with the music playing and the bars dancing, is below 3 % of the CPU in total.</p>
+
+<h1 id="cli">Command Interface</h1>
+<p>The shell on the BL616 serial port serves two users: a person in a terminal and a script on a PC. Both get the same commands; the difference is only in how the answers are read.</p>
+
+<h2 id="clilink">Link and syntax</h2>
+<p>The link is the UART of Chapter 12 at 115 200 baud by default (<code>baud 1000000</code> switches both sides after the OK). A command is one line: a word and its arguments separated by spaces, with quotes for names containing spaces, ended by CR or LF. The line editor supports backspace, Ctrl+U, and up/down for a 4-entry history. Every command answers zero or more data lines and then exactly one final line: <code>OK</code> or <code>ERR &lt;code&gt; &lt;text&gt;</code>. Asynchronous events start with <code>!</code> and can appear between commands, never inside an answer; they are enabled with <code>events on</code>.</p>
+<tab id="t_cmdset" cap="Command set (details in Appendix B)">
+<table>
+<tr><th style="width:24%">Command</th><th>Action</th></tr>
+<tr><td><code>ls [path]</code>, <code>cd path</code>, <code>pwd</code></td><td>list a folder (index, type, size, name), change and show the current folder</td></tr>
+<tr><td><code>play [n | name]</code></td><td>play file n of the list or by name; without argument, resume</td></tr>
+<tr><td><code>pause</code>, <code>stop</code>, <code>next</code>, <code>prev</code></td><td>transport control</td></tr>
+<tr><td><code>seek [+|-]s | mm:ss</code></td><td>relative or absolute seek</td></tr>
+<tr><td><code>vol [0..31]</code>, <code>eq [band dB] | preset</code></td><td>volume, equalizer bands or presets</td></tr>
+<tr><td><code>mode repeat|shuffle ...</code></td><td>play modes</td></tr>
+<tr><td><code>info</code>, <code>tag</code></td><td>current stream: header fields, bitrate, duration, position; ID3 fields</td></tr>
+<tr><td><code>stat [reset]</code></td><td>frames, errors, loads, FIFO, underruns, SD speed</td></tr>
+<tr><td><code>sd</code>, <code>clk</code></td><td>card registers and FAT information; measured clocks</td></tr>
+<tr><td><code>page now|browse|eq|sys</code>, <code>shot</code></td><td>select the LCD page; dump the text layer as text</td></tr>
+<tr><td><code>bench file [n]</code></td><td>decode n frames as fast as possible with audio off, report × real time and cycles</td></tr>
+<tr><td><code>tone f [ms]</code></td><td>sine test tone through AUD.PCM_W</td></tr>
+<tr><td><code>peek a [n]</code>, <code>poke a v</code></td><td>read and write memory and registers</td></tr>
+<tr><td><code>events on|off</code>, <code>baud</code>, <code>ver</code>, <code>reset</code>, <code>help</code></td><td>session settings and information</td></tr>
+</table>
+</tab>
+
+<h2 id="clisession">Example session</h2>
+<pre>NanoMP3 1.0 (2026-12-06) PicoRV32 @ 54 MHz, L3D1, SD: SDHC 31.9 GB FAT32
+&gt; cd "/MUSIC/Night Drive"
+OK
+&gt; ls
+  0 D        - ..
+  1 D        - Bonus Tracks
+  2 F  8853120 01 Overture.mp3
+  3 F 10106880 02 Night Drive.mp3
+  4 F 11847680 03 Neon Boulevard.mp3
+OK
+&gt; events on
+OK
+&gt; play 4
+OK
+! PLAY 4 "03 Neon Boulevard.mp3" 296.2
+&gt; info
+mpeg 1 layer 3, 320 kbps CBR, 44100 Hz, joint stereo (ms)
+frames 11340, position 01:23.4 / 04:56.2, gapless on
+OK
+&gt; stat
+frames 3196 err 0 resync 0 l3d 12.4% (spe 1.6 syn 10.8) cpu 2.7%
+pcm 862/1024 underrun 0 sd 1.42 MB/s sat 0
+OK
+&gt; vol 22
+OK
+! VOL 22
+&gt; bench "02 Night Drive.mp3" 500
+500 frames, 13.06 s audio in 1.63 s: 8.0x real time, 176 k cycles/frame
+OK</pre>
+
+<h2 id="host">PC tool</h2>
+<p><code>tools/nanomp3ctl.py</code> (Python, pyserial) wraps the protocol: it sends a command, collects lines up to OK or ERR, and dispatches events to callbacks. It has three modes: an interactive prompt with completion of file names from <code>ls</code>, a <code>--watch</code> mode that polls <code>stat</code> once per second and plots the loads and FIFO level, and a <code>--run script.txt</code> mode used by the board tests (V-11). Because answers always end with OK or ERR, the tool never has to guess when a command is finished.</p>
+</div>

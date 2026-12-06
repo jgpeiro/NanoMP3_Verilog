@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<defs><marker id="ahc84063" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c84063"/></marker></defs>
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+<rect x="10.0" y="40.0" width="170.0" height="62.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="95.0" y="58.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">read 4 B</text>
+<text x="95.0" y="74.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">header at the file pointer;</text>
+<text x="95.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">resync on a bad header</text>
+<rect x="196.0" y="40.0" width="170.0" height="62.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="281.0" y="58.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">side info</text>
+<text x="281.0" y="74.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">17 / 32 / 9 B; CRC skip;</text>
+<text x="281.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">frame length from table</text>
+<rect x="382.0" y="40.0" width="170.0" height="62.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="467.0" y="58.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">copy main data</text>
+<text x="467.0" y="74.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">frame bytes → reservoir</text>
+<text x="467.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">(32-bit stores, ≈ 105 words)</text>
+<rect x="568.0" y="40.0" width="170.0" height="62.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="653.0" y="58.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">enough data?</text>
+<text x="653.0" y="74.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">W − 8·mdb ≥ start of</text>
+<text x="653.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">reservoir content</text>
+<rect x="10.0" y="150.0" width="170.0" height="62.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="95.0" y="168.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">per gr, ch</text>
+<text x="95.0" y="184.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">BS_POS = part2 start;</text>
+<text x="95.0" y="194.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">scalefactors via BS_GET</text>
+<rect x="196.0" y="150.0" width="170.0" height="62.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="281.0" y="168.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">gains</text>
+<text x="281.0" y="184.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">q per band, BIN per band;</text>
+<text x="281.0" y="194.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">write descriptor slot</text>
+<rect x="382.0" y="150.0" width="170.0" height="62.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="467.0" y="168.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">queue</text>
+<text x="467.0" y="184.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">HUFF(slot); after ch1:</text>
+<text x="467.0" y="194.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#444" text-anchor="middle">STEREO, ALIAS×2, COMMIT</text>
+<path d="M180.0,71.0 L196.0,71.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M366.0,71.0 L382.0,71.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M552.0,71.0 L568.0,71.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M663.0,102.0 L663.0,126.0 L95.0,126.0 L95.0,150.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M180.0,181.0 L196.0,181.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M366.0,181.0 L382.0,181.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M613.0,102.0 L613.0,112.0" fill="none" stroke="#c84063" stroke-width="1.3" stroke-dasharray="2 2" marker-end="url(#ahc84063)"/>
+<text x="560.0" y="118.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#c84063" text-anchor="middle">no: decode nothing, mute 1 frame</text>
+<text x="10.0" y="240.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#555" text-anchor="start">Firmware cost per MPEG-1 stereo frame (estimate): header + side info ≈ 1.5 k cycles, copy ≈ 2–5 k, scalefactors and gains ≈ 4 × 1.5 k,</text>
+<text x="10.0" y="252.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#555" text-anchor="start">queueing ≈ 0.5 k: 10–13 k cycles per 26 ms frame → 0.5 M cycles/s, under 1 % of the CPU. Intensity stereo adds a wait for HUFF ch1 and ≈ 1 k cycles.</text>
+<text x="10.0" y="270.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="500" fill="#c84063" text-anchor="start">The firmware never touches a spectral sample: everything after the bit reservoir is in L3D.</text>
+</svg>

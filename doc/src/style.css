@@ -1,0 +1,102 @@
+:root { --red: #c84063; --ink: #333333; --grid: #999999; --head: #c8c7c7; }
+
+@page {
+  size: A4;
+  margin: 24mm 20mm 24mm 20mm;
+  @top-left   { content: "NanoMP3 Design and Architecture"; color: var(--red); font: 8pt Roboto, sans-serif;
+                vertical-align: bottom; padding-bottom: 3.2mm; border-bottom: 2.2pt solid var(--red); width: 100%; }
+  @top-right  { content: ""; border-bottom: 2.2pt solid var(--red); vertical-align: bottom; }
+  @bottom-left  { content: string(section, last); color: var(--red); font: 8pt Roboto, sans-serif;
+                  vertical-align: top; padding-top: 3.2mm; border-top: 2.2pt solid var(--red); width: 100%; }
+  @bottom-right { content: counter(page); color: var(--red); font: 700 8.5pt Roboto, sans-serif;
+                  vertical-align: top; padding-top: 3.2mm; border-top: 2.2pt solid var(--red); }
+}
+@page cover { margin: 0; @top-left { content: none; border: none; } @top-right { content: none; border: none; }
+              @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
+@page front { @bottom-left { content: ""; } }
+
+html { font-family: Roboto, sans-serif; font-size: 8.8pt; color: var(--ink); }
+body { margin: 0; }
+p { margin: 0 0 2.6mm 0; line-height: 1.62; text-align: justify; hyphens: auto; orphans: 2; widows: 2; }
+a { color: #2a6db5; text-decoration: none; }
+b, strong { font-weight: 700; color: #222; }
+
+.cover { page: cover; width: 210mm; height: 297mm; background: var(--red); color: #fff; position: relative; break-after: page; }
+.cover .top { position: absolute; left: 14mm; top: 8mm; font-size: 7.5pt; }
+.cover .top b { color: #fff; }
+.cover h0 { display: block; position: absolute; left: 40mm; top: 34mm; font: 700 24pt 'Roboto Slab'; line-height: 1.2; }
+.cover .sub { position: absolute; left: 40mm; top: 47mm; font: 300 20.5pt 'Roboto Slab'; line-height: 1.32; width: 160mm; }
+.cover .art { position: absolute; left: 40mm; top: 118mm; width: 150mm; }
+.cover .bl { position: absolute; left: 14mm; bottom: 12mm; font-size: 7.5pt; font-weight: 700; }
+.cover .br { position: absolute; right: 14mm; bottom: 12mm; font-size: 7.5pt; }
+
+.front { page: front; }
+.main { padding-left: 20mm; }
+
+h1 { font: 700 21pt 'Roboto Slab', serif; color: #333; margin: 4mm 0 11mm 0; break-before: page; }
+h1.nobreak { break-before: auto; }
+h2 { font: 500 13pt Roboto, sans-serif; color: #333; margin: 8mm 0 3.5mm 0; break-after: avoid; }
+h1, h2 { string-set: section content(text); }
+h1.front { string-set: none; }
+h3 { font: 500 10.5pt Roboto, sans-serif; color: #333; margin: 6mm 0 2.6mm 0; break-after: avoid; }
+h1 + p, h2 + p { margin-top: 0; }
+
+code, .c { font-family: 'Roboto Mono', monospace; color: var(--red); font-size: 0.92em; }
+pre { font-family: 'Roboto Mono', monospace; font-size: 7.6pt; line-height: 1.45; background: #f6f6f6; border-left: 2.5pt solid var(--red);
+      padding: 2.5mm 3.5mm; margin: 0 0 3.5mm 0; white-space: pre-wrap; color: #333; break-inside: avoid; }
+
+ul { margin: 0 0 3mm 0; padding-left: 5mm; }
+li { line-height: 1.55; margin-bottom: 1.4mm; text-align: justify; }
+li::marker { color: #555; }
+
+.tab { position: relative; margin: 2mm 0 5mm 0; }
+.fig { display: flex; align-items: flex-start; margin: 2mm 0 5mm -36mm; break-inside: avoid; }
+.fig .cap { position: static; flex: 0 0 30mm; margin-right: 6mm; }
+.fig .fbody { flex: 1 1 auto; min-width: 0; }
+.fig img { display: block; width: 100%; }
+.fig.narrow img { width: 82%; margin: 0 auto; }
+.fig.sch { display: block; margin-left: -16mm; margin-right: -4mm; }
+.fig.sch .cap { width: auto; margin: 0 0 2mm 0; font-size: 7.5pt; }
+.cap { position: absolute; left: -36mm; top: 0; width: 30mm; font: italic 300 7pt 'Roboto Condensed', sans-serif;
+       color: #666; line-height: 1.45; text-align: left; }
+.fig.capabove .cap, .tab .cap { top: 0; }
+.cap b { font-weight: 300; color: #666; }
+
+table { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 0; }
+th { background: var(--head); font-weight: 700; text-align: left; padding: 1.6mm 2mm; border: 0.6pt solid var(--grid); color: #222; }
+td { padding: 1.5mm 2mm; border: 0.6pt solid var(--grid); vertical-align: top; line-height: 1.45; }
+td code, th code { font-size: 0.95em; }
+tr { break-inside: avoid; }
+table.kv td { border: none; padding: 0.7mm 0; }
+table.kv td:first-child { font-weight: 700; width: 30mm; color: #222; }
+
+.note { margin: 3mm 0 5mm 0; break-inside: avoid; }
+.note .t { color: var(--red); font: 700 7.5pt Roboto; margin-bottom: 1.6mm; }
+.note .t::before { content: "!"; display: inline-block; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--red); color: #fff;
+                   text-align: center; line-height: 3.6mm; font-size: 6.5pt; margin-right: 1.8mm; }
+.note .b { border: 0.9pt solid var(--red); padding: 2.6mm 3.4mm; font-size: 8.3pt; line-height: 1.55; }
+.note .b p:last-child { margin-bottom: 0; }
+
+.toc { columns: 1; }
+.toc a { color: #333; }
+.toc .l1 { display: flex; font-weight: 700; margin-top: 3.2mm; font-size: 8.3pt; }
+.toc .l2 { display: flex; padding-left: 5mm; font-size: 8pt; margin-top: 0.9mm; }
+.toc .l1 .p { color: var(--red); }
+.toc .d { flex: 1; border-bottom: 0.8pt dotted #999; margin: 0 1.5mm 1.2mm 1.5mm; }
+.toc a.p::after { content: target-counter(attr(href), page); }
+
+.small { font-size: 7.6pt; color: #555; }
+.kpi { display: flex; gap: 3mm; margin: 2mm 0 4mm 0; }
+.kpi div { flex: 1; border: 0.8pt solid #ddd; border-top: 2.2pt solid var(--red); padding: 2mm 2.5mm; }
+.kpi b { display: block; font: 700 13pt 'Roboto Slab'; color: var(--red); }
+.kpi span { font-size: 7.2pt; color: #555; }
+.pb { break-before: page; }
+@page land { size: A4 landscape; margin: 16mm 14mm 16mm 14mm; }
+.land { page: land; margin-left: -20mm; break-before: page; break-after: page; }
+.schfig img { width: 100%; display: block; border: 0.6pt solid #ccc; }
+
+ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+ol li { margin-bottom: 1.2mm; }
+.fig.lcd .fbody img { width: 86%; border-radius: 3px; box-shadow: 0 0 0 0.8pt #444; }
+sup { font-size: 0.72em; line-height: 0; }
+.fig.sim .fbody img { width: 100%; height: 75mm; object-fit: contain; break-inside: avoid; }

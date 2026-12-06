@@ -1,0 +1,90 @@
+{
+ "signal": [
+  {
+   "name": "time (k clocks)",
+   "wave": "=.=.=.=.=.=.=.=.=.=.",
+   "data": [
+    "0",
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18"
+   ]
+  },
+  [
+   "firmware",
+   {
+    "name": "CPU",
+    "wave": "3...x......3...x....",
+    "data": [
+     "frame n (12 cmds)",
+     "frame n+1"
+    ]
+   }
+  ],
+  [
+   "SPE",
+   {
+    "name": "op",
+    "wave": "x.997884x..997884x..",
+    "data": [
+     "H0",
+     "H1",
+     "MS",
+     "A0",
+     "A1",
+     "C",
+     "H0",
+     "H1",
+     "MS",
+     "A0",
+     "A1",
+     "C"
+    ]
+   },
+   {
+    "name": "FULL[A]",
+    "wave": "0.......1...........",
+    "node": "........c"
+   },
+   {
+    "name": "FULL[B]",
+    "wave": "0.................1."
+   }
+  ],
+  [
+   "SYN",
+   {
+    "name": "op",
+    "wave": "x.......8....5......",
+    "data": [
+     "IMDCT L, R",
+     "polyphase \u2026 (\u2248 55 k)"
+    ],
+    "node": "........d"
+   },
+   {
+    "name": "PCM FIFO",
+    "wave": "=.........=.........",
+    "data": [
+     "level 860 / 1024",
+     "SYN waits for 32 free"
+    ]
+   }
+  ]
+ ],
+ "edge": [
+  "c~>d COMMIT starts SYN"
+ ],
+ "config": {
+  "hscale": 0.9
+ },
+ "head": {
+  "text": "one MPEG-1 stereo frame (not to scale in the SYN row): SPE finishes a granule in \u2248 9 k clocks, SYN needs \u2248 80 k"
+ }
+}

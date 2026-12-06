@@ -1,0 +1,19 @@
+wait entries
+send events on
+wait OK
+send play 3
+wait PLAY
+send tag
+wait OK
+sleep 1200
+lcd tag.ppm
+key s2
+wait PLAY
+send info
+wait OK
+sleep 600
+send clk
+wait OK
+send stat
+wait OK
+quit

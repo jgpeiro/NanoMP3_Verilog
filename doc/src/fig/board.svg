@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
+<defs><marker id="ahe08a2e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a2e"/></marker></defs>
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+<rect x="150.0" y="40.0" width="420.0" height="210.0" rx="10" fill="#2f3b2f" stroke="#222" stroke-width="1.2"/>
+<text x="360.0" y="30.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="middle" font-style="italic">Tang Nano 20K (top view, not to scale) with the parts NanoMP3 uses</text>
+<rect x="300.0" y="95.0" width="120.0" height="92.0" rx="3" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="360.0" y="124.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">GW2AR-18</text>
+<text x="360.0" y="137.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">QN88 · 20 736 LUT4</text>
+<text x="360.0" y="146.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">46 BSRAM · 48 MULT</text>
+<text x="360.0" y="155.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">64 Mbit SDRAM inside</text>
+<text x="360.0" y="164.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">package (2M × 32)</text>
+<rect x="165.0" y="55.0" width="90.0" height="48.0" rx="3" fill="#d6f0f1" stroke="#4fb3b8" stroke-width="1.1"/>
+<text x="210.0" y="71.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#165b5e" text-anchor="middle">USB-C</text>
+<text x="210.0" y="83.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">BL616 debugger</text>
+<text x="210.0" y="92.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">JTAG + UART</text>
+<rect x="165.0" y="115.0" width="90.0" height="40.0" rx="3" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="210.0" y="131.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">27 MHz</text>
+<text x="210.0" y="144.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">crystal, pin 4</text>
+<rect x="165.0" y="165.0" width="90.0" height="40.0" rx="3" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="210.0" y="181.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">MS5351</text>
+<text x="210.0" y="194.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">CLK0/1/2 → 10/11/13</text>
+<rect x="445.0" y="55.0" width="110.0" height="48.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="500.0" y="75.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#5e4a0e" text-anchor="middle">TF card slot</text>
+<text x="500.0" y="88.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">pins 80–85</text>
+<rect x="445.0" y="175.0" width="110.0" height="48.0" rx="3" fill="#fde3c8" stroke="#e39b4f" stroke-width="1.1"/>
+<text x="500.0" y="191.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7d420c" text-anchor="middle">MAX98357A</text>
+<text x="500.0" y="203.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">54 DIN, 55 WS, 56 BCK</text>
+<text x="500.0" y="212.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">PA_EN 51 · speaker</text>
+<rect x="445.0" y="115.0" width="110.0" height="48.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="500.0" y="131.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">Keys, LEDs</text>
+<text x="500.0" y="143.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">S1 88, S2 87</text>
+<text x="500.0" y="152.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">LED 15–20 (active low)</text>
+<rect x="300.0" y="200.0" width="120.0" height="36.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="360.0" y="214.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#24562e" text-anchor="middle">WS2812</text>
+<text x="360.0" y="227.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">pin 79</text>
+<rect x="560.0" y="60.0" width="22.0" height="170.0" rx="2" fill="#d0d0d0" stroke="#777" stroke-width="1"/>
+<text x="571.0" y="145.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#333" text-anchor="middle" transform="rotate(90 571 145)">40-pin RGB LCD FPC</text>
+<rect x="600.0" y="70.0" width="110.0" height="150.0" rx="3" fill="#d6f0f1" stroke="#4fb3b8" stroke-width="1.1"/>
+<text x="655.0" y="114.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#165b5e" text-anchor="middle">4.3" LCD</text>
+<text x="655.0" y="127.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">480 × 272</text>
+<text x="655.0" y="136.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">RGB565 (5-6-5)</text>
+<text x="655.0" y="145.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">DCLK 77, DE 48</text>
+<text x="655.0" y="154.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">HS 25, VS 26</text>
+<text x="655.0" y="163.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">R 38–42</text>
+<text x="655.0" y="172.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">G 32–37</text>
+<text x="655.0" y="181.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">B 27–31</text>
+<path d="M582.0,145.0 L600.0,145.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<rect x="10.0" y="100.0" width="120.0" height="80.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="70.0" y="127.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">KY-040 encoder</text>
+<text x="70.0" y="140.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">optional, on the header</text>
+<text x="70.0" y="149.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">CLK 20, DT 19, SW 18</text>
+<text x="70.0" y="158.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">(LED 3–5 nets)</text>
+<path d="M130.0,140.0 L150.0,140.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="10.0" y="40.0" width="120.0" height="44.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="70.0" y="58.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">PC</text>
+<text x="70.0" y="71.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">terminal / nanomp3ctl.py</text>
+<path d="M130.0,62.0 L165.0,62.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<rect x="445.0" y="255.0" width="140.0" height="36.0" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="515.0" y="269.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">Speaker 4–8 Ω</text>
+<text x="515.0" y="282.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="middle">on the 2-pin header</text>
+<path d="M500.0,223.0 L500.0,255.0" fill="none" stroke="#e08a2e" stroke-width="1.3" marker-end="url(#ahe08a2e)"/>
+</svg>

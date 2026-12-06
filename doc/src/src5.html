@@ -1,0 +1,70 @@
+<div class="main">
+<h1 id="syn">Layer III Decoder: Synthesis Engine (SYN)</h1>
+<p>SYN turns one FULL spectral buffer (a granule of one or two channels) into 576 stereo PCM samples. It works in two phases: the IMDCT phase transforms every subband of both channels in place, using and updating the overlap RAM; the polyphase phase runs the synthesis filterbank over the 18 time slots, alternating the channels, and pushes 32 stereo pairs per slot into the PCM FIFO. It has one MAC ([[f_mac]]) and reads all its constants from one 1K × 18 coefficient ROM.</p>
+
+<h2 id="imdct">IMDCT, windowing and overlap-add</h2>
+<p>For a long-block subband (block types 0, 1, 3) the 18 lines X[k] are loaded into a small register file, then the 36-point IMDCT is computed with its symmetries: only z[0..8] and z[18..26] need sums, because z[9..17] = −z[8..0] and z[27..35] = z[26..18]. That is 18 outputs × 18 MAC = 324 clocks, using a single 18 × 18 table of cos(π/72 · (2i + 19)(2k + 1)) ([[f_imdct_win]]). The window of the block type is then applied to all 36 values: the first 18 are added to the overlap RAM's tail of the previous granule and written back to the spectral RAM as this granule's subband samples; the last 18 replace the tail in the overlap RAM. Odd samples of odd subbands are negated on the way (frequency inversion). With loads and writes pipelined, a subband takes about 370 clocks ([[f_w_imdct]]).</p>
+<fig id="f_imdct_win" src="fig/imdct_win.svg">The four window shapes and the IMDCT with its symmetries.</fig>
+<fig id="f_w_imdct" src="fig/w_imdct.svg">Steps of one long-block subband in SYN.</fig>
+<p>For a short-block subband the engine runs three 12-point IMDCTs (6 distinct outputs × 6 MAC each, using a 6 × 6 cosine table), windows them with the 12-point sine window and adds them at offsets 6, 12 and 18 of a 36-sample frame, then overlaps as above. The input lines are contiguous in the spectral RAM: SPE writes short-block lines in subband order when it requantizes them (the gain walker maps scalefactor-band order to address 18·(f/6) + 6·w + f mod 6), so SYN reads every subband as 18 consecutive words and the REORDER RAM of the first design is not needed. Mixed blocks use the long path for subbands 0 and 1 and the short path above. A mono granule (COMMIT flag) is transformed once and its samples are used for both channels.</p>
+
+<h2 id="poly">Polyphase synthesis</h2>
+<p>The synthesis filterbank is the largest computation of the decoder ([[f_synth]]). For each time slot s, the 32 subband samples S[k] (sample s of every subband) are matrixed into the 64-value vector V of the standard, V[i] = Σ<sub>k</sub> cos((16 + i)(2k + 1)π/64) · S[k]. Because (2k + 1) is odd, the 64 values follow from 32 sums C[m] = Σ<sub>k</sub> cos(m(2k + 1)π/64) · S[k], m = 0 … 31, with sign changes and one zero: V[j] = C[16 + j] for j = 0 … 15, V[16] = 0, V[32 − j] = −V[j], and the second half from C[0..16] in the same way. SYN computes the 32 sums (1 024 MAC) and stores only C, which halves the history memory: the U RAM holds 16 slots × 32 values per channel, 1 024 words of 24 bits for both channels in two blocks.</p>
+<fig id="f_synth" src="fig/synth.svg">Polyphase synthesis: matrixing into C[m], the U RAM, the window, and the synthesis window D.</fig>
+<p>The output samples are pcm[j] = Σ<sub>i = 0..15</sub> D[32i + j] · V<sub>t−i</sub>[j + 32·(i mod 2)], sixteen products per sample, 512 per slot. An address generator turns (i, j) into the slot of U and the index m of C, with its sign; the cosine table for the matrixing has 128 entries of a quarter wave, indexed by m(2k + 1) mod 256. D has 512 entries in s1.16, with the sign of every second 64-block folded in as in the standard's table. A slot costs 1 536 clocks per channel, a granule 2 × 18 × 1 536 = 55 k clocks.</p>
+<p>The left channel's 32 samples wait in a 32-entry staging RAM; when the right channel's slot produces its samples, SYN pushes 32 stereo pairs into the PCM FIFO ([[f_w_synslot]]). SYN checks for 32 free entries before starting a left-channel slot, so it never blocks in the middle of a slot.</p>
+<fig id="f_w_synslot" src="fig/w_synslot.svg">One time slot: matrixing and windowing for the left channel, then for the right channel, which pushes the pairs.</fig>
+
+<h2 id="synbudget">Schedule and budget</h2>
+<tab id="t_synbudget" cap="SYN clocks per granule (estimate, two channels, long blocks)">
+<table>
+<tr><th>Phase</th><th>Work</th><th>Clocks</th></tr>
+<tr><td>IMDCT</td><td>2 channels × 32 subbands × ≈ 370</td><td>23 700</td></tr>
+<tr><td>matrixing</td><td>2 × 18 slots × 1 024</td><td>36 900</td></tr>
+<tr><td>window and sum</td><td>2 × 18 slots × 512</td><td>18 400</td></tr>
+<tr><td>overhead</td><td>pipeline fill per loop, FIFO checks</td><td>≈ 2 000</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>≈ 81 000</b> (1.5 ms at 54 MHz, for 13.06 ms of audio at 44.1 kHz)</td></tr>
+</table>
+</tab>
+<p>SYN is busy 11.5 % of the time at 44.1 kHz stereo and 12.5 % at 48 kHz. A second MAC would halve this, but there is no need: the margin is 8× real time, and the free time lets SYN catch up after the firmware is slowed by a long FatFs operation. An option kept for a later version is to give SPE's MAC to SYN when SPE is idle.</p>
+
+<h2 id="pcmout">PCM output</h2>
+<p>The final sum is rounded to nearest at bit 5 (s3.20 → s0.15), saturated to ±32 767. Samples go to the AUD block's PCM FIFO as {L[15:0], R[15:0]} words. The SYN side of the FIFO is in <code>clk_sys</code>, so the decoder knows nothing about the audio clock.</p>
+
+<h1 id="aud">Audio Output</h1>
+<p>The audio block (AUD, 0x2500_0000) takes PCM words from SYN (or from the CPU), crosses them into the audio clock domain, applies volume and mute, and serialises them to the amplifier ([[f_audio]]).</p>
+<fig id="f_audio" src="fig/audio.svg">The audio block: dual-clock PCM FIFO, volume, serializer and the status registers.</fig>
+
+<h2 id="pcmfifo">PCM FIFO and the clock crossing</h2>
+<p>The PCM FIFO is 1 024 stereo frames of 32 bits in two BSRAM blocks used as a true dual-clock memory: SYN writes on <code>clk_sys</code>, the serializer reads on <code>clk_aud</code>. Pointers are 11 bits (10 address bits and a wrap bit), Gray-coded, and cross through two flip-flops in each direction ([[f_w_pcmcdc]]). Both FULL (write side) and EMPTY (read side) are pessimistic, so the FIFO can neither overflow nor return stale data. LEVEL, in the <code>clk_sys</code> domain, is the write pointer minus the synchronised read pointer; 1 024 frames are 23.2 ms at 44.1 kHz, enough to cover the firmware's longest pause (a FAT cluster chain walk) with margin.</p>
+<fig id="f_w_pcmcdc" src="fig/w_pcmcdc.svg">The PCM FIFO crossing: Gray pointers through two flip-flops each way.</fig>
+<p>The serializer reads one word per frame at the LRCK edge. If the FIFO is empty it sends the last sample again with a fast fade to zero, counts an underrun and raises IRQ 7; the firmware reports underruns on the System page and in the <code>stat</code> command. AUD.CTRL.SRC selects who writes the FIFO: SYN (normal) or the CPU through AUD.PCM_W, which the firmware uses for test tones, beeps and WAV files.</p>
+
+<h2 id="i2s">Serializer and formats</h2>
+<p>BCK is <code>clk_aud</code> divided by D ([[t_rates]]): 64 BCK per frame, two 32-bit slots, the 16-bit sample MSB first. DIN and WS change on the falling edge of BCK and are sampled by the receiver on the rising edge. Three formats are supported ([[f_w_i2s]]): <b>I2S</b> (MSB one BCK after the WS edge, WS low for the left channel), <b>left-justified</b> (MSB at the WS edge, WS high for left) and <b>right-justified</b> (LSB in the last BCK of the slot, 16 or 24 bits). W24 sends the samples as 24-bit words with eight zero LSBs. MONO sends (L + R)/2 on both slots.</p>
+<fig id="f_w_i2s" src="fig/w_i2s.svg">The three serializer formats.</fig>
+
+<h2 id="vol">Volume, mute and start-up</h2>
+<p>The volume stage multiplies each channel by a Q1.15 gain (one 16 × 16 multiplier, used for L and R in turn). The firmware maps the 32 volume steps to gains in 2 dB steps (−62 dB to 0 dB, step 0 is mute). When the gain register changes, the applied gain moves towards it in steps of 1/16 dB per sample, so volume changes never click. MUTE ramps to zero in 2 ms and holds there.</p>
+<p>Start-up follows [[f_w_audstart]]: the firmware sets RUN, so BCK and WS run with zero samples; it raises PA_EN and waits 10 ms for the amplifier to wake up; then it clears MUTE and the gain ramps up while the music starts. Pause and stop do the same in reverse: ramp down, keep the clocks running for 10 ms, then drop PA_EN. A change of sample-rate family (44.1 ↔ 48 kHz) is done while muted and stopped: the clock mux switches, DIV is reloaded, and the start-up sequence runs again.</p>
+<fig id="f_w_audstart" src="fig/w_audstart.svg">Click-free start-up of the amplifier.</fig>
+
+<h2 id="audregs">Registers</h2>
+<tab id="t_audregs" cap="AUD registers (base 0x2500_0000)">
+<table>
+<tr><th style="width:10%">Offset</th><th style="width:15%">Name</th><th style="width:10%">Access</th><th>Info</th></tr>
+<tr><td>0x00</td><td>CTRL</td><td>RW</td><td>[[f_r_aud_ctrl]]</td></tr>
+<tr><td>0x04</td><td>VOL</td><td>RW</td><td>[15:0] left gain, [31:16] right gain, Q1.15 (0x8000 = 1.0)</td></tr>
+<tr><td>0x08</td><td>LEVEL</td><td>R</td><td>[10:0] FIFO level in frames</td></tr>
+<tr><td>0x0C</td><td>SAMPLES</td><td>R</td><td>frames sent since RUN (playback clock for the GUI)</td></tr>
+<tr><td>0x10</td><td>PEAK</td><td>R, clears</td><td>[15:0] max |L|, [31:16] max |R| since the last read</td></tr>
+<tr><td>0x14</td><td>UNDERRUN</td><td>R / W0</td><td>underrun count</td></tr>
+<tr><td>0x18</td><td>NCO</td><td>RW</td><td>phase increment for the fallback mode (BCK = 54 MHz · NCO / 2<sup>32</sup>)</td></tr>
+<tr><td>0x1C</td><td>STATUS</td><td>R</td><td>[0] clock mux switched, [1] ramp active, [2] muted, [3] FIFO empty</td></tr>
+<tr><td>0x20</td><td>PCM_W</td><td>W</td><td>push one {L, R} frame when CTRL.SRC = 1</td></tr>
+<tr><td>0x24</td><td>LOW_TH</td><td>RW</td><td>IRQ 7 when LEVEL falls below this value</td></tr>
+<tr><td>0x28</td><td>SKIP</td><td>RW</td><td>number of frames to discard from the FIFO before output (gapless trimming); counts down</td></tr>
+</table>
+</tab>
+<fig id="f_r_aud_ctrl" src="fig/r_aud_ctrl.svg">AUD.CTRL. FMT: 0 I2S, 1 left-justified, 2 right-justified. FAM: 0 pin 11 (44.1 kHz family), 1 pin 13 (48 kHz family), 2 NCO on clk_sys. DIV/2 holds D/2. SRC: 0 SYN, 1 CPU.</fig>
+</div>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150">
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="150" fill="#ffffff"/>
+<rect x="10.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="66.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">gen tables</text>
+<text x="66.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">tools/gen_*.py → .hex</text>
+<rect x="135.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="191.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">firmware</text>
+<text x="191.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">riscv gcc -Os → fw.hex</text>
+<path d="M122.0,55.0 L135.0,55.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="260.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="316.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">Yosys</text>
+<text x="316.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">synth_gowin</text>
+<path d="M247.0,55.0 L260.0,55.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="385.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="441.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">nextpnr</text>
+<text x="441.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">himbaechel GW2AR-18</text>
+<path d="M372.0,55.0 L385.0,55.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="510.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="566.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">Apicula</text>
+<text x="566.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">gowin_pack → .fs</text>
+<path d="M497.0,55.0 L510.0,55.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="635.0" y="30.0" width="112.0" height="50.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="691.0" y="52.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">openFPGALoader</text>
+<text x="691.0" y="64.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">-b tangnano20k</text>
+<path d="M622.0,55.0 L635.0,55.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="10.0" y="110.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#555" text-anchor="start">Fallback: the same RTL and .cst in a Gowin EDA project (gw_sh build.tcl) if a primitive or the in-package SDRAM is not handled by the open flow.</text>
+<text x="10.0" y="124.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#555" text-anchor="start">Firmware-only changes: make fw &amp;&amp; tools/patch_bram.py swaps the RAM init in the packed bitstream without place and route (open flow).</text>
+</svg>

@@ -1,0 +1,50 @@
+{
+ "signal": [
+  {
+   "name": "CS",
+   "wave": "1.0.............."
+  },
+  {
+   "name": "SCK",
+   "wave": "0..p.......0....."
+  },
+  {
+   "name": "MOSI",
+   "wave": "x..========x.....",
+   "data": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "name": "MISO",
+   "wave": "z..========z.....",
+   "data": [
+    "b7",
+    "b6",
+    "b5",
+    "b4",
+    "b3",
+    "b2",
+    "b1",
+    "b0"
+   ]
+  },
+  {
+   "name": "DATA rd",
+   "wave": "0..........10...."
+  }
+ ],
+ "config": {
+  "hscale": 0.9
+ },
+ "head": {
+  "text": "SPI mode 0: MOSI changes on the falling SCK edge, MISO is sampled on the rising edge, MSB first"
+ }
+}

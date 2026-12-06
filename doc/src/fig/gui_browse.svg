@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#0a0e1d"/><stop offset="1" stop-color="#1b2142"/></linearGradient><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2fd6e8"/><stop offset="0.6" stop-color="#9b7bff"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient><linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset="0.55" stop-color="#7b4bff"/><stop offset="1" stop-color="#1fb6d6"/></linearGradient><linearGradient id="prog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fd6e8"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient></defs>
+<rect x="0" y="0" width="480" height="272" fill="url(#bg)"/>
+<rect x="0.0" y="0.0" width="480.0" height="16.0" rx="0" fill="#070a16" stroke="none" stroke-width="0" fill-opacity="1.0"/>
+<circle cx="6.5" cy="10.0" r="2.4" fill="#ff4f8b" stroke="#ff4f8b" stroke-width="0.5"/>
+<line x1="8.6" y1="10.0" x2="8.6" y2="3.0" stroke="#ff4f8b" stroke-width="1.3"/>
+<line x1="8.6" y1="3.0" x2="12.0" y2="5.5" stroke="#ff4f8b" stroke-width="1.3"/>
+<text x="16.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#e9ecff" text-anchor="start">NanoMP3</text>
+<text x="88.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">Browse</text>
+<path d="M378,4 L383,4 L386,7 L386,14 L378,14 Z" fill="none" stroke="#5be38a" stroke-width="1.2"/>
+<path d="M394,7 L397,7 L401,3 L401,14 L397,10 L394,10 Z" fill="#e9ecff" stroke="none" stroke-width="1"/>
+<text x="408.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">18</text>
+<text x="432.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">21:47</text>
+<line x1="0.0" y1="16.0" x2="480.0" y2="16.0" stroke="#2a3160" stroke-width="1"/>
+<rect x="0.0" y="16.0" width="480.0" height="16.0" rx="0" fill="#ffffff" stroke="none" stroke-width="0" fill-opacity="0.04"/>
+<path d="M10,23 L13,23 L14.5,21 L19,21 L19,29 L10,29 Z" fill="#ffc857" stroke="none" stroke-width="1"/>
+<text x="24.0" y="28.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#e9ecff" text-anchor="start">/MUSIC/Night Drive</text>
+<text x="368.0" y="28.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">12 files</text>
+<path d="M20,38 L23,38 L24.5,36 L29,36 L29,44 L20,44 Z" fill="#ffc857" stroke="none" stroke-width="1"/>
+<text x="32.0" y="44.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#ffc857" text-anchor="start">..</text>
+<path d="M20,54 L23,54 L24.5,52 L29,52 L29,60 L20,60 Z" fill="#ffc857" stroke="none" stroke-width="1"/>
+<text x="32.0" y="60.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#ffc857" text-anchor="start">Bonus Tracks</text>
+<circle cx="22.5" cy="75.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="75.0" x2="24.6" y2="67.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="67.0" x2="28.0" y2="69.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">01 Overture.mp3</text>
+<text x="416.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">3:41</text>
+<circle cx="22.5" cy="91.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="91.0" x2="24.6" y2="83.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="83.0" x2="28.0" y2="85.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">02 Night Drive.mp3</text>
+<text x="416.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">4:12</text>
+<rect x="8.0" y="96.0" width="448.0" height="16.0" rx="0" fill="#ff4f8b" stroke="none" stroke-width="0" fill-opacity="0.32"/>
+<rect x="8.0" y="96.0" width="2.0" height="16.0" rx="0" fill="#ff4f8b" stroke="none" stroke-width="0"/>
+<circle cx="22.5" cy="107.0" r="2.4" fill="#ff4f8b" stroke="#ff4f8b" stroke-width="0.5"/>
+<line x1="24.6" y1="107.0" x2="24.6" y2="99.0" stroke="#ff4f8b" stroke-width="1.3"/>
+<line x1="24.6" y1="99.0" x2="28.0" y2="101.5" stroke="#ff4f8b" stroke-width="1.3"/>
+<text x="32.0" y="108.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#e9ecff" text-anchor="start">03 Neon Boulevard.mp3</text>
+<text x="416.0" y="108.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">4:56</text>
+<path d="M392,100 L400,104.0 L392,108 Z" fill="#ff4f8b" stroke="none" stroke-width="1"/>
+<circle cx="22.5" cy="123.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="123.0" x2="24.6" y2="115.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="115.0" x2="28.0" y2="117.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">04 Chrome Hearts.mp3</text>
+<text x="416.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">5:03</text>
+<circle cx="22.5" cy="139.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="139.0" x2="24.6" y2="131.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="131.0" x2="28.0" y2="133.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="140.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">05 Static Rain.mp3</text>
+<text x="416.0" y="140.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">3:58</text>
+<circle cx="22.5" cy="155.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="155.0" x2="24.6" y2="147.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="147.0" x2="28.0" y2="149.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="156.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">06 Afterglow (Extended).mp3</text>
+<text x="416.0" y="156.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">7:21</text>
+<circle cx="22.5" cy="171.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="171.0" x2="24.6" y2="163.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="163.0" x2="28.0" y2="165.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="172.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">07 Tunnel Lights.mp3</text>
+<text x="416.0" y="172.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">4:34</text>
+<circle cx="22.5" cy="187.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="187.0" x2="24.6" y2="179.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="179.0" x2="28.0" y2="181.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="188.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">08 Signal Lost.mp3</text>
+<text x="416.0" y="188.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">3:27</text>
+<circle cx="22.5" cy="203.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="203.0" x2="24.6" y2="195.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="195.0" x2="28.0" y2="197.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="204.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">09 Arcade Heart.mp3</text>
+<text x="416.0" y="204.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">4:05</text>
+<circle cx="22.5" cy="219.0" r="2.4" fill="#2fd6e8" stroke="#2fd6e8" stroke-width="0.5"/>
+<line x1="24.6" y1="219.0" x2="24.6" y2="211.0" stroke="#2fd6e8" stroke-width="1.3"/>
+<line x1="24.6" y1="211.0" x2="28.0" y2="213.5" stroke="#2fd6e8" stroke-width="1.3"/>
+<text x="32.0" y="220.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#cfd5f5" text-anchor="start">10 Morning Static.mp3</text>
+<text x="416.0" y="220.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">6:12</text>
+<text x="32.0" y="236.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#566092" text-anchor="start">cover.bmp</text>
+<rect x="470.0" y="34.0" width="3.0" height="216.0" rx="1.5" fill="#2a3160" stroke="none" stroke-width="0"/>
+<rect x="470.0" y="60.0" width="3.0" height="90.0" rx="1.5" fill="#2fd6e8" stroke="none" stroke-width="0"/>
+<rect x="0.0" y="256.0" width="480.0" height="16.0" rx="0" fill="#070a16" stroke="none" stroke-width="0" fill-opacity="1.0"/>
+<line x1="0.0" y1="256.0" x2="480.0" y2="256.0" stroke="#2a3160" stroke-width="1"/>
+<rect x="6.0" y="258.0" width="20.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="8.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">S1</text>
+<text x="32.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">down</text>
+<rect x="78.0" y="258.0" width="20.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="80.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">S2</text>
+<text x="104.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">open/play</text>
+<rect x="190.0" y="258.0" width="60.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="192.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">hold S2</text>
+<text x="256.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">back</text>
+<rect x="302.0" y="258.0" width="28.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="304.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">enc</text>
+<text x="336.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">scroll</text>
+</svg>

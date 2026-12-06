@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="250" viewBox="0 0 740 250">
+<rect x="0" y="0" width="740" height="250" fill="#ffffff"/>
+<text x="10.0" y="14.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start" font-style="italic">thousands of clock cycles per granule and channel in L3D (1 MAC per clock), next to what the step does</text>
+<text x="142.0" y="39.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">Huffman decode</text>
+<rect x="150.0" y="26.0" width="38.8" height="18.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.9"/>
+<text x="193.8" y="39.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="start">2.5 k</text>
+<text x="228.8" y="39.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">≈ 1.5 clocks per codeword + zero fill (software: ≈ 40)</text>
+<text x="142.0" y="63.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">requantize</text>
+<rect x="150.0" y="50.0" width="9.0" height="18.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.9"/>
+<text x="164.0" y="63.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="start">0.58 k</text>
+<text x="199.0" y="63.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">pow 4/3 + 2^(q/4): table + 1 multiply</text>
+<text x="142.0" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">stereo (M/S)</text>
+<rect x="150.0" y="74.0" width="9.0" height="18.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.9"/>
+<text x="164.0" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="start">0.58 k</text>
+<text x="199.0" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">2 multiplies per line pair</text>
+<text x="142.0" y="111.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">alias reduction</text>
+<rect x="150.0" y="98.0" width="15.5" height="18.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.9"/>
+<text x="170.5" y="111.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="start">1 k</text>
+<text x="205.5" y="111.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">31 × 8 butterflies, 4 multiplies</text>
+<text x="142.0" y="135.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">IMDCT + window</text>
+<rect x="150.0" y="122.0" width="182.9" height="18.0" rx="1" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.9"/>
+<text x="337.9" y="135.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#382c6b" text-anchor="start">11.8 k</text>
+<text x="372.9" y="135.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">32 × (324 + 36) MAC</text>
+<text x="142.0" y="159.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">polyphase synthesis</text>
+<rect x="150.0" y="146.0" width="427.8" height="18.0" rx="1" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.9"/>
+<text x="582.8" y="159.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#382c6b" text-anchor="start">27.6 k</text>
+<text x="617.8" y="159.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">18 × (1 024 + 512) MAC</text>
+<text x="142.0" y="183.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">scalefactors + gains</text>
+<rect x="150.0" y="170.0" width="9.3" height="18.0" rx="1" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="164.3" y="183.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333333" text-anchor="start">0.6 k</text>
+<text x="199.3" y="183.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">PicoRV32 cycles, through BS_GET (not L3D)</text>
+<text x="142.0" y="207.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.8" font-weight="400" fill="#333" text-anchor="end">headers, side info, copy</text>
+<rect x="150.0" y="194.0" width="14.0" height="18.0" rx="1" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="168.9" y="207.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333333" text-anchor="start">0.9 k</text>
+<text x="203.9" y="207.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="start">PicoRV32 cycles, share per granule and channel</text>
+<text x="150.0" y="232.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="500" fill="#c84063" text-anchor="start">L3D total ≈ 44 k cycles per granule and channel → 153 granule-channels/s at 44.1 kHz stereo → 6.7 M cycles/s = 12.5 % of 54 MHz</text>
+</svg>

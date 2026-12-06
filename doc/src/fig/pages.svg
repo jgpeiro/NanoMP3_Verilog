@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180">
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="180" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="150.0" height="60.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="95.0" y="81.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">Now Playing</text>
+<rect x="210.0" y="50.0" width="150.0" height="60.0" rx="3" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1.1"/>
+<text x="285.0" y="81.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">Browse</text>
+<rect x="400.0" y="50.0" width="150.0" height="60.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="475.0" y="81.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">Settings / EQ</text>
+<rect x="590.0" y="50.0" width="150.0" height="60.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="665.0" y="81.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">System</text>
+<path d="M170.0,70.0 L210.0,70.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="190.0" y="64.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">hold S2</text>
+<path d="M210.0,92.0 L170.0,92.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="190.0" y="104.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">S2 on a file</text>
+<path d="M95.0,50.0 L95.0,26.0 L475.0,26.0 L475.0,50.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="285.0" y="21.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">hold S1 (menu): S1 cycles pages</text>
+<path d="M475.0,110.0 L475.0,136.0 L95.0,136.0 L95.0,110.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="285.0" y="148.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">hold S2 = back to Now Playing</text>
+<path d="M550.0,80.0 L590.0,80.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="570.0" y="74.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">S1 page</text>
+<text x="380.0" y="172.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#666" text-anchor="middle" font-style="italic">Every page can also be reached from the shell (page now | browse | eq | sys); the encoder adjusts the focused control.</text>
+</svg>

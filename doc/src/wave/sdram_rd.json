@@ -1,0 +1,67 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p...........|...."
+  },
+  {
+   "name": "cmd",
+   "wave": "=3=4444=====|=5=.",
+   "data": [
+    "NOP",
+    "ACT",
+    "NOP",
+    "RD c0",
+    "RD c1",
+    "RD c2",
+    "RD c3",
+    "\u2026",
+    "\u2026",
+    "\u2026",
+    "\u2026",
+    "\u2026",
+    "RD c239",
+    "PRE",
+    "NOP"
+   ]
+  },
+  {
+   "name": "BA, A",
+   "wave": "x3x4444xxxxx|4=x.",
+   "data": [
+    "b, row",
+    "0",
+    "1",
+    "2",
+    "3",
+    "239",
+    "b"
+   ]
+  },
+  {
+   "name": "DQ",
+   "wave": "z.....6666666|66z",
+   "data": [
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d238",
+    "d239"
+   ]
+  },
+  {
+   "name": "lb_we",
+   "wave": "0......1.....|.10"
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "display line fetch: ACT, tRCD = 2, 240 back-to-back reads, data 2 clocks later, PRE; \u2248 246 clocks of 3 150"
+ }
+}

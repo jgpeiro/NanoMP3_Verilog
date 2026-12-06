@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220">
+<rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+<rect x="14.0" y="30.0" width="170.0" height="90.0" rx="2" fill="#fafafa" stroke="#ddd" stroke-width="0.6"/>
+<text x="99.0" y="22.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1d4a80" text-anchor="middle">type 0: normal (long)</text>
+<polyline points="16.4,110.7 21.1,104.1 25.8,97.6 30.5,91.1 35.2,84.9 40.0,78.9 44.7,73.2 49.4,67.7 54.1,62.7 58.9,58.0 63.6,53.7 68.3,49.9 73.0,46.6 77.8,43.8 82.5,41.5 87.2,39.8 91.9,38.7 96.6,38.1 101.4,38.1 106.1,38.7 110.8,39.8 115.5,41.5 120.2,43.8 125.0,46.6 129.7,49.9 134.4,53.7 139.1,58.0 143.9,62.7 148.6,67.7 153.3,73.2 158.0,78.9 162.8,84.9 167.5,91.1 172.2,97.6 176.9,104.1 181.6,110.7" fill="none" stroke="#6c9bd2" stroke-width="1.4"/>
+<line x1="99.0" y1="34.0" x2="99.0" y2="118.0" stroke="#bbb" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="18.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="start">0</text>
+<text x="180.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="end">35</text>
+<rect x="200.0" y="30.0" width="170.0" height="90.0" rx="2" fill="#fafafa" stroke="#ddd" stroke-width="0.6"/>
+<text x="285.0" y="22.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#24562e" text-anchor="middle">type 1: start</text>
+<polyline points="202.4,110.7 207.1,104.1 211.8,97.6 216.5,91.1 221.2,84.9 226.0,78.9 230.7,73.2 235.4,67.7 240.1,62.7 244.9,58.0 249.6,53.7 254.3,49.9 259.0,46.6 263.8,43.8 268.5,41.5 273.2,39.8 277.9,38.7 282.6,38.1 287.4,38.0 292.1,38.0 296.8,38.0 301.5,38.0 306.2,38.0 311.0,38.0 315.7,38.7 320.4,43.8 325.1,53.7 329.9,67.7 334.6,84.9 339.3,104.1 344.0,114.0 348.8,114.0 353.5,114.0 358.2,114.0 362.9,114.0 367.6,114.0" fill="none" stroke="#6fae7a" stroke-width="1.4"/>
+<line x1="285.0" y1="34.0" x2="285.0" y2="118.0" stroke="#bbb" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="204.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="start">0</text>
+<text x="366.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="end">35</text>
+<rect x="386.0" y="30.0" width="170.0" height="90.0" rx="2" fill="#fafafa" stroke="#ddd" stroke-width="0.6"/>
+<text x="471.0" y="22.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="middle">type 2: 3 short</text>
+<polyline points="416.7,104.1 421.4,84.9 426.1,67.7 430.9,53.7 435.6,43.8 440.3,38.7 445.0,38.7 449.8,43.8 454.5,53.7 459.2,67.7 463.9,84.9 468.6,104.1" fill="none" stroke="#c84063" stroke-width="1.4"/>
+<polyline points="445.0,104.1 449.8,84.9 454.5,67.7 459.2,53.7 463.9,43.8 468.6,38.7 473.4,38.7 478.1,43.8 482.8,53.7 487.5,67.7 492.2,84.9 497.0,104.1" fill="none" stroke="#c84063" stroke-width="1.4"/>
+<polyline points="473.4,104.1 478.1,84.9 482.8,67.7 487.5,53.7 492.2,43.8 497.0,38.7 501.7,38.7 506.4,43.8 511.1,53.7 515.9,67.7 520.6,84.9 525.3,104.1" fill="none" stroke="#c84063" stroke-width="1.4"/>
+<line x1="471.0" y1="34.0" x2="471.0" y2="118.0" stroke="#bbb" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="390.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="start">0</text>
+<text x="552.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="end">35</text>
+<rect x="572.0" y="30.0" width="170.0" height="90.0" rx="2" fill="#fafafa" stroke="#ddd" stroke-width="0.6"/>
+<text x="657.0" y="22.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7d420c" text-anchor="middle">type 3: stop</text>
+<polyline points="574.4,114.0 579.1,114.0 583.8,114.0 588.5,114.0 593.2,114.0 598.0,114.0 602.7,104.1 607.4,84.9 612.1,67.7 616.9,53.7 621.6,43.8 626.3,38.7 631.0,38.0 635.8,38.0 640.5,38.0 645.2,38.0 649.9,38.0 654.6,38.0 659.4,38.1 664.1,38.7 668.8,39.8 673.5,41.5 678.2,43.8 683.0,46.6 687.7,49.9 692.4,53.7 697.1,58.0 701.9,62.7 706.6,67.7 711.3,73.2 716.0,78.9 720.8,84.9 725.5,91.1 730.2,97.6 734.9,104.1 739.6,110.7" fill="none" stroke="#e39b4f" stroke-width="1.4"/>
+<line x1="657.0" y1="34.0" x2="657.0" y2="118.0" stroke="#bbb" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="576.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="start">0</text>
+<text x="738.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#888" text-anchor="end">35</text>
+<text x="14.0" y="150.0" font-family="'Roboto Mono', monospace" font-size="7.5" font-weight="400" fill="#333" text-anchor="start">IMDCT:  z[i] = Σ_{k=0..17} X[k] · cos(π/72 · (2i + 19)(2k + 1)),  i = 0…35.  Only 18 outputs are distinct:</text>
+<text x="14.0" y="164.0" font-family="'Roboto Mono', monospace" font-size="7.5" font-weight="400" fill="#333" text-anchor="start">z[9..17] = −z[8..0] and z[27..35] = z[26..18]. The 18 × 18 cosine table (324 words) is shared by every subband.</text>
+<text x="14.0" y="178.0" font-family="'Roboto Mono', monospace" font-size="7.5" font-weight="400" fill="#333" text-anchor="start">out[i] = w[i]·z[i] + ov[sb][i] (i &lt; 18);  ov[sb][i] = w[i+18]·z[i+18];  odd sb: negate odd out[i] (frequency inversion).</text>
+<text x="14.0" y="198.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#666" text-anchor="start" font-style="italic">Short blocks: three 12-point IMDCTs (6 × 6 distinct MAC each) placed at offsets 6, 12, 18 of the 36-sample window.</text>
+</svg>

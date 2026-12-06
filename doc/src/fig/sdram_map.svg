@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="210" viewBox="0 0 700 210">
+<rect x="0" y="0" width="700" height="210" fill="#ffffff"/>
+<text x="150.0" y="25.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10000000</text>
+<rect x="160.0" y="8.0" width="110.0" height="26.0" rx="2" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1"/>
+<text x="215.0" y="25.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">FB0</text>
+<text x="280.0" y="25.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">framebuffer 0: 512 × 272 × 2 B (stride 1 KB)</text>
+<text x="690.0" y="25.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">512 KB</text>
+<text x="150.0" y="55.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10080000</text>
+<rect x="160.0" y="38.0" width="110.0" height="26.0" rx="2" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1"/>
+<text x="215.0" y="55.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">FB1</text>
+<text x="280.0" y="55.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">framebuffer 1 (double buffering)</text>
+<text x="690.0" y="55.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">512 KB</text>
+<text x="150.0" y="85.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10100000</text>
+<rect x="160.0" y="68.0" width="110.0" height="26.0" rx="2" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1"/>
+<text x="215.0" y="85.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">ASSETS</text>
+<text x="280.0" y="85.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">icons, 1-bpp big fonts, wallpaper (from SD)</text>
+<text x="690.0" y="85.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">512 KB</text>
+<text x="150.0" y="115.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10180000</text>
+<rect x="160.0" y="98.0" width="110.0" height="26.0" rx="2" fill="#fde3c8" stroke="#e39b4f" stroke-width="1"/>
+<text x="215.0" y="115.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7d420c" text-anchor="middle">FILEBUF</text>
+<text x="280.0" y="115.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">file read-ahead ring 512 KB (1 024 sectors)</text>
+<text x="690.0" y="115.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">512 KB</text>
+<text x="150.0" y="145.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10200000</text>
+<rect x="160.0" y="128.0" width="110.0" height="26.0" rx="2" fill="#d8eedb" stroke="#6fae7a" stroke-width="1"/>
+<text x="215.0" y="145.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">DIRCACHE</text>
+<text x="280.0" y="145.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">directory + playlist cache (64 B × 16 K entries)</text>
+<text x="690.0" y="145.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">1024 KB</text>
+<text x="150.0" y="175.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x10300000</text>
+<rect x="160.0" y="158.0" width="110.0" height="26.0" rx="2" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1"/>
+<text x="215.0" y="175.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">HEAP</text>
+<text x="280.0" y="175.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">free for the firmware (sbrk), 5 MB</text>
+<text x="690.0" y="175.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#666" text-anchor="end">5120 KB</text>
+<text x="150.0" y="200.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x1080_0000</text>
+</svg>

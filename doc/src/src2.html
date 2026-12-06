@@ -1,0 +1,106 @@
+<div class="main">
+<h1 id="hw">Hardware Platform</h1>
+<p>The Tang Nano 20K carries a Gowin GW2AR-LV18QN88C8/I7: the GW2A-18 fabric (20 736 LUT4, 15 552 flip-flops, 46 blocks of 18 Kbit BSRAM, 48 18×18 multipliers, two PLLs) with a 64 Mbit, 32-bit wide SDR SDRAM die in the same QN88 package. The SDRAM is reached through dedicated internal pins, not through package balls. The BL616 next to the FPGA programs it over JTAG, bridges a UART to USB-C and controls the MS5351 clock generator, which feeds three more clock inputs of the FPGA. [[f_board]] shows the parts NanoMP3 uses.</p>
+<fig id="f_board" src="fig/board.svg">The Tang Nano 20K and the parts NanoMP3 uses, with their FPGA pins. The KY-040 encoder is optional and shares nets with LEDs 3–5.</fig>
+
+<h2 id="pins">Pin assignment</h2>
+<p>All user I/O is LVCMOS33. The LCD, LED, button and UART pins are the ones used by Sipeed's examples and by the earlier Tang Nano 20K projects; the TF card and audio pins come from Sipeed's audio example and the board's TF slot wiring. [[t_pins]] is the content of <code>constr/tangnano20k.cst</code>.</p>
+<tab id="t_pins" cap="FPGA pins used by NanoMP3">
+<table>
+<tr><th style="width:22%">Signal</th><th style="width:22%">Pin(s)</th><th style="width:12%">Dir</th><th>Notes</th></tr>
+<tr><td><code>clk_27</code></td><td>4</td><td>in</td><td>27 MHz crystal oscillator</td></tr>
+<tr><td><code>mclk_44</code>, <code>mclk_48</code></td><td>11, 13</td><td>in</td><td>MS5351 CLK1 = 22.5792 MHz, CLK2 = 24.576 MHz (assumption A2)</td></tr>
+<tr><td><code>uart_tx</code>, <code>uart_rx</code></td><td>69, 70</td><td>out, in</td><td>to the BL616 USB-serial bridge</td></tr>
+<tr><td><code>btn_s1</code>, <code>btn_s2</code></td><td>88, 87</td><td>in</td><td>active high, PULL_MODE=DOWN</td></tr>
+<tr><td><code>led_n[2:0]</code></td><td>17, 16, 15</td><td>out</td><td>active low; heartbeat, SD activity, error</td></tr>
+<tr><td><code>enc_clk</code>, <code>enc_dt</code>, <code>enc_sw</code></td><td>20, 19, 18</td><td>in</td><td>optional KY-040; PULL_MODE=UP. Without it, LEDs 3–5</td></tr>
+<tr><td><code>ws2812</code></td><td>79</td><td>out</td><td>on-board RGB LED</td></tr>
+<tr><td><code>lcd_clk</code>, <code>lcd_de</code></td><td>77, 48</td><td>out</td><td>9 MHz DCLK, data enable; DRIVE=24 as in the earlier projects</td></tr>
+<tr><td><code>lcd_hs</code>, <code>lcd_vs</code></td><td>25, 26</td><td>out</td><td>sync pulses</td></tr>
+<tr><td><code>lcd_r[4:0]</code></td><td>38, 39, 40, 41, 42</td><td>out</td><td>r[0] = 42 … r[4] = 38</td></tr>
+<tr><td><code>lcd_g[5:0]</code></td><td>32, 33, 34, 35, 36, 37</td><td>out</td><td>g[0] = 37 … g[5] = 32</td></tr>
+<tr><td><code>lcd_b[4:0]</code></td><td>27, 28, 29, 30, 31</td><td>out</td><td>b[0] = 31 … b[4] = 27</td></tr>
+<tr><td><code>sd_sck</code>, <code>sd_mosi</code></td><td>83, 82</td><td>out</td><td>TF CLK, CMD</td></tr>
+<tr><td><code>sd_miso</code>, <code>sd_cs_n</code></td><td>84, 81</td><td>in, out</td><td>TF DAT0, DAT3; DAT1 (85) and DAT2 (80) inputs with pull-ups</td></tr>
+<tr><td><code>hp_bck</code>, <code>hp_ws</code>, <code>hp_din</code></td><td>56, 55, 54</td><td>out</td><td>I2S to the amplifier</td></tr>
+<tr><td><code>pa_en</code></td><td>51</td><td>out</td><td>amplifier enable (shutdown when low)</td></tr>
+<tr><td>SDRAM</td><td>internal</td><td>—</td><td><code>O_sdram_*</code>, <code>IO_sdram_dq[31:0]</code>: clock, CKE, CS, RAS, CAS, WE, A[10:0], BA[1:0], DQM[3:0]</td></tr>
+</table>
+</tab>
+
+<h2 id="audiohw">Audio output path</h2>
+<p>The amplifier is a filterless class-D device with a digital input: it takes I2S directly, derives its internal clocks from BCK, and drives a 4–8 Ω speaker on the board's two-pin connector. It needs no master clock and accepts 8–96 kHz with 32, 48 or 64 BCK per frame. Its default channel selection plays the mix (L + R)/2, which is what a single speaker should play. PA_EN switches it between shutdown and operation; it is low after reset and the firmware raises it only when the serializer already sends clocks (Chapter 8), because a class-D amplifier that wakes up on a stopped or changing clock is the classic source of pops.</p>
+<p>For better sound the same serializer can drive an external I2S DAC (for example a PCM5102A module) on four free header pins, chosen at milestone M4 from the board schematic. That option adds MCLK (256 fs from the audio master clock divided by two) and duplicates BCK, LRCK and DIN; the format bits of AUD.CTRL select what the DAC expects.</p>
+
+<h2 id="clocksrc">Clock sources</h2>
+<p>The 27 MHz crystal on pin 4 is the only clock that is always present. It feeds rPLL 0, which makes the 54 MHz system clock and a phase-shifted copy for the SDRAM. A 54 MHz clock cannot produce audio sample rates exactly: 44 100 Hz × 64 = 2.8224 MHz is not 54 MHz divided by an integer, and the best rPLL settings from 27 MHz miss 22.5792 MHz by 0.35 % and have no setting within 1 % of 24.576 MHz. The MS5351 solves this: it is a three-output fractional clock synthesizer controlled by the BL616 and wired to FPGA pins 10, 11 and 13. NanoMP3 uses CLK1 and CLK2 as the two audio master clocks, 512 × 44.1 kHz and 512 × 48 kHz. Every sample rate from 8 to 48 kHz is then an integer division of one of them ([[t_rates]]).</p>
+<tab id="t_rates" cap="Sample rates, their master clock and the BCK divider D (BCK = 64 fs = clk_aud / D)">
+<table>
+<tr><th>fs (kHz)</th><th>MPEG</th><th>Master clock</th><th>D</th><th>BCK (MHz)</th><th>Granule (ms)</th></tr>
+<tr><td>48</td><td>1</td><td>24.576 MHz (pin 13)</td><td>8</td><td>3.072</td><td>12.0</td></tr>
+<tr><td>44.1</td><td>1</td><td>22.5792 MHz (pin 11)</td><td>8</td><td>2.8224</td><td>13.06</td></tr>
+<tr><td>32</td><td>1</td><td>24.576 MHz</td><td>12</td><td>2.048</td><td>18.0</td></tr>
+<tr><td>24, 22.05, 16</td><td>2 (LSF)</td><td>24.576 / 22.5792 / 24.576</td><td>16, 16, 24</td><td>1.536, 1.4112, 1.024</td><td>24.0, 26.1, 36.0</td></tr>
+<tr><td>12, 11.025, 8</td><td>2.5</td><td>24.576 / 22.5792 / 24.576</td><td>32, 32, 48</td><td>0.768, 0.7056, 0.512</td><td>48.0, 52.2, 72.0</td></tr>
+</table>
+</tab>
+
+<h2 id="lcdhw">LCD module</h2>
+<p>The Sipeed 4.3-inch panel takes 16-bit RGB565 parallel data with DE, HS, VS and a pixel clock, all at 3.3 V. NanoMP3 uses the timing of the earlier projects: a 9 MHz pixel clock, 525 clocks per line (41 sync, 2 back porch, 480 active, 2 front porch) and 286 lines per frame (10 sync, 2 back porch, 272 active, 2 front porch), 59.9 frames per second. The backlight is powered by the board when the panel is connected and is not controlled by the FPGA.</p>
+
+<h1 id="arch">System Architecture</h1>
+<p>This chapter describes the top level: the blocks and how they connect, the clocks and resets, the bus and the address map, the interrupts and the resource budget.</p>
+
+<h2 id="toplevel">Top level</h2>
+<p>[[f_system]] in Chapter 1 shows the top level. <code>nanomp3_top.v</code> instantiates the rPLL, the reset generator, the clock mux, <code>soc.v</code> and the pin buffers. <code>soc.v</code> holds the PicoRV32, the bus decoder, the RAM and the seven slaves. Two blocks are also SDRAM masters: the display controller (line fetch and blitter) and the CPU's SDRAM window, both through the arbiter of Chapter 9. L3D is a bus slave with no SDRAM access: the firmware copies main data into its reservoir, and its only stream output is the PCM FIFO in the audio block.</p>
+<p>Keeping L3D away from the SDRAM is deliberate. The decoder's working set (reservoir, spectral buffers, overlap, synthesis state, tables) fits into 18 BSRAM blocks, so it never waits for SDRAM and its timing is deterministic. The SDRAM serves the display and the firmware's large buffers, where latency does not matter.</p>
+
+<h2 id="clocks">Clocks and resets</h2>
+<p>[[f_clocks]] shows the clock tree. rPLL 0 multiplies the 27 MHz crystal by two (IDIV_SEL 0, FBDIV_SEL 1, ODIV_SEL 16, VCO 864 MHz), the same setting as the earlier Tang Nano 20K projects. CLKOUT is <code>clk_sys</code> at 54 MHz; CLKOUTP is the same frequency with a programmable phase and drives the SDRAM clock pin, so that the SDRAM samples commands in the middle of the data eye. The phase is a parameter, −90° by default, tuned at bring-up with the SDRAM test of milestone M1.</p>
+<fig id="f_clocks" src="fig/clocks.svg">Clock tree: one rPLL for the system and SDRAM clocks, the LCD on a clock enable, and the two audio master clocks from the MS5351 through a glitch-free mux.</fig>
+<p>Everything in the SoC runs on <code>clk_sys</code>. The LCD timing generator runs on a clock enable, <code>pix_ce</code>, one clock in six; the LCD pixel clock pin is a register that toggles to give 9 MHz with a 50 % duty cycle, and the RGB outputs change on the opposite edge of DCLK. This keeps the display free of clock-domain crossings, as in the earlier projects.</p>
+<p>The audio domain, <code>clk_aud</code>, contains only the read side of the PCM FIFO, the volume stage and the I2S serializer. Its clock comes from a fabric glitch-free mux of pin 11 and pin 13 (two flip-flops per input, the classic "disable the old clock on its own falling edge, then enable the new one" structure). A third input is <code>clk_sys</code> for the fallback mode, in which the serializer derives BCK with a phase accumulator (NCO) instead of a divider; the BCK edges then jitter by one 18.5 ns clock period, which is audible only as a slight noise floor on a good DAC and not at all on the class-D amplifier. SYS.CLKMON counts the edges of pins 11 and 13 in every 1 ms window, so the firmware knows which clocks are present and reports them on the System page.</p>
+<p>Resets: a power-on counter holds <code>rst_sys</code> for 2^15 clocks after the PLL locks. The SDRAM controller then runs its initialisation (200 µs of NOPs, precharge all, eight refreshes, mode register), and only then is the CPU released ([[f_w_reset]]). Holding S1 and S2 together for two seconds, or writing SYS.CTRL.SWRST, resets the SoC without reloading the bitstream. <code>rst_aud</code> is synchronised separately into the audio domain.</p>
+<fig id="f_w_reset" src="fig/w_reset.svg">Power-up sequence: PLL lock, reset counter, SDRAM initialisation, CPU release.</fig>
+
+<h2 id="busmap">Bus and address map</h2>
+<p>The PicoRV32 native memory interface is the system bus: one master, <code>mem_valid</code>/<code>mem_ready</code> handshakes, byte strobes, no bursts. Address bits [31:28] select the region and, in the I/O region 0x2, bits [27:24] select the peripheral ([[f_addrmap]]). RAM and peripheral registers answer in the second clock; SDRAM accesses wait for the arbiter ([[f_w_bus]]). An access to an unmapped address answers 0xDEAD_BEEF, records the address in SYS.BUSERR and raises IRQ 2, so a wild pointer cannot hang the bus.</p>
+<fig id="f_addrmap" src="fig/addrmap.svg">Address map of the PicoRV32.</fig>
+<fig id="f_w_bus" src="fig/w_bus.svg">Bus timing: a RAM fetch, an I/O read and an SDRAM read.</fig>
+<p>The RAM is four 8-bit BSRAM banks, one per byte lane, initialised with the firmware image at synthesis. This avoids 32-bit byte-enable modes that the open flow does not yet handle reliably on GW2A (a lesson from the VVM project). The same four-bank structure is used for L3D's reservoir RAM, which the CPU writes in words and bytes.</p>
+
+<h2 id="irq">Interrupts</h2>
+<p>The interrupt plan below is the design target. Version 1.0 is built with ENABLE_IRQ = 0 and polls every source from the main loop (the UART keeps a 64-byte receive FIFO in hardware, and long answers keep the decoder fed while they wait); the interrupt sources exist in SYS.IRQ_PEND for a later version.</p>
+<tab id="t_irq" cap="Interrupt lines">
+<table>
+<tr><th style="width:8%">IRQ</th><th style="width:22%">Source</th><th>Use</th></tr>
+<tr><td>0, 1</td><td>PicoRV32</td><td>timer (unused), EBREAK / illegal instruction / misaligned access: print a crash report on the UART</td></tr>
+<tr><td>2</td><td>SYS</td><td>bus error</td></tr>
+<tr><td>3</td><td>SYS</td><td>1 ms tick: time base, key repeat, GUI animation timers</td></tr>
+<tr><td>4</td><td>UART</td><td>RX not empty: bytes go to a 256-byte ring so that no command is lost during long SD or FatFs operations</td></tr>
+<tr><td>5</td><td>L3D</td><td>any enabled DONE or ERR bit (normally only ERR and "PCM FIFO below threshold")</td></tr>
+<tr><td>6</td><td>DISP</td><td>vertical sync: the GUI frame starts</td></tr>
+<tr><td>7</td><td>AUD</td><td>FIFO level below LOW_TH (feeding fell behind), underrun</td></tr>
+<tr><td>8, 9</td><td>SD, GPIO</td><td>block done (unused, polled), key event (wakes the GUI from idle)</td></tr>
+</table>
+</tab>
+
+<h2 id="budget">Resource budget</h2>
+<p>Block RAM is the scarce resource. [[f_bsram]] is the original distribution of the 46 blocks; the as-built design uses all 46 with a 16 KB CPU RAM, and logic is the other limit. Measured numbers are in [[a_asbuilt]].</p>
+<fig id="f_bsram" src="fig/bsram.svg">BSRAM budget (18 Kbit blocks).</fig>
+<tab id="t_lut" cap="Logic estimate (LUT4 and flip-flops; multipliers in 18×18 units)">
+<table>
+<tr><th>Block</th><th>LUT4</th><th>FF</th><th>MULT</th><th>Basis of the estimate</th></tr>
+<tr><td>PicoRV32 RV32IMC, IRQ, fast mul, div</td><td>3 500</td><td>1 600</td><td>4</td><td>earlier projects with the same configuration</td></tr>
+<tr><td>bus, RAM banks, SYS, UART, GPIO, WS2812</td><td>1 300</td><td>900</td><td>—</td><td>small state machines and registers</td></tr>
+<tr><td>SDRAM controller + arbiter</td><td>1 000</td><td>600</td><td>—</td><td>3 ports, refresh, init</td></tr>
+<tr><td>display: timing, fetch, text, visualizer, sprite, compositor</td><td>1 600</td><td>900</td><td>—</td><td>per-pixel datapaths at 9 MHz on enables</td></tr>
+<tr><td>blitter</td><td>800</td><td>450</td><td>—</td><td>4 operations, colour interpolation by DDA</td></tr>
+<tr><td>SD SPI + block engine</td><td>500</td><td>350</td><td>—</td><td>CRC7, CRC16, timeouts</td></tr>
+<tr><td>audio: FIFO, volume, serializer, mux, NCO</td><td>500</td><td>400</td><td>2</td><td>16×16 volume multiply per channel, time-shared</td></tr>
+<tr><td>L3D SPE: reservoir, bit readers, Huffman, requantizer, stereo, alias, tap, sequencer</td><td>3 100</td><td>1 400</td><td>2</td><td>two 64-bit barrel windows dominate</td></tr>
+<tr><td>L3D SYN</td><td>1 400</td><td>800</td><td>2</td><td>address generators, one MAC</td></tr>
+<tr><td><b>Total (estimate)</b></td><td><b>≈ 13 700 (66 %)</b></td><td><b>≈ 7 400 (48 %)</b></td><td><b>10 / 48</b></td><td>target ≤ 75 % LUT (R-12)</td></tr>
+</table>
+</tab>
+</div>

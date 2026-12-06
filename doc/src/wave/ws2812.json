@@ -1,0 +1,29 @@
+{
+ "signal": [
+  {
+   "name": "DIN",
+   "wave": "0.1.0.....1...0...1.0.....|0.......",
+   "node": "..a.b.....c...d"
+  },
+  {
+   "name": "bit",
+   "wave": "x.3.........4.......3.....|5.......",
+   "data": [
+    "0",
+    "1",
+    "0",
+    "reset \u2265 50 \u00b5s"
+   ]
+  }
+ ],
+ "edge": [
+  "a<->b 0.35 \u00b5s",
+  "c<->d 0.7 \u00b5s"
+ ],
+ "config": {
+  "hscale": 0.8
+ },
+ "head": {
+  "text": "WS2812: 24 bits GRB, 1.25 \u00b5s per bit (68 clk_sys); the firmware writes GPIO.RGB, the driver sends it at the next frame"
+ }
+}

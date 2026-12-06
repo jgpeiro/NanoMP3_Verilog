@@ -1,0 +1,21 @@
+{
+  "name": "build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto-condensed": "^5.3.0",
+    "@fontsource/roboto-mono": "^5.3.0",
+    "@fontsource/roboto-slab": "^5.3.0",
+    "pagedjs": "^0.4.3",
+    "wavedrom": "^3.11.0",
+    "wavedrom-cli": "^3.2.0"
+  }
+}

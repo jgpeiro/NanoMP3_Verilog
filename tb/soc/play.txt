@@ -1,0 +1,16 @@
+wait entries
+send events on
+wait OK
+send vol 31
+wait OK
+send play 2
+wait PLAY
+sleep 1300
+lcd now.ppm
+send info
+wait OK
+send stat
+wait OK
+send shot
+wait OK
+quit

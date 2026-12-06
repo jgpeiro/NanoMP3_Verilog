@@ -1,0 +1,56 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p........."
+  },
+  {
+   "name": "mem_valid",
+   "wave": "01.01.0..."
+  },
+  {
+   "name": "mem_addr",
+   "wave": "x3.x4.x...",
+   "data": [
+    "BS_GET+4\u00b74",
+    "BS_GET+4\u00b73"
+   ]
+  },
+  {
+   "name": "mem_ready",
+   "wave": "0.10.10..."
+  },
+  {
+   "name": "mem_rdata",
+   "wave": "x.3x.4x...",
+   "data": [
+    "0xB",
+    "5"
+   ]
+  },
+  {
+   "name": "BS_POS",
+   "wave": "=..=..=...",
+   "data": [
+    "1 872",
+    "1 876",
+    "1 879"
+   ]
+  },
+  {
+   "name": "window A",
+   "wave": "5..5..5...",
+   "data": [
+    "1011 0101 1\u2026",
+    "0101 1\u2026",
+    "1\u2026"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1.2
+ },
+ "head": {
+  "text": "bit reader A: a load from BS_GET + 4\u00b7n returns n bits and advances BS_POS"
+ }
+}

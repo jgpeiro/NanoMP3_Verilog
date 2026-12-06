@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="114" viewBox="0 0 560 114">
+<rect x="0" y="0" width="560" height="114" fill="#ffffff"/>
+<rect x="30.0" y="14.0" width="500.0" height="22.0" rx="0" fill="#fff" stroke="#555" stroke-width="1"/>
+<rect x="30.0" y="14.0" width="125.0" height="22.0" rx="0" fill="#f7dbe2" stroke="#555" stroke-width="0.8"/>
+<text x="92.5" y="28.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#222" text-anchor="middle">OP</text>
+<text x="92.5" y="45.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#666" text-anchor="middle">W</text>
+<text x="32.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="start">31</text>
+<text x="153.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="end">28</text>
+<rect x="155.0" y="14.0" width="125.0" height="22.0" rx="0" fill="#e4dff0" stroke="#555" stroke-width="0.8"/>
+<text x="217.5" y="28.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#222" text-anchor="middle">ROP</text>
+<text x="217.5" y="45.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#666" text-anchor="middle">W</text>
+<text x="157.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="start">27</text>
+<text x="278.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="end">24</text>
+<rect x="280.0" y="14.0" width="250.0" height="22.0" rx="0" fill="#f5e7ba" stroke="#555" stroke-width="0.8"/>
+<text x="405.0" y="28.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#222" text-anchor="middle">ARG (op specific)</text>
+<text x="405.0" y="45.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#666" text-anchor="middle">W</text>
+<text x="282.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="start">23</text>
+<text x="528.0" y="11.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="end">16</text>
+<rect x="30.0" y="62.0" width="500.0" height="22.0" rx="0" fill="#fff" stroke="#555" stroke-width="1"/>
+<rect x="30.0" y="62.0" width="500.0" height="22.0" rx="0" fill="#f5e7ba" stroke="#555" stroke-width="0.8"/>
+<text x="280.0" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#222" text-anchor="middle">ARG (op specific)</text>
+<text x="280.0" y="93.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6" font-weight="400" fill="#666" text-anchor="middle">W</text>
+<text x="32.0" y="59.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="start">15</text>
+<text x="528.0" y="59.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="end">0</text>
+</svg>

@@ -1,0 +1,73 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p............"
+  },
+  {
+   "name": "state",
+   "wave": "3.4.4..5.3.4.",
+   "data": [
+    "WALK",
+    "LIN x",
+    "LIN y",
+    "C1",
+    "WALK",
+    "LIN"
+   ]
+  },
+  {
+   "name": "rom_addr",
+   "wave": "=.==.........",
+   "data": [
+    "root+0x2",
+    "p+3",
+    "-"
+   ]
+  },
+  {
+   "name": "leaf",
+   "wave": "0.10.....10.."
+  },
+  {
+   "name": "consume",
+   "wave": "=.===..=.==.=",
+   "data": [
+    "4",
+    "2+0",
+    "13",
+    "13",
+    "1",
+    "5",
+    "3",
+    "9"
+   ]
+  },
+  {
+   "name": "out_valid",
+   "wave": "0..1..1.0..1."
+  },
+  {
+   "name": "(line, is)",
+   "wave": "x..3..4.x..5.",
+   "data": [
+    "(210, 15+4 811)",
+    "(211, \u221215\u22127 120)",
+    "(212, 3)"
+   ]
+  },
+  {
+   "name": "region",
+   "wave": "6............",
+   "data": [
+    "region 1: table 24, linbits 13"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1.1
+ },
+ "head": {
+  "text": "two big values with linbits (table 24): one leaf, then linbits + sign for x and for y"
+ }
+}

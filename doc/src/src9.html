@@ -1,0 +1,81 @@
+<div class="main">
+<h1 id="a_regs" class="appendix">Register Summary</h1>
+<p>Base addresses and the registers of each block, with the section that describes them.</p>
+<tab id="t_regsum" cap="Register summary">
+<table>
+<tr><th style="width:16%">Block</th><th style="width:16%">Base</th><th>Registers</th><th style="width:14%">Described in</th></tr>
+<tr><td>SYS</td><td>0x2000_0000</td><td>ID, VERSION, CTRL, CYCLE_LO/HI, MS, IRQ_PEND, IRQ_MASK, CLKMON11, CLKMON13, BUSERR</td><td>[[t_ioregs]]</td></tr>
+<tr><td>UART</td><td>0x2100_0000</td><td>DATA, STATUS, DIV, IRQ_EN</td><td>[[t_ioregs]]</td></tr>
+<tr><td>SD</td><td>0x2200_0000</td><td>CTRL, DIV, DATA, CMD, ARG, RESP, STATUS, BLK, BUF[512]</td><td>[[t_sdregs]]</td></tr>
+<tr><td>GPIO</td><td>0x2300_0000</td><td>KEYS, KEY_EV, ENC, LED, RGB, CFG</td><td>[[t_ioregs]]</td></tr>
+<tr><td>DISP</td><td>0x2400_0000</td><td>CTRL, FB_BASE, STATUS, IRQ, ROW_SCROLL, PALETTE, VIS_*, GRAD, VIS_IN, SPR_*, BLT_*, TEXT, FONT</td><td>[[t_dispregs]]</td></tr>
+<tr><td>AUD</td><td>0x2500_0000</td><td>CTRL, VOL, LEVEL, SAMPLES, PEAK, UNDERRUN, NCO, STATUS, PCM_W, LOW_TH, SKIP</td><td>[[t_audregs]]</td></tr>
+<tr><td>L3D</td><td>0x3000_0000</td><td>ID, CTRL, STATUS, CMD, RES_WPTR, MARK_ID, NZ_END, CYC_*, GRANULES, SATCNT, PCM_TH, RES, DESC, STEREO, BINS</td><td>[[t_l3dregs]]</td></tr>
+</table>
+</tab>
+<p>Conventions, as in the earlier projects: registers are 32 bits and word-aligned; reserved bits read as zero and must be written as zero; W1C bits are cleared by writing 1; "R / W0" counters are cleared by writing 0; writes to read-only registers are ignored.</p>
+
+<h1 id="a_cmds" class="appendix">Command Reference</h1>
+<tab id="t_cmdref" cap="Commands, arguments and answers">
+<table>
+<tr><th style="width:24%">Command</th><th style="width:38%">Answer lines before OK</th><th>Errors</th></tr>
+<tr><td><code>help [cmd]</code></td><td>command list or usage of one command</td><td>2</td></tr>
+<tr><td><code>ver</code></td><td>firmware version, build date, L3D ID, clocks</td><td>—</td></tr>
+<tr><td><code>ls [path]</code></td><td><code>idx D|F size name</code> per entry</td><td>4, 6</td></tr>
+<tr><td><code>cd path</code>, <code>pwd</code></td><td>— ; the current path</td><td>4, 6</td></tr>
+<tr><td><code>play [idx | name]</code></td><td>— (event PLAY follows)</td><td>3, 4, 5, 6</td></tr>
+<tr><td><code>pause</code>, <code>stop</code></td><td>—</td><td>7 if nothing plays</td></tr>
+<tr><td><code>next</code>, <code>prev</code></td><td>—</td><td>8 at the end of the list without repeat</td></tr>
+<tr><td><code>seek pos</code></td><td>new position mm:ss.s</td><td>3, 8</td></tr>
+<tr><td><code>vol [n]</code></td><td>current volume when n is omitted</td><td>8</td></tr>
+<tr><td><code>eq [b dB | preset | flat]</code></td><td>the 10 band gains</td><td>3, 8</td></tr>
+<tr><td><code>mode repeat off|one|all</code>, <code>mode shuffle on|off</code></td><td>current modes</td><td>3</td></tr>
+<tr><td><code>info</code>, <code>tag</code></td><td>stream description; title, artist, album, year, track</td><td>7</td></tr>
+<tr><td><code>stat [reset]</code></td><td>counters and loads (one or two lines)</td><td>—</td></tr>
+<tr><td><code>sd</code></td><td>card type, CID fields, capacity, FAT type, cluster size, read speed</td><td>6</td></tr>
+<tr><td><code>clk</code></td><td>edges per ms on pins 11 and 13, audio clock source, D</td><td>—</td></tr>
+<tr><td><code>page name</code>, <code>shot</code></td><td>— ; 17 lines of 60 characters (the text layer)</td><td>3</td></tr>
+<tr><td><code>bench name [n]</code></td><td>frames, audio time, wall time, × real time, cycles per frame</td><td>4, 5</td></tr>
+<tr><td><code>tone f [ms]</code></td><td>—</td><td>3, 7 while playing</td></tr>
+<tr><td><code>peek a [n]</code>, <code>poke a v</code></td><td>hex words; —</td><td>3</td></tr>
+<tr><td><code>events on|off</code>, <code>baud n</code>, <code>reset</code></td><td>—</td><td>3</td></tr>
+</table>
+</tab>
+<tab id="t_errs" cap="Error codes and events">
+<table>
+<tr><th style="width:24%">Code / event</th><th>Meaning</th></tr>
+<tr><td><code>ERR 1</code> … <code>ERR 8</code></td><td>1 syntax, 2 unknown command, 3 bad argument, 4 not found, 5 no MP3 frames, 6 SD or file system error, 7 not possible in this state, 8 out of range</td></tr>
+<tr><td><code>! PLAY idx "name" secs</code></td><td>a file started; duration in seconds (estimated for VBR without a Xing header)</td></tr>
+<tr><td><code>! PAUSE</code>, <code>! RESUME</code>, <code>! STOP</code></td><td>transport state changed (by a key or a command)</td></tr>
+<tr><td><code>! END idx</code></td><td>a file finished</td></tr>
+<tr><td><code>! VOL n</code>, <code>! PAGE name</code></td><td>volume or page changed on the board</td></tr>
+<tr><td><code>! WARN text</code></td><td>decode errors, underruns, missing audio clocks (rate-limited to one per second)</td></tr>
+</table>
+</tab>
+
+<h1 id="a_tables" class="appendix">Constants and Tables</h1>
+<p>The tables below are generated by <code>tools/</code> from the values of the standard and are reproduced here for review.</p>
+<tab id="t_sfb" cap="Scalefactor band boundaries for MPEG-1 (line index of the first line of each band; the last value is the end)">
+<table>
+<tr><th style="width:14%">fs</th><th style="width:10%">Block</th><th>Boundaries</th></tr>
+<tr><td>44.1 kHz</td><td>long</td><td>0 4 8 12 16 20 24 30 36 44 52 62 74 90 110 134 162 196 238 288 342 418 576</td></tr>
+<tr><td>44.1 kHz</td><td>short</td><td>0 4 8 12 16 22 30 40 52 66 84 106 136 192</td></tr>
+<tr><td>48 kHz</td><td>long</td><td>0 4 8 12 16 20 24 30 36 42 50 60 72 88 106 128 156 190 230 276 330 384 576</td></tr>
+<tr><td>48 kHz</td><td>short</td><td>0 4 8 12 16 22 28 38 50 64 80 100 126 192</td></tr>
+<tr><td>32 kHz</td><td>long</td><td>0 4 8 12 16 20 24 30 36 44 54 66 82 102 126 156 194 240 296 364 448 550 576</td></tr>
+<tr><td>32 kHz</td><td>short</td><td>0 4 8 12 16 22 30 42 58 78 104 138 180 192</td></tr>
+</table>
+</tab>
+<tab id="t_consts" cap="Other constants">
+<table>
+<tr><th style="width:24%">Constant</th><th>Value</th></tr>
+<tr><td>pretab[0..21]</td><td>0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 2 2 3 3 3 2 0</td></tr>
+<tr><td>alias c[0..7]</td><td>−0.6, −0.535, −0.33, −0.185, −0.095, −0.041, −0.0142, −0.0037</td></tr>
+<tr><td>IS ratio (MPEG-1)</td><td>r = tan(is_pos · π/12), is_pos 0 … 6; kL = r/(1 + r), kR = 1/(1 + r); is_pos 7: no intensity for this band</td></tr>
+<tr><td>2<sup>m/12</sup> table</td><td>m = 0 … 11, s1.16: 65 536, 69 433, 73 562, 77 936, 82 570, 87 480, 92 682, 98 193, 104 032, 110 218, 116 772, 123 715</td></tr>
+<tr><td>M/S factor</td><td>√½ = 92 682 / 2<sup>17</sup> (s0.17)</td></tr>
+<tr><td>Frame length</td><td>MPEG-1: ⌊144 000 · kbit/s / fs⌋ + pad; MPEG-2/2.5: ⌊72 000 · kbit/s / fs⌋ + pad (bytes)</td></tr>
+<tr><td>Side info size</td><td>MPEG-1: 17 (mono), 32 (stereo); MPEG-2/2.5: 9, 17 bytes</td></tr>
+</table>
+</tab>
+</div>

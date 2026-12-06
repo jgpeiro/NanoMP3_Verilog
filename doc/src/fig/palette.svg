@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="70" viewBox="0 0 760 70">
+<rect x="0" y="0" width="760" height="70" fill="#ffffff"/>
+<rect x="10.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ffffff" stroke="#999" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="30.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">0</text>
+<text x="30.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">transparent</text>
+<rect x="56.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#e9ecff" stroke="#999" stroke-width="0.6"/>
+<text x="76.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">1</text>
+<text x="76.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">ink</text>
+<rect x="103.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#8f98c8" stroke="#999" stroke-width="0.6"/>
+<text x="123.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">2</text>
+<text x="123.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">dim</text>
+<rect x="149.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#566092" stroke="#999" stroke-width="0.6"/>
+<text x="169.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">3</text>
+<text x="169.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">mute</text>
+<rect x="196.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ff4f8b" stroke="#999" stroke-width="0.6"/>
+<text x="216.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">4</text>
+<text x="216.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">pink</text>
+<rect x="242.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#2fd6e8" stroke="#999" stroke-width="0.6"/>
+<text x="262.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">5</text>
+<text x="262.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">cyan</text>
+<rect x="289.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ffc857" stroke="#999" stroke-width="0.6"/>
+<text x="309.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">6</text>
+<text x="309.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">gold</text>
+<rect x="335.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#5be38a" stroke="#999" stroke-width="0.6"/>
+<text x="355.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">7</text>
+<text x="355.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">green</text>
+<rect x="382.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#070a16" stroke="#999" stroke-width="0.6"/>
+<text x="402.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">8</text>
+<text x="402.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">bar bg</text>
+<rect x="428.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#2a3160" stroke="#999" stroke-width="0.6"/>
+<text x="448.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">9</text>
+<text x="448.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">line</text>
+<rect x="475.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ff4f8b" stroke="#999" stroke-width="0.6"/>
+<text x="495.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">10</text>
+<text x="495.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">select</text>
+<rect x="521.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#cfd5f5" stroke="#999" stroke-width="0.6"/>
+<text x="541.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">11</text>
+<text x="541.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">list ink</text>
+<rect x="568.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ff5a5a" stroke="#999" stroke-width="0.6"/>
+<text x="588.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">12</text>
+<text x="588.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">red</text>
+<rect x="614.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#9b7bff" stroke="#999" stroke-width="0.6"/>
+<text x="634.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">13</text>
+<text x="634.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">violet</text>
+<rect x="661.0" y="8.0" width="40.0" height="26.0" rx="2" fill="#ffffff" stroke="#999" stroke-width="0.6"/>
+<text x="681.0" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">14</text>
+<text x="681.0" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">white</text>
+<rect x="707.5" y="8.0" width="40.0" height="26.0" rx="2" fill="#000000" stroke="#999" stroke-width="0.6"/>
+<text x="727.5" y="46.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">15</text>
+<text x="727.5" y="57.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">black</text>
+</svg>

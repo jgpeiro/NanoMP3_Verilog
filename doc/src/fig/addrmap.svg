@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300">
+<rect x="0" y="0" width="700" height="300" fill="#ffffff"/>
+<text x="110.0" y="27.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x0000_0000</text>
+<rect x="120.0" y="10.0" width="120.0" height="25.0" rx="2" fill="#f5e7ba" stroke="#c7a443" stroke-width="1"/>
+<text x="180.0" y="26.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">RAM</text>
+<text x="250.0" y="26.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">32 KB BSRAM: code, data, stack</text>
+<text x="110.0" y="55.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x1000_0000</text>
+<rect x="120.0" y="38.0" width="120.0" height="25.0" rx="2" fill="#fde3c8" stroke="#e39b4f" stroke-width="1"/>
+<text x="180.0" y="54.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7d420c" text-anchor="middle">SDRAM</text>
+<text x="250.0" y="54.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">8 MB: framebuffers, file buffers, heap</text>
+<text x="110.0" y="83.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2000_0000</text>
+<rect x="120.0" y="66.0" width="120.0" height="25.0" rx="2" fill="#d8eedb" stroke="#6fae7a" stroke-width="1"/>
+<text x="180.0" y="82.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">SYS</text>
+<text x="250.0" y="82.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">ID, control, timer, IRQ, clock monitor</text>
+<text x="110.0" y="111.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2100_0000</text>
+<rect x="120.0" y="94.0" width="120.0" height="25.0" rx="2" fill="#d8eedb" stroke="#6fae7a" stroke-width="1"/>
+<text x="180.0" y="110.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">UART</text>
+<text x="250.0" y="110.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">BL616 serial link</text>
+<text x="110.0" y="139.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2200_0000</text>
+<rect x="120.0" y="122.0" width="120.0" height="25.0" rx="2" fill="#d8eedb" stroke="#6fae7a" stroke-width="1"/>
+<text x="180.0" y="138.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">SD</text>
+<text x="250.0" y="138.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">SPI host + block engine + 512 B buffer</text>
+<text x="110.0" y="167.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2300_0000</text>
+<rect x="120.0" y="150.0" width="120.0" height="25.0" rx="2" fill="#d8eedb" stroke="#6fae7a" stroke-width="1"/>
+<text x="180.0" y="166.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">GPIO</text>
+<text x="250.0" y="166.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">keys, encoder, LEDs, WS2812</text>
+<text x="110.0" y="195.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2400_0000</text>
+<rect x="120.0" y="178.0" width="120.0" height="25.0" rx="2" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1"/>
+<text x="180.0" y="194.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">DISP</text>
+<text x="250.0" y="194.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">timing, layers, palette, text RAM, blitter</text>
+<text x="110.0" y="223.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x2500_0000</text>
+<rect x="120.0" y="206.0" width="120.0" height="25.0" rx="2" fill="#fde3c8" stroke="#e39b4f" stroke-width="1"/>
+<text x="180.0" y="222.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7d420c" text-anchor="middle">AUD</text>
+<text x="250.0" y="222.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">PCM FIFO status, I2S, volume, clocks</text>
+<text x="110.0" y="251.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x3000_0000</text>
+<rect x="120.0" y="234.0" width="120.0" height="25.0" rx="2" fill="#f7dbe2" stroke="#c84063" stroke-width="1"/>
+<text x="180.0" y="250.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">L3D</text>
+<text x="250.0" y="250.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">registers, reservoir, descriptors, tables</text>
+<text x="110.0" y="279.0" font-family="'Roboto Mono', monospace" font-size="8" font-weight="400" fill="#444" text-anchor="end">0x4000_0000 …</text>
+<rect x="120.0" y="262.0" width="120.0" height="25.0" rx="2" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1"/>
+<text x="180.0" y="278.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">—</text>
+<text x="250.0" y="278.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#444" text-anchor="start">unmapped: load returns 0xDEAD_BEEF, sets SYS.BUSERR</text>
+<text x="500.0" y="30.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start">addr[31:28] selects the region,</text>
+<text x="500.0" y="42.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start">addr[27:24] the peripheral in 0x2.</text>
+<text x="500.0" y="60.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start">Every access: request clock +</text>
+<text x="500.0" y="72.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start">acknowledge clock (BSRAM, I/O);</text>
+<text x="500.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start">SDRAM 8–14 clocks (Chapter 9).</text>
+</svg>

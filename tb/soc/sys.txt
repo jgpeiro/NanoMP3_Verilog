@@ -1,0 +1,11 @@
+wait entries
+send vol 28
+wait OK
+send play 3
+wait OK
+sleep 1500
+send page sys
+wait OK
+sleep 700
+lcd sys.ppm
+quit

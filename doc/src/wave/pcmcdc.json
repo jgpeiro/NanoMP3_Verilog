@@ -1,0 +1,69 @@
+{
+ "signal": [
+  [
+   "clk_sys",
+   {
+    "name": "clk_sys",
+    "wave": "p..........",
+    "period": 1
+   },
+   {
+    "name": "push",
+    "wave": "01.0......."
+   },
+   {
+    "name": "wptr_gray",
+    "wave": "=.==.......",
+    "data": [
+     "0x2A",
+     "0x3E",
+     "0x3F"
+    ],
+    "node": "...a"
+   },
+   {
+    "name": "rptr_gray (2 flops)",
+    "wave": "=.....=....",
+    "data": [
+     "0x11",
+     "0x13"
+    ],
+    "node": "......d"
+   }
+  ],
+  [
+   "clk_aud",
+   {
+    "name": "clk_aud",
+    "wave": "p......",
+    "period": 1.57
+   },
+   {
+    "name": "wptr_s2",
+    "wave": "=..=...",
+    "period": 1.57,
+    "data": [
+     "0x2A",
+     "0x3F"
+    ],
+    "node": "...b"
+   },
+   {
+    "name": "pop (LRCK edge)",
+    "wave": "0.10...",
+    "period": 1.57,
+    "node": "..c"
+   }
+  ]
+ ],
+ "edge": [
+  "a~>b 2 flops",
+  "c~>d 2 flops"
+ ],
+ "config": {
+  "hscale": 1.3
+ },
+ "head": {
+  "text": "PCM FIFO crossing: Gray pointers, two flops each way; FULL is pessimistic, EMPTY is pessimistic"
+ }
+}

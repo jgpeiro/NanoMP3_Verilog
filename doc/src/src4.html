@@ -1,0 +1,101 @@
+<div class="main">
+<h1 id="l3d">Layer III Decoder: Front End (SPE)</h1>
+<p>L3D is the decoding accelerator. It is one bus slave at 0x3000_0000 with two engines: the <b>spectral engine</b> (SPE), described in this chapter, turns part 3 of the bitstream into 576 requantized, stereo-processed and alias-reduced lines per granule and channel; the <b>synthesis engine</b> (SYN), described in Chapter 7, turns them into PCM. Both run on <code>clk_sys</code>.</p>
+
+<h2 id="l3dover">Overview</h2>
+<p>[[f_l3d]] shows the blocks. The CPU fills the reservoir RAM with main data, reads scalefactors through bit reader A, writes descriptors into one of four slots and pushes commands into a 16-entry command FIFO. The sequencer pops the commands and runs SPE passes over the spectral RAM; a COMMIT command hands a finished granule to SYN, which writes PCM into the audio FIFO.</p>
+<fig id="f_l3d" src="fig/l3d.svg">L3D block diagram: reservoir and bit readers, descriptors and commands, the SPE pipeline, the spectral RAM, the spectrum tap and SYN.</fig>
+
+<h2 id="l3dprog">Programming model</h2>
+<p>The firmware drives SPE with commands ([[t_cmds]]). A command names its descriptor slot; the slot's contents are read when the command starts, so the firmware may refill a slot as soon as the command that used it is done (STATUS.DONE, or simply the command FIFO having moved on, with four slots in rotation). For a normal MPEG-1 stereo frame without intensity stereo the firmware writes four descriptors and queues twelve commands in one go; L3D then works through the frame without help.</p>
+<tab id="t_cmds" cap="L3D commands (written to CMD; OP in bits 31:28)">
+<table>
+<tr><th style="width:8%">OP</th><th style="width:14%">Name</th><th style="width:18%">Arguments</th><th>Action</th></tr>
+<tr><td>1</td><td>HUFF</td><td>SLOT</td><td>decode part 3 of the slot's granule and channel from P3_START to P3_END in the reservoir, requantize, write 576 lines of channel CH into the current write buffer; report NZ_END</td></tr>
+<tr><td>2</td><td>STEREO</td><td>ARG: MS, IS</td><td>process both channels of the write buffer: M/S on all lines below the IS bound, then the stereo table for the IS bands</td></tr>
+<tr><td>3</td><td>ALIAS</td><td>CH, ARG: first, last sb</td><td>alias butterflies on the boundaries first … last (1…31 long, 1…1 mixed, none short)</td></tr>
+<tr><td>4</td><td>COMMIT</td><td>ARG: flags</td><td>mark the write buffer FULL with its block types, flip to the other buffer, latch the spectrum bins; ARG bit 0: mono (SYN duplicates channel 0)</td></tr>
+<tr><td>5</td><td>ZERO</td><td>CH</td><td>fill a channel of the write buffer with zeros (frames whose data is missing)</td></tr>
+<tr><td>6</td><td>MARK</td><td>ARG: id</td><td>set DONE.MARK and MARK_ID when reached; the firmware uses it to know a frame is fully queued</td></tr>
+<tr><td>7</td><td>FLUSH</td><td>—</td><td>wait for SYN, then clear the overlap RAM and the synthesis state (new file, seek)</td></tr>
+</table>
+</tab>
+<p>A HUFF whose target buffer is still FULL (SYN has not finished the previous granule in that buffer) waits; so does a command when the command FIFO before it is not finished. The FIFO is therefore also the flow control: the firmware keeps it at most about two granules ahead, which bounds the reservoir space in use. [[f_w_l3sched]] shows one frame. SPE needs about 9 k clocks for a stereo granule, SYN about 80 k, so SPE is idle most of the time and SYN is the engine that sets the pace, which in turn is set by the PCM FIFO.</p>
+<fig id="f_w_l3sched" src="fig/w_l3sched.svg">One MPEG-1 stereo frame as L3D sees it. H0, H1: HUFF; MS: STEREO; A0, A1: ALIAS; C: COMMIT.</fig>
+<p>Intensity stereo is the one case that needs the firmware in the middle: the intensity bound depends on the last non-zero line of the right channel, which only the Huffman decoder knows. When the header's mode extension has the IS bit set, the firmware queues HUFF ch0 and HUFF ch1, waits for DONE.HUFF, reads NZ_END[1][w], computes the stereo table and then queues STEREO, ALIAS and COMMIT. This adds about 2 k cycles of waiting per granule, well inside the budget; IS is rare in modern files.</p>
+
+<h2 id="reservoir">Bit reservoir and bit readers</h2>
+<p>The reservoir is a 4 KB ring in two BSRAM blocks (four byte lanes), mapped at 0x3000_1000 ([[f_reservoir]]). Port A belongs to the CPU, which writes main data words and can read them back. Port B belongs to the Huffman bit reader, which keeps a 64-bit window whose most significant bit is the next bit of the stream, and a 15-bit bit address; when fewer than 32 valid bits remain, it reads the next word through port B.</p>
+<fig id="f_reservoir" src="fig/reservoir.svg">The reservoir ring with the write pointer W, the CPU's scalefactor reads (A, through port A) and the Huffman bit reader B.</fig>
+<p>The firmware reads the scalefactors in software: it loads the main data back from RES one 32-bit word at a time and extracts the fields with shifts (a whole MPEG-1 long-block scalefactor set touches three or four words). The first design had a second hardware bit reader with BS_GET/BS_POS/BS_PEEK registers for this; it was removed to fit the device ([[a_asbuilt]]).</p>
+<p>RES_WPTR is the byte count written so far (modulo 4 KB, 12 bits plus a wrap bit). Before copying a frame the firmware checks the space against the oldest position still needed, the P3_START of the oldest queued HUFF; STATUS.RES_FULL reports the same comparison in hardware as a safety net. If a HUFF's P3_END passes the write pointer, the decoder stops at the pointer, zero-fills the channel and sets ERR.RES_UNDER: the frame was damaged or the firmware made a mistake, and the result is silence for one granule rather than garbage.</p>
+
+<h2 id="desc">Descriptors</h2>
+<p>A descriptor slot is 64 words at 0x3000_2000 + 256 · slot. [[t_desc]] gives the layout, and [[f_r_desc0]] the first word.</p>
+<tab id="t_desc" cap="Descriptor slot layout">
+<table>
+<tr><th style="width:12%">Word</th><th style="width:22%">Field</th><th>Meaning</th></tr>
+<tr><td>0</td><td>see [[f_r_desc0]]</td><td>block type BT (0 long, 1 start, 2 short, 3 stop), MIX, count1 table C1T, tables T0–T2 for the three regions, channel CH, BIG_VALUES</td></tr>
+<tr><td>1</td><td>REG1[9:0], REG2[25:16]</td><td>first line of region 1 and region 2, computed by the firmware from region0_count, region1_count and the sfb table (for short blocks: region 1 at line 36, no region 2)</td></tr>
+<tr><td>2</td><td>P3_START[14:0], P3_END[30:16]</td><td>bit addresses of the Huffman data in the reservoir: after the scalefactors, and part2_3 start + part2_3_length</td></tr>
+<tr><td>3</td><td>NBAND[5:0], SHORT_FROM[15:8]</td><td>number of gain entries; first line in short-block order (0 for short, 36 for mixed, 576 for long)</td></tr>
+<tr><td>4, 5</td><td>NZ_END, BITS_USED (written back)</td><td>one past the last non-zero line (per window for short blocks, in NZ_END[ch][w]); bits consumed</td></tr>
+<tr><td>8–47</td><td>GAIN[0..39]</td><td>one entry per band, in the order the lines arrive ([[f_r_gain]])</td></tr>
+<tr><td>48–63</td><td>—</td><td>reserved</td></tr>
+</table>
+</tab>
+<fig id="f_r_desc0" src="fig/r_desc0.svg">Descriptor word 0.</fig>
+
+<h2 id="huff">Huffman decoder</h2>
+<p>The Huffman decoder ([[f_huffman]]) walks a table tree stored in the Huffman ROM. Every table is a tree of nodes; a node is an array of 2<sup>w</sup> entries indexed by the next w bits of the stream (w = 1 … 4, chosen per node by the generator to keep the ROM small). An entry is either a leaf, with the code length still to consume and the values (x, y) or (v, w, x, y), or a pointer to the next node with its width. Short codes resolve in one clock; the longest codes (19 bits) take at most five.</p>
+<fig id="f_huffman" src="fig/huffman.svg">The Huffman decoder: bit window, table walker, value stage, region control, and an example walk.</fig>
+<p>After a leaf, the value stage reads the linbits (tables 16–31, when a value is 15) and the sign bits. Without linbits the code bits and up to two sign bits are consumed in the leaf's clock; with linbits, x and y take one extra clock each ([[f_w_huff]]). The region control switches tables at REG1 and REG2, moves to the count1 region at 2 · BIG_VALUES and stops at P3_END or at line 576. The rule at the end of the count1 region is the one of the standard: a quadruple that would cross P3_END is discarded and decoding stops; lines that were not decoded are zero. A count1 quadruple yields four lines and takes one clock plus one for its signs.</p>
+<fig id="f_w_huff" src="fig/w_huff.svg">Decoding two values with linbits and a count1 quadruple.</fig>
+<p>The ROM holds the 15 distinct big-value trees (tables 0, 4 and 14 are empty or unused; 16–23 share one tree and 24–31 another, differing only in linbits) and the two count1 tables, about 1 400 leaves in total. With variable-width nodes the generator's estimate is about 3 K entries of 16 bits: three BSRAM blocks. Malformed input cannot hang the decoder: a pointer into an unused entry, a table select of 4 or 14, or BIG_VALUES above 288 set ERR.HUFF and end the channel with zeros. The decoder averages about 1.5 clocks per codeword on typical music.</p>
+
+<h2 id="gains">Gains and requantization</h2>
+<p>The requantizer ([[f_requant]]) receives (line, is) pairs from the Huffman decoder and writes xr = sign(is) · |is|<sup>4/3</sup> · 2<sup>q/4</sup> into the spectral RAM, one line per clock. A band counter walks the descriptor's gain table: when the line reaches the current entry's END_LINE, the next entry gives the new q.</p>
+<fig id="f_requant" src="fig/requant.svg">The requantizer datapath.</fig>
+<p><b>The firmware computes q per band.</b> For long blocks q = global_gain − 210 − (2 or 4) · (scalefac_l[sfb] + preflag · pretab[sfb]); for short blocks q = global_gain − 210 − 8 · subblock_gain[w] − (2 or 4) · scalefac_s[sfb][w]. The factor 2 or 4 comes from scalefac_scale. The ten-bit signed field holds every legal value (from about −340 to +45). The <b>equalizer</b> costs nothing more: its gain, in steps of 1.5 dB (one unit of q), is added to q per band by the firmware, using a map from bands to the ten EQ bands that is computed once per sample rate. The entry also carries BIN, the spectrum-analyzer bin of the band ([[tap]]), and WIN, the window of a short-block band.</p>
+<fig id="f_r_gain" src="fig/r_gain.svg">A gain table entry.</fig>
+<p><b>|is|<sup>4/3</sup></b> comes from a 1 024-entry ROM in floating point (a 17-bit mantissa and a 5-bit exponent) for |is| &lt; 1 024. Larger values, which only appear with linbits, are reduced to m = |is| &gt;&gt; k with m in 256 … 511, interpolated linearly between ROM[m] and ROM[m + 1] with the k dropped bits as the fraction (one extra multiply in the same MAC), and scaled by 2<sup>4k/3</sup>. The fractional parts of 2<sup>4k/3</sup> and 2<sup>q/4</sup> combine into 2<sup>(3q + 16k)/12</sup>, so one 12-entry table of 2<sup>m/12</sup> and one shift complete the product. The pipeline has three stages: ROM read, multiply, shift-round-saturate-write ([[f_w_requant]]).</p>
+<fig id="f_w_requant" src="fig/w_requant.svg">The requantizer pipeline at a band boundary.</fig>
+<p>Short blocks are written in the order they arrive: band by band, window by window. The reordering into subband order happens when SYN reads them, through a 192-entry map (Chapter 7), so SPE's stereo pass, which works band by band, needs no address translation.</p>
+
+<h2 id="stereo">Stereo and alias reduction</h2>
+<p>The stereo/alias unit reads and writes the spectral RAM in place through its second port, with one MAC ([[f_stereo_alias]]). For <b>M/S</b> it reads line k of both channels and writes (M + S)·√½ and (M − S)·√½: two products per line, 576 lines in about 1 200 clocks. For <b>intensity stereo</b> the firmware supplies a stereo table at 0x3000_2400, one entry per band above the IS bound with kL and kR in s1.16 (from is_pos: tan-based ratios for MPEG-1, powers of 2<sup>−1/4</sup> or 2<sup>−1/2</sup> for MPEG-2); the unit then writes kL · xr[0][k] and kR · xr[0][k]. Bands below the bound use M/S or nothing, according to the header.</p>
+<fig id="f_stereo_alias" src="fig/stereo_alias.svg">M/S stereo butterfly and the alias-reduction butterflies.</fig>
+<p><b>Alias reduction</b> applies eight butterflies across each subband boundary, with the constants cs[i] and ca[i] of the standard in an 8 × 2 table of s0.17. Each butterfly is four products; with one MAC and the dual-port RAM a boundary takes 32 clocks, a channel 992. ALIAS takes the first and last boundary as arguments: 1 … 31 for long blocks, 1 … 1 for mixed blocks, and short blocks get no ALIAS command at all.</p>
+
+<h2 id="buffers">Spectral buffers and the hand-over to SYN</h2>
+<p>The spectral RAM holds two granules of two channels of 576 lines (2 304 × 24 bits, five blocks in 512 × 36 mode). SPE writes buffer w, SYN reads buffer r; FULL[A] and FULL[B] are the scoreboard ([[f_pingpong]]). COMMIT sets FULL[w], stores the block types and the mono flag with the buffer and flips w; SYN starts on a FULL buffer when the PCM FIFO has room, works through IMDCT and synthesis, clears FULL[r] and flips r. Neither engine can overtake the other, and the firmware never needs to know which buffer is which.</p>
+<fig id="f_pingpong" src="fig/pingpong.svg">Ping-pong spectral buffers between SPE and SYN.</fig>
+
+<h2 id="tap">Spectrum tap</h2>
+<p>As the requantizer writes lines, the tap adds |xr| into one of 32 bins, chosen by the band's BIN field. At COMMIT the bins of both channels are summed, latched into the display's VIS_IN registers and cleared. The firmware fills BIN when it builds the gain table, from a map of bands to bins that it computes once per sample rate (logarithmic spacing between 40 Hz and 16 kHz, with narrow low bands split across neighbouring bins by the sfb width). The tap costs 32 accumulators in distributed RAM and one adder; the visualizer (Chapter 10) does the rest.</p>
+
+<h2 id="l3dregs">Registers</h2>
+<tab id="t_l3dregs" cap="L3D registers and windows (base 0x3000_0000)">
+<table>
+<tr><th style="width:13%">Offset</th><th style="width:15%">Name</th><th style="width:9%">Access</th><th>Info</th></tr>
+<tr><td>0x000</td><td>ID</td><td>R</td><td>0x4C33_4431 ("L3D1")</td></tr>
+<tr><td>0x004</td><td>CTRL</td><td>RW</td><td>[[f_r_l3d_ctrl]]</td></tr>
+<tr><td>0x008</td><td>STATUS</td><td>R / W1C</td><td>[[f_r_l3d_status]]</td></tr>
+<tr><td>0x00C</td><td>CMD</td><td>W</td><td>push a command ([[f_r_l3d_cmd]]); ignored and ERR.CMD_OVF set when the FIFO is full</td></tr>
+<tr><td>0x010</td><td>RES_WPTR</td><td>RW</td><td>[12:0] reservoir byte write pointer with wrap bit</td></tr>
+<tr><td>0x01C</td><td>MARK_ID</td><td>R</td><td>ARG of the last MARK reached</td></tr>
+<tr><td>0x020–0x03C</td><td>NZ_END[ch][w]</td><td>R</td><td>one past the last non-zero line of the last HUFF of channel ch, per window (w = 3 for long)</td></tr>
+<tr><td>0x040, 0x044</td><td>CYC_SPE, CYC_SYN</td><td>R / W0</td><td>busy clock counters (load measurement)</td></tr>
+<tr><td>0x048</td><td>GRANULES</td><td>R</td><td>granules synthesised since reset or FLUSH</td></tr>
+<tr><td>0x04C</td><td>SATCNT</td><td>R / W0</td><td>saturations in SPE [15:0] and SYN [31:16]</td></tr>
+<tr><td>0x050</td><td>PCM_TH</td><td>RW</td><td>FIFO level below which DONE.PCM_LOW is raised</td></tr>
+<tr><td>0x1000–0x1FFF</td><td>RES</td><td>RW</td><td>reservoir ring, 4 KB; read back by the firmware for the scalefactors</td></tr>
+<tr><td>0x2000–0x23FF</td><td>DESC[4]</td><td>RW</td><td>descriptor slots, 64 words each</td></tr>
+<tr><td>0x2400–0x24FF</td><td>STEREO</td><td>RW</td><td>40 entries × {mode, kL} {kR}</td></tr>
+<tr><td>0x3400–0x347F</td><td>BINS</td><td>R</td><td>the 32 spectrum bins of the last COMMIT</td></tr>
+</table>
+</tab>
+<fig id="f_r_l3d_ctrl" src="fig/r_l3d_ctrl.svg">L3D.CTRL. RESET clears the FIFO, the flags and both buffers; FLUSH as the FLUSH command, immediately; AUTO_SYN (default 1) lets SYN consume FULL buffers by itself; DITHER is reserved (not implemented in v1); IRQ_EN enables the DONE and ERR summary bits.</fig>
+<fig id="f_r_l3d_status" src="fig/r_l3d_status.svg">L3D.STATUS. DONE bits: 0 HUFF, 1 STEREO, 2 ALIAS, 3 COMMIT, 4 SYN granule, 5 MARK, 6 PCM_LOW. ERR bits: 0 HUFF (bad code or table), 1 BIG_VALUES, 2 RES_UNDER, 3 CMD_OVF, 4 DESC (bad field), 5 SAT (saturation since last clear).</fig>
+<fig id="f_r_l3d_cmd" src="fig/r_l3d_cmd.svg">L3D.CMD.</fig>
+</div>

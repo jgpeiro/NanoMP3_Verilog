@@ -1,0 +1,90 @@
+
+<h1 id="a_asbuilt" class="appendix">As-Built Notes (Version 1.0)</h1>
+<p>This appendix records the state of the implementation: where it departs from the chapters above, how it was verified, what it measures and what it costs on the device. The chapters describe the design as planned; where a detail differs, this appendix is the authority. All results come from simulation and from the open-source synthesis flow: the design has not yet run on a board.</p>
+
+<h2 id="ab_changes">Changes from the design</h2>
+<p>Most changes come from one constraint that the planning estimate missed: with the logic of [[budget]] and the RAMs of [[f_bsram]], the first complete netlist needed about 27 000 LUT and ALU cells and more block RAMs than the device has (20 736 LUTs, 46 blocks). The changes below brought it to 81 % of the LUTs and all 46 blocks without touching the decoder's arithmetic; every RTL change was re-verified bit-exact against the model.</p>
+<tab id="t_ab_changes" cap="Differences between the design document and version 1.0">
+<table>
+<tr><th style="width:17%">Item</th><th style="width:27%">Design</th><th style="width:31%">As built</th><th>Why</th></tr>
+<tr><td>CPU</td><td>RV32IMC, IRQs, counters, 32 KB RAM</td><td>RV32IC with the fast multiplier (Zmmul), no divider, no counters, single-port register file, no IRQs; 16 KB RAM</td><td>LUTs and block RAM; the firmware divides in software and polls</td></tr>
+<tr><td>Firmware placement</td><td>everything in on-chip RAM</td><td>boot loader, drivers and MP3 front end in RAM; the rest runs from SDRAM, loaded from <code>NANOMP3.BIN</code> ([[ab_boot]])</td><td>the firmware is 42 KB</td></tr>
+<tr><td>Scalefactor reading</td><td>bit reader A with BS_POS, BS_PEEK, BS_GET[n]</td><td>firmware reads the main data back from RES and extracts the bits</td><td>a second 64-bit bit reader and its bus logic cost about 1 000 LUTs</td></tr>
+<tr><td>Short blocks</td><td>REORDER RAM read by SYN</td><td>SPE writes short-block lines in subband order (address 18·(f/6) + 6·w + f mod 6)</td><td>one RAM and an address path fewer</td></tr>
+<tr><td>Spectral RAM</td><td>one true dual-port 4 K × 24 RAM</td><td>two single-port banks, address bit 11 selects the granule buffer; SPE and SYN never share a bank</td><td>the open flow mapped the two-write-port RAM to flip-flops</td></tr>
+<tr><td>SYN</td><td>Y in registers, three rounding units</td><td>Y in two distributed RAMs with a written mask; one rounding unit; one read port for R and Z</td><td>LUTs</td></tr>
+<tr><td>Spectrum bins</td><td>32-bit, window at 0x3200</td><td>24-bit saturating sums at 0x3400; the CPU and the display share one read port</td><td>distributed RAM</td></tr>
+<tr><td>SD host</td><td>block read and write</td><td>block read only (FatFs is read-only); sector buffer in one BSRAM, filled a word at a time; MISO sampled by one input register in the clock before SCK rises</td><td>LUTs; a two-flop synchroniser read the previous bit at DIV = 1</td></tr>
+<tr><td>Display</td><td>four layers with a 32 × 32 sprite; 64-entry gradient</td><td>sprite removed (the volume pop-up is drawn in the text layer); 32-entry gradient; font RAM 4096 × 8 written one byte per store; EXPAND needs an even destination x</td><td>LUTs and distributed RAM</td></tr>
+<tr><td>Small blocks</td><td>256-byte UART receive FIFO, 64-bit cycle counter, AUD.SAMPLES</td><td>64-byte FIFO, 32-bit cycle counter, no SAMPLES, 16-bit underrun counter; keys debounced on a 1 ms tick</td><td>LUTs</td></tr>
+<tr><td>Load counters</td><td>CYC_SPE, CYC_SYN count busy clocks</td><td>they exclude clocks spent waiting for a free buffer or for room in the PCM FIFO</td><td>otherwise SYN reads 100 % while playing</td></tr>
+<tr><td>Dither</td><td>optional TPDF dither (CTRL.DITHER)</td><td>not implemented</td><td>—</td></tr>
+<tr><td>Volume</td><td>0 … 31</td><td>31 is unity gain (Q1.15 value 0x8000), 1.5 dB per step</td><td>bit-exact playback at full volume</td></tr>
+<tr><td>Model</td><td><code>l3model.py</code> (Python)</td><td><code>tools/model/l3model.c</code>; <code>tools/native/mp3dec</code> runs the firmware's front end on it and writes the bus traces for the RTL bench</td><td>speed; one front end for model and SoC</td></tr>
+<tr><td>Read-ahead</td><td>512 KB ring</td><td>256 KB ring, refilled 4 KB (one multi-block read) per main-loop pass</td><td>enough at 320 kbps</td></tr>
+</table>
+</tab>
+
+<h2 id="ab_boot">Firmware image and boot</h2>
+<p>The firmware is linked once and split in two ([[t_ab_mem]]). The bitstream initialises the 16 KB RAM with the start-up code, a boot loader, the SD driver, the UART, the L3D access functions, the MP3 front end (<code>mp3fe.c</code>), the integer division routines and all variables. At reset the boot loader initialises the card, mounts the first FAT16 or FAT32 partition with a small FAT reader of its own, loads <code>NANOMP3.BIN</code> from the root folder into SDRAM at 0x1040_0000 and calls <code>main()</code> there. The file starts with a 512-byte header: the magic "NMP3", the CRC-32 of the RAM image's code and constants, the payload length and the CRC-32 of the payload. The boot loader computes both CRCs, so a file from another build or a damaged file is refused with a message on the UART, and it retries every two seconds (a card can be inserted after power-up). In simulation the shell prompt appears 0.38 s after reset, most of it the card's 400 kHz initialisation.</p>
+<tab id="t_ab_mem" cap="Firmware memory map (version 1.0)">
+<table>
+<tr><th style="width:26%">Address</th><th style="width:16%">Size</th><th>Contents</th></tr>
+<tr><td>0x0000_0000</td><td>10.7 KB</td><td>code and constants in RAM: start-up, boot loader, SD, UART, L3D access, MP3 front end and its tables, printf, memcpy, division</td></tr>
+<tr><td>after the constants</td><td>2.1 KB</td><td>initialised data and .bss (player state, FatFs LFN buffer, shell line, event queue)</td></tr>
+<tr><td>up to 0x0000_4000</td><td>3.5 KB</td><td>stack (grows down from 0x4000)</td></tr>
+<tr><td>0x1000_0000</td><td>272 KB</td><td>framebuffer, 512 × 272 × 16 bit (stride 1 KB)</td></tr>
+<tr><td>0x1010_0000</td><td>3 KB</td><td>assets: 16 × 32 digits, 128 × 128 record bitmap (EXPAND sources)</td></tr>
+<tr><td>0x1018_0000</td><td>256 KB + 18 KB</td><td>read-ahead ring, linear frame copy, ID3 scratch</td></tr>
+<tr><td>0x1020_0000</td><td>134 KB</td><td>directory cache: 1 024 entries of 128 bytes, sort index, shuffle permutation</td></tr>
+<tr><td>0x1030_0000</td><td>—</td><td>heap (FatFs work area)</td></tr>
+<tr><td>0x1038_0000</td><td>512 B</td><td>boot loader sector buffer</td></tr>
+<tr><td>0x1040_0000</td><td>31 KB</td><td>code and constants loaded from <code>NANOMP3.BIN</code> (FatFs, player, playlist, ID3, GUI, shell, drivers)</td></tr>
+</table>
+</tab>
+<p>Code that runs from SDRAM is slower: every instruction fetch is a single-word SDRAM read. The parts that run per byte or per bit (the reservoir copy, the scalefactor reader, the SD sector copy, the frame parser) are in RAM; the player, the GUI and FatFs run from SDRAM. While a long shell answer waits for room in the UART FIFO, the output routine keeps calling the player, so a <code>shot</code> or <code>ls</code> never starves the decoder.</p>
+
+<h2 id="ab_verif">Verification results</h2>
+<tab id="t_ab_verif" cap="Verification results">
+<table>
+<tr><th style="width:28%">Check</th><th style="width:34%">Method</th><th>Result</th></tr>
+<tr><td>Model accuracy (V-02)</td><td><code>tools/cmpwav.py</code>: model output against ffmpeg's floating-point decoder, 13 streams (8 to 48 kHz; MPEG-1, 2, 2.5; mono, stereo, joint; CBR and VBR)</td><td>RMS error 0.31 to 0.33 LSB, maximum 1 to 2.2 LSB: limited accuracy with a wide margin; full accuracy (RMS &lt; 0.289 LSB) is out of reach for any 16-bit output</td></tr>
+<tr><td>L3D RTL against the model</td><td><code>tb/l3d</code>: the native decoder writes the bus trace of each stream, Verilator replays it and compares every PCM sample; also with PCM back-pressure (<code>--slow</code>)</td><td>bit-exact on all 13 streams (6 s each), including short blocks</td></tr>
+<tr><td>Whole SoC</td><td><code>tb/soc</code>: Verilator model of the SoC with behavioural SDRAM, an SD card in SPI mode serving a FAT32 image, a UART terminal, an I2S receiver and an LCD frame grabber</td><td>boots from the card, mounts FAT32 with long names, plays through the shell; the I2S output is bit-exact with the native decoder after the volume ramp</td></tr>
+<tr><td>Firmware features</td><td>SoC scripts: <code>ls</code>, <code>cd</code>, <code>play</code>, <code>info</code>, <code>stat</code>, <code>eq</code>, <code>seek</code>, <code>page</code>, <code>shot</code>, <code>mode</code>, <code>bench</code>, events, keys S1/S2</td><td>as specified; ID3v2.3 and v2.4 tags (ISO-8859-1 and UTF-8 text with non-ASCII names checked, UTF-16 implemented), Xing/Info frames and VBR duration, repeat, next track by key, a change of sample-rate family between tracks, and the track change at the same rate without stopping the audio output</td></tr>
+<tr><td>Not covered</td><td>—</td><td>intensity stereo and mixed blocks (LAME does not produce them; the paths are implemented and checked against the model's code only); the encoder, the WS2812, the real SDRAM, LCD and MS5351 timing (board tests V-11 to V-13)</td></tr>
+</table>
+</tab>
+
+<h2 id="ab_perf">Measured performance</h2>
+<p>Measured in the SoC simulation (L3D.CYC_SPE and CYC_SYN, and the main loop's own count of clocks spent in iterations that did work, which includes the GUI at 60 frames per second): with a 44.1 kHz, 128 kbps joint-stereo stream L3D is busy 5.7 % of the time (SPE 0.4 %, SYN 5.7 %) and the CPU 25.8 %; with a 48 kHz, 192 kbps stream and the System page open, L3D 12.8 % (SPE 1.0 %, SYN 12.8 %) and the CPU 34.5 % ([[f_ab_gui]]). <code>bench</code> decodes 4.4 times faster than real time (319 000 clocks per frame): with L3D at 5.7 %, the limit is the CPU, which parses frames, copies main data and walks the gain tables partly from SDRAM-resident code and does not overlap its work with SPE. Real-time playback has a fourfold margin.</p>
+
+<h2 id="ab_res">Resources</h2>
+<tab id="t_ab_res" cap="Device utilisation after placement (GW2AR-LV18QN88C8/I7, nextpnr-himbaechel)">
+<table>
+<tr><th style="width:30%">Resource</th><th style="width:20%">Used</th><th style="width:20%">Available</th><th>Share</th></tr>
+<tr><td>LUT4 (logic, including distributed-RAM and ALU packing)</td><td>16 885</td><td>20 736</td><td>81 %</td></tr>
+<tr><td>ALU (carry chains)</td><td>4 152</td><td>15 552</td><td>27 %</td></tr>
+<tr><td>Flip-flops</td><td>7 246</td><td>15 552</td><td>47 %</td></tr>
+<tr><td>Distributed RAM (RAM16SDP4)</td><td>214</td><td>648</td><td>33 %</td></tr>
+<tr><td>Block RAM (18 Kbit)</td><td>46</td><td>46</td><td>100 %</td></tr>
+<tr><td>Multipliers (18 × 18 equivalents)</td><td>13 + 4 + 6</td><td>48</td><td>48 %</td></tr>
+<tr><td>rPLL, global buffers</td><td>1, 4</td><td>2, 24</td><td>—</td></tr>
+<tr><td>Timing: system clock (target 54 MHz)</td><td colspan="3">67.1 MHz after routing; audio clock domain 219 MHz; no hold violations; <code>gowin_pack</code> writes <code>syn/nanomp3.fs</code></td></tr>
+</table>
+</tab>
+<p>The 46 block RAMs hold, as single-port blocks, the CPU RAM (8), the Huffman ROM (4), the coefficient ROM (2) and the two spectral banks (6); as simple dual-port blocks the SD sector buffer, the line buffer, the descriptors and the two stereo tables (5); and as true dual-port blocks the reservoir lanes, the pow<sup>4/3</sup> ROM, the overlap and U RAMs, the PCM FIFO, the text and the font (21, some of them split by width). The UART FIFOs, the command FIFO, the spectrum bins, the register file and the small SYN and display tables are distributed RAM. Any further feature needs block RAM or logic to be given back first; the candidates are the second band walker (stereo table), the blitter's GRAD operation and merging the reservoir lanes into one byte-enabled RAM.</p>
+
+<h2 id="ab_gui">The GUI in simulation</h2>
+<p>[[f_ab_gui]] shows frames captured from the LCD pins of the SoC simulation, unretouched: the text layer, the framebuffer panels drawn by the blitter, the big digits drawn with EXPAND and the spectrum bars of the visualizer. Top left, Now Playing 1.2 s into a file whose ID3v2.4 title is longer than the panel (it scrolls) and has non-ASCII characters (the em dash, outside Latin-1, shows as "?"); top right, Browse with the translucent selection bar; bottom left, Settings after <code>eq rock</code>; bottom right, System two seconds into a 48 kHz, 192 kbps file.</p>
+<fig id="f_ab_gui" src="fig/sim_pages.png" class="sim">LCD frames from the SoC simulation.</fig>
+
+<h2 id="ab_limits">Known limitations</h2>
+<ul>
+<li>Not yet tested on a board. The first bring-up steps are the UART banner, the SDRAM (the boot loader loads 31 KB into it), the card and the LCD; <code>peek</code>, <code>poke</code>, <code>sd</code> and <code>clk</code> exist for this.</li>
+<li>No interrupts; a FatFs operation on a very large folder can take longer than the 23 ms the PCM FIFO and the decoder buffers hold. Folders up to a few hundred entries are fine.</li>
+<li>LAME encoder delay and padding are not trimmed (gapless playback joins files exactly, but keeps the encoder's silences); the Xing table of contents is used for seeking.</li>
+<li>Album art is not shown; the cover panel is the generated record.</li>
+<li>The SD card is read-only, by design of this version.</li>
+<li>The board top level drives pins 18–20 as LEDs 3–5. The GPIO block and the GUI support a KY-040 encoder on these pins, but a build with the encoder needs a top level that makes them inputs (not built or tested).</li>
+</ul>

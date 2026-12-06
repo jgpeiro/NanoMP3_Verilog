@@ -1,0 +1,156 @@
+<div class="cover">
+  <div class="top"><b>NanoMP3</b> A hardware MP3 player on one small FPGA board</div>
+  <h0>NanoMP3 Design and Architecture</h0>
+  <div class="sub">An MPEG Layer III decoding accelerator,<br>a PicoRV32 SoC with FatFs on SD card,<br>I2S audio and a 480×272 GUI for the<br>Tang Nano 20K</div>
+  <img class="art" src="fig/cover.svg">
+  <div class="bl">NanoMP3 project</div>
+  <div class="br">Detailed design document · 6 December 2026</div>
+</div>
+
+<div class="front main">
+<h1 id="about" class="nobreak front">About this document</h1>
+<p>This document describes the detailed design of <b>NanoMP3</b>, an MP3 player built in Verilog on a Sipeed Tang Nano 20K. The board reads MP3 files from a TF card, decodes them in a dedicated hardware accelerator and plays them through the on-board I2S amplifier. A 4.3-inch 480×272 RGB LCD shows the player's graphical user interface, and a command shell on the board's USB serial port (the BL616 debugger chip) lets a PC drive it. A PicoRV32 soft core runs the firmware: FatFs, the MP3 frame parser, the player, the GUI and the shell. Everything after the bit reservoir, from Huffman decoding to the 16-bit PCM samples, is done by the accelerator, <b>L3D</b>.</p>
+<p>The document follows the layout of the earlier design documents of the same family (Verilog_Debugger, OpenUSB-FS, OpenCM4F): the system, the hardware platform, the algorithm, each hardware block with its registers and timing, the firmware, the user interface, the command interface, verification and the FPGA implementation, then a chapter of review notes and risks and a project plan. It is written <b>before the RTL</b>. Block diagrams describe the intended structure; register maps, descriptor layouts, buffer layouts and pin assignments are the contract that the RTL and the firmware will implement. The timing diagrams follow the RTL rules stated in the text and will be regenerated from simulation traces once the RTL exists. Cycle counts, resource figures and code sizes are <b>estimates</b> and are marked as such; they will be replaced by measured values after the first build.</p>
+<p>The decoder follows ISO/IEC 11172-3 (MPEG-1 audio) and ISO/IEC 13818-3 (MPEG-2 low sampling frequencies), plus the common MPEG 2.5 extension. Its fixed-point behaviour is defined by a bit-accurate C model, <code>tools/model/l3model.c</code>, which is the reference for the RTL (Chapter 16); the as-built state is recorded in [[a_asbuilt]].</p>
+<table class="kv">
+<tr><td>Project</td><td>NanoMP3: rtl/ (SoC, L3D, display, audio, SD, SDRAM), fw/, tools/, tb/, doc/</td></tr>
+<tr><td>Target</td><td>Sipeed Tang Nano 20K, Gowin GW2AR-LV18QN88C8/I7 with 8 MB SDRAM in the package</td></tr>
+<tr><td>Peripherals</td><td>4.3" 480×272 RGB LCD (40-pin FPC), TF card, MAX98357A I2S amplifier, BL616 USB-serial</td></tr>
+<tr><td>Clocks</td><td>system 54 MHz (rPLL from the 27 MHz crystal); audio 22.5792 / 24.576 MHz from the MS5351</td></tr>
+<tr><td>Formats</td><td>MPEG-1, 2 and 2.5 Layer III, 8–48 kHz, 8–320 kbit/s, CBR and VBR, mono and stereo</td></tr>
+<tr><td>Toolchain</td><td>Yosys, nextpnr-himbaechel, Apicula, openFPGALoader, Verilator, riscv gcc; Gowin EDA as fallback</td></tr>
+<tr><td>Status</td><td>detailed design for review, revision A</td></tr>
+<tr><td>Document date</td><td>6 December 2026</td></tr>
+</table>
+<note><p>The MPEG-1/2 Layer III patents have expired; "MP3" is used here only to name the format. The decoder is written from the ISO specifications and does not copy code from existing decoders; minimp3 (CC0) is used only as an independent float reference in the test bench.</p></note>
+
+<h1 id="toc" class="front">Table of contents</h1>
+<!--TOC-->
+</div>
+
+<div class="main">
+<h1 id="intro">Introduction</h1>
+<p>An MP3 player is a good showcase for an FPGA with a soft core: the parts that are full of decisions (a file system, a frame parser, a user interface) are natural software, and the parts that are full of arithmetic (Huffman decoding, requantization, the IMDCT and the polyphase filterbank) are natural hardware. NanoMP3 puts both on a Tang Nano 20K, a 2.3 × 5.5 cm board that already has nearly everything a player needs: a TF card slot, an I2S class-D amplifier with a speaker connector, a connector for an RGB LCD, 8 MB of SDRAM inside the FPGA package and a USB-C port whose BL616 chip provides a serial link.</p>
+<p>The design keeps a clean split. The PicoRV32 reads the file through FatFs, finds the frames, parses headers, side information and scalefactors, and hands the accelerator small descriptors. The accelerator, L3D, does everything else and writes 16-bit stereo samples into a FIFO that the I2S serializer drains at the exact sample rate. The GUI is drawn by a display controller with layers, so that the spectrum analyzer, scrolling titles and progress bar cost the CPU almost nothing.</p>
+<p>Key features:</p>
+<ul>
+<li><b>Hardware Layer III decoder</b> with two engines: SPE (Huffman decoding, requantization, stereo processing, alias reduction) and SYN (IMDCT, windowing, overlap-add, polyphase synthesis), ping-pong spectral buffers between them, one 24 × 18 multiply-accumulate unit each; estimated load 12.5 % of 54 MHz for 44.1 kHz stereo, about 8× faster than real time</li>
+<li><b>All Layer III features</b>: MPEG-1, MPEG-2 LSF and MPEG 2.5; long, short, start, stop and mixed blocks; M/S and intensity stereo; CBR, VBR and the bit reservoir; CRC skipped; free format not supported</li>
+<li><b>Exact audio clocks</b>: 22.5792 MHz and 24.576 MHz from the board's MS5351 clock generator, a glitch-free mux, every sample rate from 8 to 48 kHz as an integer division; a fallback NCO if the clocks are missing</li>
+<li><b>Click-free audio</b>: gain ramps, mute, amplifier enable sequencing, gapless track changes</li>
+<li><b>TF card</b> in SPI mode with a block engine and CRC16 check, FatFs R0.16 read-only with long file names, FAT16 and FAT32</li>
+<li><b>GUI</b> on the 480×272 LCD at 60 Hz: a framebuffer layer in SDRAM drawn by a blitter, a text layer with per-row marquee scrolling, a hardware spectrum analyzer fed directly by the decoder, a sprite for pop-ups; pages Now Playing, Browse, Settings with a 10-band equalizer, and System</li>
+<li><b>Command interface</b> over the BL616 USB serial port: a line-based shell with scriptable <code>OK</code>/<code>ERR</code> answers and asynchronous events, plus a small PC tool</li>
+<li><b>Local control</b> with the two keys S1, S2 and an optional KY-040 rotary encoder; status on the LEDs and the WS2812 RGB LED</li>
+<li><b>Open-source flow</b>: Yosys, nextpnr-himbaechel, Apicula, Verilator; RTL bit-exact against a fixed-point Python model</li>
+</ul>
+
+<h2 id="why">Why decode in hardware?</h2>
+<p>A Layer III decoder needs roughly 45 000 multiply-accumulates per granule and channel when written plainly (Chapter 5): 6.9 million per second for 44.1 kHz stereo. The PicoRV32 at 54 MHz executes about 15 million instructions per second with its fast multiplier, so even a perfectly optimised software decoder, which needs several instructions per MAC for loads, address arithmetic and scaling, would need two to three times the CPU it has, and nothing would be left for the file system and the GUI. Commercial decoders on small CPUs rely on fast algorithms, caches and single-cycle MACs that a PicoRV32 does not have.</p>
+<p>In hardware the same work is a sequence of regular loops over small memories. One MAC per clock and a few BSRAM blocks bring the decoder to about one eighth of the clock budget, with the firmware left at under one percent for its share of the decoding. The split also keeps the hardware simple: the irregular parts (header parsing, side information, scalefactor coding, the bit reservoir bookkeeping, error handling) stay in C, where they are easy to get right.</p>
+
+<h2 id="summary">Summary</h2>
+<tab id="t_summary" cap="NanoMP3 at a glance">
+<table>
+<tr><th style="width:24%"></th><th>NanoMP3</th></tr>
+<tr><td>Board</td><td>Sipeed Tang Nano 20K: GW2AR-LV18QN88C8/I7, 27 MHz crystal, MS5351, BL616, TF slot, MAX98357A, 40-pin LCD FPC</td></tr>
+<tr><td>CPU</td><td>PicoRV32 RV32IC with a hardware multiplier at 54 MHz; 16 KB BSRAM for the boot loader, the time-critical code, data and stack; the rest of the firmware runs from SDRAM, loaded from <code>NANOMP3.BIN</code> on the card; 8 MB SDRAM for buffers</td></tr>
+<tr><td>Decoder (L3D)</td><td>SPE + SYN engines, 4 KB bit reservoir, descriptor queue, ping-pong spectral RAM; 24-bit data path (s3.20), 18-bit coefficients, 48-bit accumulators</td></tr>
+<tr><td>Formats</td><td>MPEG-1 (32, 44.1, 48 kHz), MPEG-2 (16, 22.05, 24 kHz), MPEG 2.5 (8, 11.025, 12 kHz); 8–320 kbit/s; ID3v1, ID3v2.2–2.4, Xing/Info and VBRI headers</td></tr>
+<tr><td>Audio</td><td>16-bit stereo PCM, 1 024-frame dual-clock FIFO, I2S / left- / right-justified, BCK = 64 fs, volume 0–31 with ramps, mono mix</td></tr>
+<tr><td>Storage</td><td>TF card, SPI mode at 13.5 MHz, SDSC/SDHC/SDXC formatted FAT16/FAT32, FatFs read-only with LFN</td></tr>
+<tr><td>Display</td><td>480×272 at 59.9 Hz, RGB565; layers: framebuffer (SDRAM), visualizer, text 60×17, sprite; blitter FILL/GRAD/COPY/EXPAND</td></tr>
+<tr><td>Control</td><td>S1, S2, optional KY-040 encoder; shell at 115 200 baud (up to 1 Mbaud) over the BL616</td></tr>
+<tr><td>Size (estimate)</td><td>≈ 13.7 k LUT4 (66 %), ≈ 7 k FF, 41 of 46 BSRAM, 10 of 48 multipliers</td></tr>
+<tr><td>Performance (estimate)</td><td>L3D 12.5 % busy at 44.1 kHz stereo 320 kbit/s; CPU ≈ 3 % for playback, ≈ 10 % with the GUI animating</td></tr>
+</table>
+</tab>
+
+<h2 id="system">The system</h2>
+<p>The system ([[f_system]]) is one clock domain at 54 MHz with a single bus master, plus a small audio domain. The PicoRV32 reaches its RAM, the SDRAM, six peripherals and the decoder through a simple address decoder. Two blocks have their own paths into the SDRAM: the display controller fetches framebuffer lines and runs blits through the same arbiter as the CPU. The decoder's only output is the PCM FIFO, which crosses into the audio clock domain, where the I2S serializer sends the samples to the MAX98357A. A side path carries 32 spectrum band levels from the decoder to the display's visualizer.</p>
+<fig id="f_system" src="fig/system.svg">The NanoMP3 system on the Tang Nano 20K: CPU and peripherals in the 54 MHz domain, L3D in the middle, the PCM FIFO crossing into the audio clock domain, and the parts on the board.</fig>
+
+<h2 id="features">Features and where they are</h2>
+<p>Each function of the player lives in one place, either hardware or firmware. [[t_where]] lists them; the rule is that anything that touches every sample or every pixel is hardware, and anything that makes decisions per frame, per file or per key press is firmware.</p>
+<tab id="t_where" cap="Functions and where they are implemented">
+<table>
+<tr><th style="width:30%">Function</th><th style="width:18%">Where</th><th>Notes</th></tr>
+<tr><td>FAT file system, directories, long names</td><td>firmware</td><td>FatFs R0.16 over the SD block engine (Chapter 11)</td></tr>
+<tr><td>ID3 tags, Xing/VBRI headers, duration, seek table</td><td>firmware</td><td><code>id3.c</code>, <code>frame.c</code></td></tr>
+<tr><td>Frame sync, header, side information</td><td>firmware</td><td>≈ 1.5 k cycles per frame</td></tr>
+<tr><td>Bit reservoir</td><td>L3D, filled by firmware</td><td>4 KB ring; firmware copies main data and sets positions</td></tr>
+<tr><td>Scalefactors, gains, stereo tables, EQ</td><td>firmware</td><td>through bit reader A; result is a per-band gain table</td></tr>
+<tr><td>Huffman decoding, requantization</td><td>L3D SPE</td><td>tables in ROM, one line per clock</td></tr>
+<tr><td>M/S and intensity stereo, alias reduction</td><td>L3D SPE</td><td>in-place passes over the spectral RAM</td></tr>
+<tr><td>IMDCT, overlap-add, polyphase synthesis</td><td>L3D SYN</td><td>one MAC per clock, coefficients in one ROM</td></tr>
+<tr><td>Volume, mute, ramps, I2S formats</td><td>AUD</td><td>in the audio clock domain</td></tr>
+<tr><td>Spectrum analyzer</td><td>L3D tap + DISP layer</td><td>bins per granule, decay and peaks per frame</td></tr>
+<tr><td>Text, panels, icons, big digits</td><td>firmware + DISP</td><td>text RAM writes and blitter commands</td></tr>
+<tr><td>Player logic, playlists, GUI pages, shell</td><td>firmware</td><td>cooperative main loop (Chapter 13)</td></tr>
+</table>
+</tab>
+
+<h2 id="tree">The source tree</h2>
+<tab id="t_tree" cap="Repository layout (version 1.0)">
+<table>
+<tr><th style="width:18%">Directory</th><th>Contents</th></tr>
+<tr><td><code>rtl/board/</code></td><td><code>nanomp3_top.v</code>: pins, rPLL, resets, audio clock multiplexer, SDRAM data bus</td></tr>
+<tr><td><code>rtl/soc/</code></td><td><code>soc.v</code> (bus decode, 16 KB RAM in byte lanes), <code>sys.v</code>, <code>uart.v</code>, <code>gpio.v</code> (keys, encoder, LEDs, WS2812), <code>clk_mux.v</code></td></tr>
+<tr><td><code>rtl/cpu/</code></td><td><code>picorv32.v</code> (upstream, unmodified)</td></tr>
+<tr><td><code>rtl/l3d/</code></td><td><code>l3d_top.v</code> (bus, reservoir, FIFO, scoreboard), <code>l3d_spe.v</code> (Huffman, requantizer, stereo, alias, bins), <code>l3d_syn.v</code> (IMDCT, polyphase), <code>l3d_bitrd.v</code>, <code>l3d_bandw.v</code>, <code>l3d_mem.v</code>, generated <code>*.vh</code> and ROM images <code>*.hex</code></td></tr>
+<tr><td><code>rtl/aud/</code>, <code>rtl/disp/</code></td><td><code>aud.v</code> (dual-clock FIFO, volume, NCO, serializer); <code>disp.v</code> (timing, line fetch, text, visualizer, compositor, blitter), <code>font.hex</code></td></tr>
+<tr><td><code>rtl/sd/</code>, <code>rtl/sdram/</code></td><td><code>sd_spi.v</code> (byte exchange, block reader, CRC16); <code>sdram_ctrl.v</code> (three ports, refresh)</td></tr>
+<tr><td><code>fw/</code></td><td><code>boot.c</code>, <code>main.c</code>, <code>player.c</code>, <code>playlist.c</code>, <code>shell.c</code>, <code>gui.c</code>, <code>id3.c</code>, <code>lib.c</code>, <code>mp3/</code>, <code>hal/</code>, <code>ff/</code> (FatFs), <code>crt0.S</code>, <code>link.ld</code></td></tr>
+<tr><td><code>tools/</code></td><td><code>model/l3model.c</code> (bit-accurate model), <code>native/mp3dec</code> (firmware front end + model), <code>gen_tables.py</code> (Huffman, pow4/3, coefficient ROMs), <code>gen_font.py</code>, <code>mkimage.py</code>, <code>bin2lanes.py</code>, <code>cmpwav.py</code>, <code>nanomp3ctl.py</code></td></tr>
+<tr><td><code>tb/</code></td><td><code>tb/l3d</code>: L3D against the model; <code>tb/soc</code>: the whole SoC with SDRAM, SD card, UART, I2S and LCD models</td></tr>
+<tr><td><code>constr/</code>, <code>syn/</code>, <code>doc/</code></td><td><code>tangnano20k.cst</code>; the open-source bitstream flow; this document and its sources</td></tr>
+</table>
+</tab>
+
+<h2 id="heritage">What comes from the earlier projects</h2>
+<p>NanoMP3 reuses ideas, conventions and board knowledge from nine earlier projects. Nothing is copied blindly; [[t_heritage]] lists what is taken and what changes.</p>
+<tab id="t_heritage" cap="What comes from the earlier projects">
+<table>
+<tr><th style="width:22%">Project</th><th style="width:39%">Taken</th><th>Changed for NanoMP3</th></tr>
+<tr><td>Verilog_Debugger_PicoRV32</td><td>PicoRV32 SoC structure, LCD page model driven by keys, shell over the board's USB UART</td><td>one CPU instead of two; layers instead of a display list</td></tr>
+<tr><td>OpenUSB-FS</td><td>document toolchain (Paged.js, WaveDrom, SVG figure kit), clock-crossing patterns, W1C register conventions</td><td>a dual-clock FIFO instead of toggle handshakes for the audio stream</td></tr>
+<tr><td>OpenCM4F, Diffusion_Policy_Verilog</td><td>Tang Nano 20K pin constraints for the 480×272 LCD and the KY-040 encoder; rPLL 27 → 54 MHz</td><td>whole SoC at 54 MHz, LCD on a clock enable</td></tr>
+<tr><td>verilog_face_detection</td><td>LCD timing 525 × 286 at 9 MHz, line buffers, diagrams from simulation traces</td><td>framebuffer in SDRAM, compositor with four layers</td></tr>
+<tr><td>upy_verilog_vm</td><td>BL616 UART pins, active-low LEDs, Apicula lessons (byte-lane RAM banks, care with DSP inference)</td><td>multipliers in DSP with a LUT fallback parameter</td></tr>
+<tr><td>opengrv</td><td>I2S codec interface conventions, sW.F fixed-point naming</td><td>integer-divided BCK from audio master clocks</td></tr>
+<tr><td>mpc_verilog</td><td>a bit-accurate model as the contract for the RTL</td><td><code>l3model.c</code> dumps every decoder stage</td></tr>
+<tr><td>SLAM_Lab</td><td>accelerator behind a job interface next to a PicoRV32</td><td>a command FIFO with descriptors in a slot RAM</td></tr>
+</table>
+</tab>
+
+<h1 id="req">Requirements</h1>
+<p>The requirements below come from the request (MP3 files from the SD card through FatFs, decoding in a specialised hardware accelerator, I2S output, a GUI on the 480×272 LCD, a command interface over the on-board USB serial converter, PicoRV32) and from what a usable player needs. Each has a verification method in Chapter 16.</p>
+<tab id="t_req" cap="Requirements, where they are met and how they are verified">
+<table>
+<tr><th style="width:7%">ID</th><th style="width:50%">Requirement</th><th style="width:20%">Met by</th><th>Verified by</th></tr>
+<tr><td>R-01</td><td>Play MPEG-1, MPEG-2 LSF and MPEG 2.5 Layer III files, 8–320 kbit/s, CBR and VBR, mono, stereo, joint and dual channel</td><td>Ch. 5, 6, 7, 13</td><td>V-01 corpus, V-02 compliance</td></tr>
+<tr><td>R-02</td><td>Decode in a hardware accelerator attached to a PicoRV32; firmware share of decoding below 5 % of the CPU</td><td>Ch. 6, 7</td><td>V-06 cycle counters</td></tr>
+<tr><td>R-03</td><td>Output accuracy: ISO 11172-4 "limited accuracy" guaranteed, "full accuracy" as the target</td><td>[[fixed]]</td><td>V-02</td></tr>
+<tr><td>R-04</td><td>No clicks on start, stop, pause and seek; gapless change between tracks of the same sample rate</td><td>Ch. 8, 13</td><td>V-07</td></tr>
+<tr><td>R-05</td><td>Read files from a TF card (SDSC, SDHC, SDXC) formatted FAT16 or FAT32, with folders and long file names</td><td>Ch. 11, 13</td><td>V-08</td></tr>
+<tr><td>R-06</td><td>Audio out through I2S to the on-board amplifier; an external I2S codec as an option</td><td>Ch. 3, 8</td><td>V-09</td></tr>
+<tr><td>R-07</td><td>Exact sample rates (no audible pitch error, no drift between decoder and output)</td><td>[[clocks]]</td><td>V-09 frequency check</td></tr>
+<tr><td>R-08</td><td>GUI on the 480×272 LCD at full frame rate: now playing with tags, time and progress, file browser, settings, system page, spectrum analyzer</td><td>Ch. 10, 14</td><td>V-10 LCD captures</td></tr>
+<tr><td>R-09</td><td>Local control with the on-board keys and an optional rotary encoder</td><td>Ch. 12, 14</td><td>V-10</td></tr>
+<tr><td>R-10</td><td>Command interface over the BL616 USB serial port: human-friendly and scriptable, with events</td><td>Ch. 15</td><td>V-11 script</td></tr>
+<tr><td>R-11</td><td>Volume in 32 steps; 10-band graphic equalizer</td><td>Ch. 8, [[gains]]</td><td>V-03</td></tr>
+<tr><td>R-12</td><td>Fit the GW2AR-18 with margin: ≤ 75 % LUT, ≤ 44 BSRAM, timing met at 54 MHz</td><td>[[budget]]</td><td>V-12 build report</td></tr>
+<tr><td>R-13</td><td>Build with the open-source flow; Gowin EDA as a fallback for the same RTL</td><td>Ch. 17</td><td>V-12</td></tr>
+<tr><td>R-14</td><td>RTL decoder bit-exact against a fixed-point model, stage by stage</td><td>Ch. 16</td><td>V-03, V-04</td></tr>
+<tr><td>R-15</td><td>Robust against damaged files: resynchronise, never hang, count errors</td><td>Ch. 6, 13</td><td>V-05 fuzzing</td></tr>
+</table>
+</tab>
+<h2 id="assume">Assumptions and constraints</h2>
+<ul>
+<li><b>A1, audio chip.</b> Sipeed documents the board's amplifier as a MAX98357A on HP_BCK (56), HP_WS (55), HP_DIN (54) with PA_EN (51); Sipeed's own audio example drives these pins with 16-bit words in 32-bit slots. The serializer supports I2S, left- and right-justified formats so that the bring-up test (milestone M4) can confirm the format without RTL changes.</li>
+<li><b>A2, MS5351.</b> The MS5351 outputs CLK1 (pin 11) and CLK2 (pin 13) are configured once from the BL616 console (<code>pll_clk O1=22.5792M</code>, <code>pll_clk O2=24.576M</code>, then <code>pll_clk -s</code>). The setting is kept by the BL616. If it is missing, the player still works with a jittery NCO clock and says so.</li>
+<li><b>A3, LCD.</b> The Sipeed 4.3-inch 480×272 panel on the 40-pin FPC, with the timing used by the earlier projects. The LCD pins are shared with HDMI, which is not used.</li>
+<li><b>A4, SD card.</b> FAT16 or FAT32. exFAT (the default format of SDXC cards) is not enabled, to save code space; such cards must be reformatted.</li>
+<li><b>A5, files.</b> Free-format bitstreams (bitrate index 0) are rare and not supported; the player skips them with an error event.</li>
+</ul>
+</div>

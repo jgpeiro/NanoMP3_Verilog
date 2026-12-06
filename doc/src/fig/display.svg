@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<defs><marker id="ah777777" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777777"/></marker></defs>
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+<rect x="10.0" y="30.0" width="120.0" height="60.0" rx="3" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1.1"/>
+<text x="70.0" y="48.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#333333" text-anchor="middle">timing</text>
+<text x="70.0" y="61.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">pix_ce = clk_sys/6</text>
+<text x="70.0" y="69.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">h 525, v 286</text>
+<text x="70.0" y="77.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">x, y, DE, HS, VS</text>
+<rect x="10.0" y="110.0" width="120.0" height="70.0" rx="3" fill="#fde3c8" stroke="#e39b4f" stroke-width="1.1"/>
+<text x="70.0" y="129.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7d420c" text-anchor="middle">line fetch</text>
+<text x="70.0" y="141.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line y+1 → line buffer</text>
+<text x="70.0" y="150.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">during line y</text>
+<text x="70.0" y="158.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">FB_BASE latched at VS</text>
+<text x="70.0" y="167.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">(double buffering)</text>
+<rect x="160.0" y="110.0" width="120.0" height="70.0" rx="3" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1.1"/>
+<text x="220.0" y="133.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">line buffer</text>
+<text x="220.0" y="146.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">2 × 512 × 16</text>
+<text x="220.0" y="154.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">1 BSRAM</text>
+<text x="220.0" y="162.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">ping-pong</text>
+<path d="M130.0,145.0 L160.0,145.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="160.0" y="200.0" width="120.0" height="80.0" rx="3" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="1.1"/>
+<text x="220.0" y="224.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4a80" text-anchor="middle">L0: framebuffer</text>
+<text x="220.0" y="236.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">RGB565 from SDRAM</text>
+<text x="220.0" y="245.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">wallpaper, panels</text>
+<text x="220.0" y="253.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">icons, big digits</text>
+<text x="220.0" y="262.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">drawn by the blitter</text>
+<path d="M220.0,180.0 L220.0,200.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="310.0" y="20.0" width="140.0" height="80.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="1.1"/>
+<text x="380.0" y="44.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#382c6b" text-anchor="middle">L1: visualizer</text>
+<text x="380.0" y="56.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">32 bars in a window</text>
+<text x="380.0" y="65.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">height, peak per bar</text>
+<text x="380.0" y="73.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">gradient LUT 64 × 16</text>
+<text x="380.0" y="82.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">decay + peak hold / frame</text>
+<rect x="310.0" y="110.0" width="140.0" height="80.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="380.0" y="134.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">L2: text</text>
+<text x="380.0" y="146.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">60 × 17 cells of 8 × 16</text>
+<text x="380.0" y="155.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">cell = glyph, fg, bg</text>
+<text x="380.0" y="163.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">font ROM 256 glyphs</text>
+<text x="380.0" y="172.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">row scroll (marquee)</text>
+<rect x="310.0" y="200.0" width="140.0" height="80.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="1.1"/>
+<text x="380.0" y="224.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#24562e" text-anchor="middle">L3: cursor / OSD</text>
+<text x="380.0" y="236.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">one 32 × 32 sprite</text>
+<text x="380.0" y="245.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">2 bpp, 3 colours</text>
+<text x="380.0" y="253.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">volume / seek popups</text>
+<text x="380.0" y="262.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">(from SDRAM at VS)</text>
+<rect x="490.0" y="90.0" width="120.0" height="110.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="550.0" y="121.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">compositor</text>
+<text x="550.0" y="133.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">L0 under all</text>
+<text x="550.0" y="141.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">L1 opaque bars</text>
+<text x="550.0" y="150.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">L2 fg opaque,</text>
+<text x="550.0" y="158.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">bg: none | solid | 50 %</text>
+<text x="550.0" y="167.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">L3 on top</text>
+<text x="550.0" y="175.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">→ RGB565</text>
+<path d="M450.0,60.0 L490.0,118.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M450.0,150.0 L490.0,145.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M450.0,240.0 L490.0,172.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M280.0,240.0 L300.0,240.0 L300.0,290.0 L480.0,290.0 L480.0,175.0 L490.0,175.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<rect x="640.0" y="100.0" width="110.0" height="90.0" rx="3" fill="#d6f0f1" stroke="#4fb3b8" stroke-width="1.1"/>
+<text x="695.0" y="129.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#165b5e" text-anchor="middle">LCD pins</text>
+<text x="695.0" y="141.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">R[4:0] G[5:0] B[4:0]</text>
+<text x="695.0" y="150.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">DE, HS, VS</text>
+<text x="695.0" y="158.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">DCLK = 9 MHz</text>
+<text x="695.0" y="167.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">registered outputs</text>
+<path d="M610.0,145.0 L640.0,145.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M130.0,60.0 L290.0,60.0 L290.0,40.0 L310.0,40.0" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ah777777)"/>
+<text x="210.0" y="56.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#555" text-anchor="middle">x, y</text>
+<text x="380.0" y="12.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#666" text-anchor="middle" font-style="italic">all layers run on clk_sys with pix_ce; one pixel per enable, 5 enables of slack per pixel</text>
+</svg>

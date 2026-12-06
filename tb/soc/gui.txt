@@ -1,0 +1,46 @@
+wait entries
+send vol 31
+wait OK
+send events on
+wait OK
+send page browse
+wait OK
+lcd browse.ppm
+send cd Bonus
+wait OK
+send ls
+wait OK
+send play 1
+wait PLAY
+send info
+wait OK
+send page eq
+wait OK
+send eq rock
+wait OK
+lcd eq.ppm
+send seek 2
+wait OK
+send page sys
+wait OK
+sleep 300
+lcd sys.ppm
+wait END
+wait PLAY
+sleep 200
+send stop
+wait OK
+send mode
+wait OK
+send bench "A440 VBR.mp3" 40
+wait OK
+send page now
+wait OK
+key s1
+wait PLAY
+sleep 300
+key s2
+wait PLAY
+sleep 200
+lcd now2.ppm
+quit

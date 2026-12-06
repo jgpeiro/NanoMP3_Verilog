@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250">
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+<rect x="10.0" y="30.0" width="110.0" height="54.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="65.0" y="54.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">from Huffman</text>
+<text x="65.0" y="66.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line, is (−8206…8206)</text>
+<rect x="150.0" y="20.0" width="140.0" height="74.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="220.0" y="41.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">|is|^(4/3)</text>
+<text x="220.0" y="53.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">|is| &lt; 1024: ROM[|is|]</text>
+<text x="220.0" y="62.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">else m = |is| &gt;&gt; k (256…511)</text>
+<text x="220.0" y="70.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">ROM[m] + Δ·frac (1 MAC)</text>
+<text x="220.0" y="79.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">k ∈ 2…5 → exponent + 4k/3</text>
+<rect x="150.0" y="110.0" width="140.0" height="64.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="220.0" y="126.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">band counter</text>
+<text x="220.0" y="138.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line ≥ end[b] → b + 1</text>
+<text x="220.0" y="147.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">q[b] = gg − 210 − 8·sbg</text>
+<text x="220.0" y="155.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">− (2|4)·(sf + pf·pretab)</text>
+<text x="220.0" y="164.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">from descriptor</text>
+<rect x="320.0" y="50.0" width="140.0" height="74.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="390.0" y="71.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">exponent</text>
+<text x="390.0" y="83.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">e = q + 4k/3 (twelfths)</text>
+<text x="390.0" y="92.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">m = e mod 12</text>
+<text x="390.0" y="100.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">sh = floor(e / 12)</text>
+<text x="390.0" y="109.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">(a 2^(1/12) step = 0.5 dB)</text>
+<rect x="490.0" y="30.0" width="120.0" height="54.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="550.0" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">× 2^(m/12)</text>
+<text x="550.0" y="62.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">12-entry s1.16 table</text>
+<text x="550.0" y="70.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">shared MAC</text>
+<rect x="490.0" y="100.0" width="120.0" height="54.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="550.0" y="120.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">shift, sign</text>
+<text x="550.0" y="132.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">&gt;&gt; sh, round</text>
+<text x="550.0" y="140.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">saturate to s3.20</text>
+<rect x="640.0" y="60.0" width="110.0" height="64.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="695.0" y="80.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">spectral RAM</text>
+<text x="695.0" y="93.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">addr = buf·1152</text>
+<text x="695.0" y="101.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">+ ch·576 + line</text>
+<text x="695.0" y="109.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">tap: |xr| → bin</text>
+<path d="M120.0,57.0 L150.0,57.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M290.0,57.0 L320.0,80.0 L320.0,87.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M290.0,142.0 L320.0,100.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M460.0,72.0 L490.0,57.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M550.0,84.0 L550.0,100.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M610.0,127.0 L625.0,127.0 L625.0,92.0 L640.0,92.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<text x="10.0" y="200.0" font-family="'Roboto Mono', monospace" font-size="7.5" font-weight="400" fill="#333" text-anchor="start">xr = sign(is) · |is|^(4/3) · 2^(q/4),  q in quarter steps (1.5 dB). With |is|^(4/3) = M · 2^E (M in s1.20, E integer) and</text>
+<text x="10.0" y="214.0" font-family="'Roboto Mono', monospace" font-size="7.5" font-weight="400" fill="#333" text-anchor="start">2^(q/4) · 2^(4k/3) = 2^((3q + 16k)/12), one 12-entry table covers both fractional powers, so every line costs one multiply.</text>
+<text x="10.0" y="232.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#666" text-anchor="start" font-style="italic">Interpolation error for m ≥ 256 is below 1e-6 relative (−120 dB); |is| ≥ 1 024 occurs only in loud low-frequency lines.</text>
+</svg>

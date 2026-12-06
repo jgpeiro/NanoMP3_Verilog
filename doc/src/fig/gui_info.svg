@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#0a0e1d"/><stop offset="1" stop-color="#1b2142"/></linearGradient><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2fd6e8"/><stop offset="0.6" stop-color="#9b7bff"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient><linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset="0.55" stop-color="#7b4bff"/><stop offset="1" stop-color="#1fb6d6"/></linearGradient><linearGradient id="prog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fd6e8"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient></defs>
+<rect x="0" y="0" width="480" height="272" fill="url(#bg)"/>
+<rect x="0.0" y="0.0" width="480.0" height="16.0" rx="0" fill="#070a16" stroke="none" stroke-width="0" fill-opacity="1.0"/>
+<circle cx="6.5" cy="10.0" r="2.4" fill="#ff4f8b" stroke="#ff4f8b" stroke-width="0.5"/>
+<line x1="8.6" y1="10.0" x2="8.6" y2="3.0" stroke="#ff4f8b" stroke-width="1.3"/>
+<line x1="8.6" y1="3.0" x2="12.0" y2="5.5" stroke="#ff4f8b" stroke-width="1.3"/>
+<text x="16.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#e9ecff" text-anchor="start">NanoMP3</text>
+<text x="88.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">System</text>
+<path d="M378,4 L383,4 L386,7 L386,14 L378,14 Z" fill="none" stroke="#5be38a" stroke-width="1.2"/>
+<path d="M394,7 L397,7 L401,3 L401,14 L397,10 L394,10 Z" fill="#e9ecff" stroke="none" stroke-width="1"/>
+<text x="408.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">18</text>
+<text x="432.0" y="12.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">21:47</text>
+<line x1="0.0" y1="16.0" x2="480.0" y2="16.0" stroke="#2a3160" stroke-width="1"/>
+<text x="16.0" y="28.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#2fd6e8" text-anchor="start">DECODER</text>
+<text x="16.0" y="44.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">frames</text>
+<text x="144.0" y="44.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">18 342</text>
+<text x="16.0" y="60.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">errors / resync</text>
+<text x="144.0" y="60.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">0 / 1</text>
+<text x="16.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">L3D load</text>
+<text x="144.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">12.4 %</text>
+<text x="16.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">SPE / SYN busy</text>
+<text x="144.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">1.6 / 10.8 %</text>
+<text x="16.0" y="108.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">CPU load</text>
+<text x="144.0" y="108.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">9.7 %</text>
+<text x="16.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">PCM FIFO</text>
+<text x="144.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start"></text>
+<text x="16.0" y="140.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">underruns</text>
+<text x="144.0" y="140.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">0</text>
+<text x="16.0" y="156.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">reservoir</text>
+<text x="144.0" y="156.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">1 912 B</text>
+<rect x="144.0" y="116.0" width="80.0" height="8.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<rect x="144" y="116" width="58" height="8" rx="2" fill="url(#prog)"/>
+<text x="232.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">73 %</text>
+<text x="16.0" y="188.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#2fd6e8" text-anchor="start">STORAGE</text>
+<text x="16.0" y="204.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">card</text>
+<text x="88.0" y="204.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">SDHC 32 GB, FAT32</text>
+<text x="16.0" y="220.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">read</text>
+<text x="88.0" y="220.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">1.42 MB/s</text>
+<text x="16.0" y="236.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">cluster</text>
+<text x="88.0" y="236.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">32 KB</text>
+<text x="272.0" y="28.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#2fd6e8" text-anchor="start">CLOCKS</text>
+<text x="272.0" y="44.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">sys</text>
+<text x="336.0" y="44.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">54.000 MHz</text>
+<text x="272.0" y="60.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">pin 11</text>
+<text x="336.0" y="60.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#5be38a" text-anchor="start">22.579 MHz</text>
+<text x="272.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">pin 13</text>
+<text x="336.0" y="76.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#5be38a" text-anchor="start">24.576 MHz</text>
+<text x="272.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">audio</text>
+<text x="336.0" y="92.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">FAM 0, D = 8</text>
+<text x="272.0" y="124.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#2fd6e8" text-anchor="start">LEVELS</text>
+<text x="272.0" y="140.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">L</text>
+<rect x="290.0" y="132.0" width="170.0" height="10.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<rect x="290.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="295.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="300.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="305.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="310.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="315.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="320.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="325.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="330.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="335.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="340.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="345.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="350.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="355.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="360.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="365.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="370.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="375.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="380.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="385.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="395.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="400.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#ffc857" stroke="none" stroke-width="0"/>
+<rect x="405.0" y="133.0" width="4.0" height="8.0" rx="0.5" fill="#ffc857" stroke="none" stroke-width="0"/>
+<text x="272.0" y="158.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">R</text>
+<rect x="290.0" y="150.0" width="170.0" height="10.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<rect x="290.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="295.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="300.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="305.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="310.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="315.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="320.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="325.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="330.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="335.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="340.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="345.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="350.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="355.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="360.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="365.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="370.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="375.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="380.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="385.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="390.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<rect x="395.0" y="151.0" width="4.0" height="8.0" rx="0.5" fill="#5be38a" stroke="none" stroke-width="0"/>
+<text x="272.0" y="188.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="700" fill="#2fd6e8" text-anchor="start">UPTIME</text>
+<text x="272.0" y="204.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#e9ecff" text-anchor="start">00:42:17</text>
+<text x="272.0" y="220.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">build 2026-12-06</text>
+<rect x="0.0" y="256.0" width="480.0" height="16.0" rx="0" fill="#070a16" stroke="none" stroke-width="0" fill-opacity="1.0"/>
+<line x1="0.0" y1="256.0" x2="480.0" y2="256.0" stroke="#2a3160" stroke-width="1"/>
+<rect x="6.0" y="258.0" width="20.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="8.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">S1</text>
+<text x="32.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">page</text>
+<rect x="78.0" y="258.0" width="20.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="80.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">S2</text>
+<text x="104.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">reset stats</text>
+<rect x="206.0" y="258.0" width="60.0" height="12.0" rx="2" fill="#2a3160" stroke="none" stroke-width="0"/>
+<text x="208.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#2fd6e8" text-anchor="start">hold S2</text>
+<text x="272.0" y="267.0" font-family="'Roboto Mono', monospace" font-size="13.33" font-weight="400" fill="#8f98c8" text-anchor="start">back</text>
+</svg>

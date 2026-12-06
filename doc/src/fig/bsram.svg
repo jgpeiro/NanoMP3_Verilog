@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="120" viewBox="0 0 720 120">
+<rect x="0" y="0" width="720" height="120" fill="#ffffff"/>
+<rect x="10.0" y="30.0" width="228.3" height="34.0" rx="1" fill="#f5e7ba" stroke="#c7a443" stroke-width="0.8"/>
+<text x="124.1" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#5e4a0e" text-anchor="middle">15</text>
+<text x="124.1" y="24.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#333" text-anchor="middle">CPU RAM 32 KB</text>
+<rect x="238.3" y="30.0" width="30.4" height="34.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="253.5" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">2</text>
+<text x="253.5" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">reservoir</text>
+<rect x="268.7" y="30.0" width="15.2" height="34.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="276.3" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">1</text>
+<text x="276.3" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">descriptors</text>
+<rect x="283.9" y="30.0" width="45.7" height="34.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="306.7" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">3</text>
+<text x="306.7" y="24.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#333" text-anchor="middle">Huffman ROM</text>
+<rect x="329.6" y="30.0" width="30.4" height="34.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="344.8" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">2</text>
+<text x="344.8" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">pow⁴ᐟ³ ROM</text>
+<rect x="360.0" y="30.0" width="76.1" height="34.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="398.0" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="middle">5</text>
+<text x="398.0" y="24.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#333" text-anchor="middle">spectral ping-pong</text>
+<rect x="436.1" y="30.0" width="45.7" height="34.0" rx="1" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.8"/>
+<text x="458.9" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#382c6b" text-anchor="middle">3</text>
+<text x="458.9" y="24.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#333" text-anchor="middle">overlap</text>
+<rect x="481.7" y="30.0" width="30.4" height="34.0" rx="1" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.8"/>
+<text x="497.0" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#382c6b" text-anchor="middle">2</text>
+<text x="497.0" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">synthesis U</text>
+<rect x="512.2" y="30.0" width="15.2" height="34.0" rx="1" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.8"/>
+<text x="519.8" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#382c6b" text-anchor="middle">1</text>
+<text x="519.8" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">coefficients</text>
+<rect x="527.4" y="30.0" width="30.4" height="34.0" rx="1" fill="#fde3c8" stroke="#e39b4f" stroke-width="0.8"/>
+<text x="542.6" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7d420c" text-anchor="middle">2</text>
+<text x="542.6" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">PCM FIFO</text>
+<rect x="557.8" y="30.0" width="15.2" height="34.0" rx="1" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.8"/>
+<text x="565.4" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#1d4a80" text-anchor="middle">1</text>
+<text x="565.4" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">line buffer</text>
+<rect x="573.0" y="30.0" width="15.2" height="34.0" rx="1" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.8"/>
+<text x="580.7" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#1d4a80" text-anchor="middle">1</text>
+<text x="580.7" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">text RAM</text>
+<rect x="588.3" y="30.0" width="30.4" height="34.0" rx="1" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.8"/>
+<text x="603.5" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#1d4a80" text-anchor="middle">2</text>
+<text x="603.5" y="76.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">font</text>
+<rect x="618.7" y="30.0" width="15.2" height="34.0" rx="1" fill="#d8eedb" stroke="#6fae7a" stroke-width="0.8"/>
+<text x="626.3" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#24562e" text-anchor="middle">1</text>
+<text x="626.3" y="87.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#333" text-anchor="middle">SD buffer</text>
+<rect x="633.9" y="30.0" width="76.1" height="34.0" rx="1" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="672.0" y="51.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="middle">5</text>
+<text x="672.0" y="24.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.8" font-weight="400" fill="#333" text-anchor="middle">spare</text>
+<text x="10.0" y="112.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start" font-style="italic">46 blocks of 18 Kbit (GW2AR-18): 41 used, 5 spare. Pink: SPE side, lavender: SYN side.</text>
+</svg>

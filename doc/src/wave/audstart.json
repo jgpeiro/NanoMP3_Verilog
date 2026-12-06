@@ -1,0 +1,49 @@
+{
+ "signal": [
+  {
+   "name": "AUD.CTRL.RUN",
+   "wave": "01.........."
+  },
+  {
+   "name": "PA_EN (pin 51)",
+   "wave": "0.1.........",
+   "node": "..a"
+  },
+  {
+   "name": "BCK, WS",
+   "wave": "0.=.........",
+   "data": [
+    "running, zeros"
+   ]
+  },
+  {
+   "name": "MUTE",
+   "wave": "1.....0.....",
+   "node": "......b"
+  },
+  {
+   "name": "gain",
+   "wave": "=.....=.....",
+   "data": [
+    "0",
+    "ramp to VOL over 2 ms"
+   ]
+  },
+  {
+   "name": "DIN",
+   "wave": "0.....=.....",
+   "data": [
+    "music"
+   ]
+  }
+ ],
+ "edge": [
+  "a~>b \u2265 10 ms (amp wake-up)"
+ ],
+ "config": {
+  "hscale": 1.1
+ },
+ "head": {
+  "text": "start-up without a click: clocks and zeros first, then un-mute with a gain ramp"
+ }
+}

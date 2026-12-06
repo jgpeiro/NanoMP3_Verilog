@@ -1,0 +1,54 @@
+{
+ "signal": [
+  {
+   "name": "BCK",
+   "wave": "n.....|...n.....|..."
+  },
+  {
+   "name": "WS (LRCK)",
+   "wave": "0.....|...1.....|..."
+  },
+  {
+   "name": "DIN, I2S",
+   "wave": "x45...|.6xx45...|.6x",
+   "data": [
+    "L15",
+    "L14 \u2026",
+    "L0",
+    "R15",
+    "R14 \u2026",
+    "R0"
+   ]
+  },
+  {
+   "name": "DIN, left-just.",
+   "wave": "45....|6x.45....|6x.",
+   "data": [
+    "L15",
+    "L14 \u2026",
+    "L0",
+    "R15",
+    "R14 \u2026",
+    "R0"
+   ]
+  },
+  {
+   "name": "DIN, right-just.",
+   "wave": "x.....|456x.....|456",
+   "data": [
+    "L15",
+    "\u2026",
+    "L0",
+    "R15",
+    "\u2026",
+    "R0"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1.1
+ },
+ "head": {
+  "text": "64 BCK per frame, 16-bit data in 32-bit slots, MSB first; DIN changes on the falling BCK edge, the amplifier samples on the rising edge"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "signal": [
+  {
+   "name": "CLK (A)",
+   "wave": "1.0...1...0...1."
+  },
+  {
+   "name": "DT (B)",
+   "wave": "1...0...1...0..."
+  },
+  {
+   "name": "state",
+   "wave": "=.=.=.=.=.=.=.=.",
+   "data": [
+    "11",
+    "01",
+    "00",
+    "10",
+    "11",
+    "01",
+    "00",
+    "10"
+   ]
+  },
+  {
+   "name": "ENC count",
+   "wave": "=.......=.......",
+   "data": [
+    "5",
+    "6"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 0.9
+ },
+ "head": {
+  "text": "KY-040: one detent = one full Gray cycle; the decoder counts \u00b11 per detent, the firmware reads and clears"
+ }
+}

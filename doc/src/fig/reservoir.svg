@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210">
+<rect x="0" y="0" width="720" height="210" fill="#ffffff"/>
+<path d="M120.0,25.0 A80,80 0 0 1 195.2,77.6 L168.9,87.2 A52,52 0 0 0 120.0,53.0 Z" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="173.9" y="31.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#333" text-anchor="middle">frame n−1</text>
+<path d="M195.2,77.6 A80,80 0 0 1 92.6,180.2 L102.2,153.9 A52,52 0 0 0 168.9,87.2 Z" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="186.5" y="174.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#333" text-anchor="middle">frame n</text>
+<path d="M92.6,180.2 A80,80 0 0 1 44.8,132.4 L71.1,122.8 A52,52 0 0 0 102.2,153.9 Z" fill="#f7dbe2" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="53.5" y="174.5" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#333" text-anchor="middle">n+1 (partial)</text>
+<path d="M44.8,132.4 A80,80 0 0 1 120.0,25.0 L120.0,53.0 A52,52 0 0 0 71.1,122.8 Z" fill="#ffffff" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="43.0" y="54.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#333" text-anchor="middle">free</text>
+<line x1="149.6" y1="69.8" x2="174.0" y2="40.7" stroke="#c84063" stroke-width="1.6"/>
+<text x="144.4" y="78.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="700" fill="#c84063" text-anchor="middle">A</text>
+<line x1="165.8" y1="109.0" x2="203.7" y2="112.3" stroke="#4f9a5c" stroke-width="1.6"/>
+<text x="157.9" y="111.3" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="700" fill="#4f9a5c" text-anchor="middle">B</text>
+<line x1="76.8" y1="120.7" x2="41.1" y2="133.7" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="84.3" y="121.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="700" fill="#2f5d9e" text-anchor="middle">W</text>
+<text x="120.0" y="108.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333" text-anchor="middle">4 KB ring</text>
+<text x="120.0" y="118.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#666" text-anchor="middle">32 768 bits</text>
+<text x="250.0" y="40.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#2f5d9e" text-anchor="start">W</text>
+<text x="264.0" y="40.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">RES_WPTR: byte write pointer. The firmware copies each frame's main data words to</text>
+<text x="264.0" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">0x3000_1000 + (W mod 4 KB).</text>
+<text x="250.0" y="68.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#c84063" text-anchor="start">A</text>
+<text x="264.0" y="68.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">bit reader A (CPU): BS_POS = start of part2 of a granule/channel; a load from BS_GET +</text>
+<text x="264.0" y="78.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">4·n returns the next n bits.</text>
+<text x="250.0" y="96.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#4f9a5c" text-anchor="start">B</text>
+<text x="264.0" y="96.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">bit reader B (Huffman): loaded from the descriptor (part3 start, part3 end) when the</text>
+<text x="264.0" y="106.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">HUFF command starts.</text>
+<text x="264.0" y="124.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">Frame n starts at W(n) − 8·main_data_begin bits. Space check: W − min(A, B) ≤ 4 096 − 4</text>
+<text x="264.0" y="134.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">bytes, else RES_FULL.</text>
+<text x="264.0" y="152.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">The two readers use the second port of the RAM in turn (B has priority); each keeps a</text>
+<text x="264.0" y="162.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#444" text-anchor="start">64-bit window, refilled 32 bits at a time.</text>
+</svg>

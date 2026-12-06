@@ -1,0 +1,52 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p..........."
+  },
+  {
+   "name": "pix_ce",
+   "wave": "010....10..."
+  },
+  {
+   "name": "x",
+   "wave": "=.....=.....",
+   "data": [
+    "x = 8c + 6",
+    "x = 8c + 7"
+   ]
+  },
+  {
+   "name": "text RAM rd",
+   "wave": "x.=x........",
+   "data": [
+    "cell c+1"
+   ]
+  },
+  {
+   "name": "font ROM rd",
+   "wave": "x..=x.......",
+   "data": [
+    "glyph row"
+   ]
+  },
+  {
+   "name": "shift reg load",
+   "wave": "0.......10.."
+  },
+  {
+   "name": "pixel",
+   "wave": "4.....5.....",
+   "data": [
+    "fg / bg / L1 / L0",
+    "next"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "text layer: the next cell and its glyph row are read during the last pixels of the current cell (6 clk_sys per pixel)"
+ }
+}

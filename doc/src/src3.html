@@ -1,0 +1,40 @@
+<div class="main">
+<h1 id="mp3">Layer III in Brief</h1>
+<p>This chapter recalls the parts of the Layer III format that shape the hardware, counts the work, and fixes the split between firmware and L3D and the fixed-point formats. It is not a substitute for ISO/IEC 11172-3; it names the steps the later chapters implement.</p>
+
+<h2 id="frames">Frames, granules and the bit reservoir</h2>
+<p>An MP3 file is a sequence of frames, each starting with a 32-bit header whose first 11 bits are ones ([[f_frame]]). The header gives the MPEG version, the bitrate, the sampling frequency, the padding bit and the channel mode; from them follows the frame length, 144 · bitrate / fs bytes plus padding for MPEG-1 (72 · bitrate / fs for MPEG-2 and 2.5). An optional 16-bit CRC follows, then the side information: 17 bytes (mono) or 32 bytes (stereo) for MPEG-1, 9 or 17 bytes for MPEG-2 and 2.5.</p>
+<p>An MPEG-1 frame holds two granules of 576 samples per channel; MPEG-2 and 2.5 frames hold one. For each granule and channel the side information gives <code>part2_3_length</code> (bits of scalefactors plus Huffman data), <code>big_values</code>, <code>global_gain</code>, <code>scalefac_compress</code>, the block type and window switching flags, the Huffman table selections and region boundaries, <code>subblock_gain</code>, <code>preflag</code>, <code>scalefac_scale</code> and <code>count1table_select</code>.</p>
+<fig id="f_frame" src="fig/frame.svg">Frame layout, header fields, the main data of one frame and the bit reservoir.</fig>
+<p>The main data of a frame does not have to sit in that frame. <code>main_data_begin</code> (9 bits in MPEG-1, 8 in MPEG-2) says how many bytes before the frame's side information end it starts, so a frame that compresses well leaves room that the next, harder frame can use. This bit reservoir holds at most 511 bytes from earlier frames, which together with the largest frame (1 441 bytes at 320 kbit/s and 32 kHz) sets the reservoir RAM at 2 KB minimum; L3D has 4 KB, so the firmware can copy one frame ahead without waiting.</p>
+
+<h2 id="chain">The decoding chain</h2>
+<p>[[f_chain]] shows the chain for one granule and channel, and who does each step in NanoMP3.</p>
+<fig id="f_chain" src="fig/chain.svg">The Layer III decoding chain and where each step runs.</fig>
+<ul>
+<li><b>Scalefactors</b> (part 2): up to 21 long-block or 3 × 12 short-block values with 0–4 bits each, coded by <code>scalefac_compress</code> (MPEG-1: 16 combinations of slen1/slen2, with reuse of groups in granule 1 through <code>scfsi</code>; MPEG-2: a 9-bit code with up to four partitions and the intensity-stereo variant for the right channel).</li>
+<li><b>Huffman decoding</b> (part 3): the big-values region holds pairs (x, y) coded with one of 32 tables (values up to 15, plus <i>linbits</i> extra bits for tables 16–31, giving up to 8 206), split into three regions with their own tables. The count1 region holds quadruples of values −1, 0, 1 coded with table A or B. The rest of the 576 lines is zero.</li>
+<li><b>Requantization</b>: xr = sign(is) · |is|<sup>4/3</sup> · 2<sup>q/4</sup>, where q combines <code>global_gain</code>, <code>subblock_gain</code>, the scalefactor of the band, <code>scalefac_scale</code> and the pre-emphasis table.</li>
+<li><b>Reordering</b>: short blocks are coded band by band and window by window; the IMDCT needs them subband by subband.</li>
+<li><b>Stereo processing</b>: M/S (L = (M + S)/√2, R = (M − S)/√2) and intensity stereo (both channels from the left channel with a ratio per band, above the last non-zero band of the right channel).</li>
+<li><b>Alias reduction</b>: eight butterflies across each of the 31 boundaries between the 32 subbands, for long blocks.</li>
+<li><b>IMDCT and windowing</b>: per subband, 18 frequency lines become 36 time samples (or three short transforms of 6 → 12), windowed according to the block type and overlapped with the previous granule's second half. Odd time samples of odd subbands are negated (frequency inversion).</li>
+<li><b>Polyphase synthesis</b>: for each of the 18 time slots, the 32 subband samples become 32 PCM samples through a 64-point matrixing and a 512-tap window.</li>
+</ul>
+
+<h2 id="split">Cost and the hardware/software split</h2>
+<p>[[f_cost]] counts the work per granule and channel for L3D with one multiply-accumulate per clock, and shows for comparison the firmware cycles of the steps that stay in software. The synthesis filterbank dominates, followed by the IMDCT; together they are 90 % of the arithmetic. Huffman decoding is cheap in hardware but expensive in software, because it is bit-serial: a PicoRV32 needs some 40 cycles per codeword, more than the whole rest of the front end.</p>
+<fig id="f_cost" src="fig/cost.svg">Estimated cycles per granule and channel, by step.</fig>
+<p>The split follows from this and from how irregular each step is:</p>
+<ul>
+<li><b>Firmware</b>: frame sync and header (rare, branchy), side information (bit fields, many cases), scalefactors (variable widths, reuse rules, LSF partitions), the gains per band (a table lookup and a few additions per band), the intensity-stereo ratios. All of this is per granule, not per line: about 2.5 k cycles per granule and channel.</li>
+<li><b>Hardware</b>: everything that touches the 576 lines. Requantization, stereo and alias reduction are cheap but per line; once the lines are in hardware there is no reason to bring them back.</li>
+</ul>
+<p>The interface between the two is a <b>descriptor</b> per granule and channel (Chapter 6): the Huffman parameters, the bit positions of part 3 in the reservoir, and a gain table with one entry per band, each holding the band's last line and its exponent q. The hardware never sees a scalefactor, and the firmware never sees a spectral line.</p>
+
+<h2 id="fixed">Fixed-point formats</h2>
+<p>A float decoder produces samples in [−1, 1). The intermediate values are larger: requantized lines and IMDCT outputs of loud but valid streams reach magnitudes of 2–4, and some encoders clip in ways that overshoot more. L3D therefore uses <b>s3.20</b> for all samples: 24 bits, a range of ±8 and a resolution of 2<sup>−20</sup>, about 120 dB below full scale and 30 dB below the 16-bit output quantization. Coefficients are 18 bits: <b>s0.17</b> for cosines and window values below 1, <b>s1.16</b> for the synthesis window (whose largest value is 1.144) and the requantizer's 2<sup>m/12</sup> table. Products are 42 bits and accumulate in 48 bits ([[f_mac]]); results are rounded to nearest and saturated, and every saturation increments a counter in L3D so that overflows are visible.</p>
+<fig id="f_mac" src="fig/mac.svg">The MAC datapath shared by every step of an engine, and the number formats.</fig>
+<p>ISO/IEC 11172-4 defines two compliance levels for decoders by comparing their output with a reference on a test bitstream: <i>full accuracy</i> requires an RMS error below 2<sup>−15</sup>/√12 of full scale and a maximum absolute error of 2<sup>−14</sup>; <i>limited accuracy</i> requires an RMS error below 2<sup>−11</sup>/√12. With a 24-bit data path the RTL's own rounding noise is far below these limits; the output is a 16-bit word, whose rounding alone already uses the full-accuracy RMS budget, so full accuracy is a target that depends on rounding the final sample correctly. Limited accuracy is guaranteed by margin. <code>tools/cmpwav.py</code> measures both on every test stream against a floating-point decoder (V-02).</p>
+<note><p>The rounding of the final PCM sample decides the full-accuracy test. SYN rounds to nearest and saturates; it does not truncate. (The TPDF dither option of the original plan was not implemented in v1.)</p></note>
+</div>

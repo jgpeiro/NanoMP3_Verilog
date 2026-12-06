@@ -1,0 +1,6 @@
+wait entries
+send ver
+wait OK
+send ls
+wait OK
+quit

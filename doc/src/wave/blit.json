@@ -1,0 +1,50 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p............."
+  },
+  {
+   "name": "cmd wr",
+   "wave": "010..........."
+  },
+  {
+   "name": "op",
+   "wave": "x3............",
+   "data": [
+    "FILL x 12..467, y 160..251, 0x0841"
+   ]
+  },
+  {
+   "name": "grant (P1)",
+   "wave": "0.1......0.1.."
+  },
+  {
+   "name": "sdram",
+   "wave": "x.=8888888=x=8",
+   "data": [
+    "ACT",
+    "WR",
+    "WR",
+    "WR",
+    "\u2026",
+    "\u2026",
+    "\u2026",
+    "WR",
+    "PRE",
+    "ACT",
+    "WR"
+   ]
+  },
+  {
+   "name": "BUSY",
+   "wave": "01............"
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "blitter FILL: one row per burst (\u2264 64 words, here 228), line fetch can take the port between rows"
+ }
+}

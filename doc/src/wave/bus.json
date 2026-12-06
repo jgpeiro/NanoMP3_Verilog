@@ -1,0 +1,47 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p.............."
+  },
+  {
+   "name": "mem_valid",
+   "wave": "01.01.0.1.....0"
+  },
+  {
+   "name": "mem_addr",
+   "wave": "x3.x4.x.5.....x",
+   "data": [
+    "RAM 0x0124",
+    "AUD.LEVEL",
+    "SDRAM 0x1018_0400"
+   ]
+  },
+  {
+   "name": "mem_ready",
+   "wave": "0.10.10.......1"
+  },
+  {
+   "name": "mem_rdata",
+   "wave": "x.3x.4x.......5",
+   "data": [
+    "insn",
+    "level",
+    "word"
+   ]
+  },
+  {
+   "name": "sdram port",
+   "wave": "x.......7.....x",
+   "data": [
+    "wait arbiter \u00b7 ACT \u00b7 tRCD \u00b7 RD \u00b7 CL 2 \u00b7 PRE"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "PicoRV32 native interface: RAM and I/O answer in the second clock, SDRAM after 6\u201314 clocks"
+ }
+}

@@ -1,0 +1,107 @@
+<div class="main">
+<h1 id="verif">Verification</h1>
+<p>A decoder is easy to get almost right: most bugs in a Layer III implementation produce music that sounds fine with small artefacts that nobody hears until a particular file triggers them. The verification is therefore built on exact comparisons, not on listening ([[f_verif]]).</p>
+<fig id="f_verif" src="fig/verif.svg">Verification flow: corpus, float reference, fixed-point model, RTL benches, checks.</fig>
+
+<h2 id="vstrategy">Strategy</h2>
+<ul>
+<li><b>The fixed-point model is the contract.</b> <code>tools/l3model.py</code> (Python with NumPy integer arithmetic) implements the decoder with the formats, rounding and saturation of this document, the same ROM contents (it generates them), and the same split: it consumes the same descriptors the firmware would write. It dumps every stage for every granule: Huffman values, xr after requantization, after stereo, after alias reduction, IMDCT outputs, overlap state, C[m] per slot and PCM.</li>
+<li><b>The model is checked against a float reference.</b> minimp3 (CC0, used only in the test bench) decodes the same files in floating point; the model must meet the ISO accuracy limits against it ([[fixed]]).</li>
+<li><b>The RTL is checked against the model, bit for bit.</b> Verilator benches feed L3D with the model's descriptors and reservoir contents and compare every stage at its memory interface.</li>
+<li><b>The firmware is checked against the model too.</b> The MP3 layer of the firmware is compiled for the PC (it has no hardware dependency apart from <code>hal_l3d</code>, which is replaced by a recorder) and must produce the same descriptors and commands as the model's front end.</li>
+</ul>
+
+<h2 id="vcorpus">Test corpus</h2>
+<p>The corpus covers every path: the ISO 11172-4 and 13818-4 compliance streams for Layer III; LAME encodes of a set of test signals and music excerpts at CBR 8, 32, 64, 128, 192, 320 kbit/s and VBR V0, V4, V9, for every sample rate, mono and stereo, forced M/S and forced L/R; streams with intensity stereo (from the compliance set and an encoder that can force it); streams with mixed blocks; files with ID3v1, ID3v2.2/2.3/2.4 tags, Xing and VBRI headers; and damaged files (V-05) made by flipping bits, truncating and splicing frames.</p>
+
+<h2 id="vlist">Verification items</h2>
+<tab id="t_vlist" cap="Verification items">
+<table>
+<tr><th style="width:10%">ID</th><th style="width:24%">Item</th><th>Method and pass criterion</th></tr>
+<tr><td>V-01</td><td>Format coverage</td><td>SoC bench plays every corpus file; PCM equal to the model's, sample for sample</td></tr>
+<tr><td>V-02</td><td>Accuracy</td><td>model vs float reference on the compliance streams: RMS &lt; 2<sup>−11</sup>/√12 (pass), &lt; 2<sup>−15</sup>/√12 with max error ≤ 2<sup>−14</sup> (target)</td></tr>
+<tr><td>V-03</td><td>Stage bit-exactness</td><td>L3D bench, every stage of every granule of the corpus equal to the model</td></tr>
+<tr><td>V-04</td><td>Engine corner cases</td><td>directed tests: linbits 13 with maximum values, count1 crossing part3 end, big_values 288, all block types and transitions, IS bounds per window, FLUSH and ZERO</td></tr>
+<tr><td>V-05</td><td>Robustness</td><td>10 000 damaged files: no hang (watchdog), no bus error, errors counted, playback continues</td></tr>
+<tr><td>V-06</td><td>Performance</td><td>CYC_SPE, CYC_SYN and the firmware's cycle counters within 20 % of the estimates of [[f_cost]]; L3D &lt; 15 % at 48 kHz</td></tr>
+<tr><td>V-07</td><td>Clicks and gaps</td><td>I2S monitor output around start, pause, seek, track change: no step larger than the music's own, gapless test album bit-continuous</td></tr>
+<tr><td>V-08</td><td>Storage</td><td>SD model with SDSC/SDHC behaviour and FAT16/FAT32 images from <code>mkfat.py</code>; on the board, a set of real cards</td></tr>
+<tr><td>V-09</td><td>Audio interface</td><td>I2S monitor decodes all formats and rates; on the board, a 1 kHz tone measured with a frequency counter: error &lt; 10 ppm with the MS5351</td></tr>
+<tr><td>V-10</td><td>Display and GUI</td><td>LCD monitor writes PNG frames; reference images of each page compared pixel by pixel; key sequences scripted</td></tr>
+<tr><td>V-11</td><td>Command interface</td><td><code>nanomp3ctl.py --run</code> scripts against the SoC bench (UART model) and the board</td></tr>
+<tr><td>V-12</td><td>Implementation</td><td>build report: LUT, BSRAM, timing at 54 MHz with positive slack in the open flow</td></tr>
+</table>
+</tab>
+
+<h2 id="vbench">Benches</h2>
+<p><b>L3D bench</b> (<code>tb/l3d</code>): L3D alone with a C++ driver that plays the role of the firmware from the model's recorded descriptors, commands and reservoir writes, and checks the spectral RAM after each command, the overlap and U RAM after each granule and the PCM stream. It runs a minute of audio in about a minute of simulation, so the whole corpus runs overnight. <b>SoC bench</b> (<code>tb/soc</code>): the whole SoC with the real firmware, an SD card model serving a FAT image, a UART model, an I2S monitor that writes WAV files and an LCD monitor that writes PNG frames; this is where the player, the GUI and the shell are tested, and where the LCD figures of this document will be regenerated from the RTL. <b>Unit benches</b> for the SDRAM controller (with a behavioural SDRAM model and random traffic on three ports), the PCM FIFO (two unrelated clocks, randomised ratios) and the SD block engine (CRC errors, timeouts).</p>
+
+<h2 id="bringup">Board bring-up</h2>
+<ol>
+<li>Shell over the UART, LEDs, keys (M1).</li>
+<li>SDRAM: walking ones, address-in-address, random fill and compare at 54 MHz; sweep the CLKOUTP phase and keep the middle of the passing range (M1).</li>
+<li>SD card: initialise, read sector 0, <code>ls</code> of the root (M2).</li>
+<li>LCD: test pattern, then text layer, then framebuffer with the blitter (M3).</li>
+<li>Audio: <code>clk</code> shows 22 579 and 24 576 edges per ms; <code>tone 1000</code> in each format to confirm the amplifier's format (assumption A1) (M4).</li>
+<li>Decoder: <code>bench</code> on a known file, compare the PCM hash with the model; then play (M6, M7).</li>
+</ol>
+
+<h1 id="impl">FPGA Implementation</h1>
+<h2 id="buildflow">Build flow</h2>
+<p>The primary flow is open source, as in the earlier Tang Nano 20K projects ([[f_build]]): Python generators write the ROM images, the RISC-V GCC builds the firmware into a hex image for the RAM banks, Yosys synthesises (<code>synth_gowin</code>), nextpnr-himbaechel places and routes for the GW2AR-18, Apicula packs the bitstream and openFPGALoader loads it into SRAM or flash. <code>tools/patch_bram.py</code> replaces the RAM initialisation in a packed bitstream, so a firmware change does not need a new place and route.</p>
+<fig id="f_build" src="fig/build.svg">Build flow.</fig>
+
+<h2 id="toolrisk">Primitives and the open flow</h2>
+<p>The RTL uses only generic Verilog-2005 plus four Gowin primitives behind wrapper modules: rPLL, the SDRAM pins of the GW2AR package, the BSRAM (inferred where possible, instantiated as single-port and dual-port SDPB/DPB in the wrappers) and the multipliers (inferred <code>*</code> in <code>l3d_mac.v</code>). Two of these are known weak points of the open flow on GW2A: some BSRAM byte-enable modes and some multiplier modes. The design avoids the first with byte-lane banks; for the second, <code>l3d_mac.v</code> has a parameter that replaces the DSP multiplier with a pipelined LUT multiplier (about 500 LUTs per MAC, two clocks of latency, the same throughput). If the open flow cannot reach the in-package SDRAM or close timing, the same sources build in Gowin EDA from a Tcl script.</p>
+
+<h2 id="timing">Timing</h2>
+<p>All paths are in the 54 MHz domain except the audio domain (at most 24.576 MHz) and the FIFO crossing, which is constrained as asynchronous. The long paths are known in advance: BSRAM output → multiplier → accumulator in the MACs (registered at the multiplier output), the Huffman walker (ROM output → window shift → next ROM address, kept to one 4-bit index and a 64-bit shifter), and the PicoRV32's ALU with the fast multiplier. The PicoRV32 SoC in the VVM project reached 80 MHz after routing; 54 MHz leaves margin for the decoder.</p>
+
+<h2 id="program">Programming the board</h2>
+<p><code>make load</code> writes the bitstream into the FPGA's SRAM for a quick test; <code>make flash</code> writes it to the external flash so that the player starts at power-on. The MS5351 setting (assumption A2) is a one-time step on the BL616 console, documented in the README and checked by the firmware at every start.</p>
+
+<h1 id="review">Design Review Notes and Risks</h1>
+<p>The table lists what a reviewer should look at first: the assumptions that the bring-up must confirm, the places where the budget is tight, and the decisions that could reasonably go another way.</p>
+<tab id="t_risks" cap="Review notes and risks">
+<table>
+<tr><th style="width:5%">#</th><th style="width:22%">Topic</th><th>Note and mitigation</th></tr>
+<tr><td>1</td><td>Open flow on GW2AR</td><td>In-package SDRAM pins, multiplier modes and BSRAM byte enables have open issues in Apicula. Mitigation: byte-lane banks, LUT multiplier option, Gowin EDA fallback; milestone M1 tests the SDRAM first.</td></tr>
+<tr><td>2</td><td>Amplifier and format</td><td>The board's amplifier is documented as a MAX98357A; Sipeed's example sends 16-bit words in 32-bit slots. The serializer supports three formats; M4 confirms which one sounds right with a tone.</td></tr>
+<tr><td>3</td><td>MS5351 dependency</td><td>Exact rates need a one-time BL616 setting. Without it the NCO fallback plays at the right average rate with 18.5 ns jitter. The System page and <code>clk</code> make the state visible.</td></tr>
+<tr><td>4</td><td>BSRAM budget</td><td>41 of 46 blocks, Huffman ROM size estimated. If it grows: reduce the PCM FIFO to 512 frames (−1 block), or store pow<sup>4/3</sup> for 0 … 511 only and interpolate above (−1 block).</td></tr>
+<tr><td>5</td><td>Firmware size</td><td>25.5 KB estimated for a 31 KB limit. If it grows: move shell help texts and the font-independent tables to SDRAM loaded from the card, drop LFN sorting, or add a 64 KB SDRAM code overlay for the shell.</td></tr>
+<tr><td>6</td><td>Accuracy</td><td>Full accuracy depends on the final rounding ([[fixed]]); limited accuracy has margin. Saturations are counted, so overflows are never silent.</td></tr>
+<tr><td>7</td><td>Intensity stereo</td><td>Needs the firmware between HUFF and STEREO. Rare in practice; costs a 2 k-cycle wait per granule.</td></tr>
+<tr><td>8</td><td>SD cards</td><td>SPI mode works with all SD cards, but some SDXC cards are slow to initialise; the 1 s ACMD41 timeout covers the specification. exFAT is not supported (A4).</td></tr>
+<tr><td>9</td><td>Free format, Layer I/II</td><td>Not supported; skipped with an event. Layer II would need a different synthesis input (a later extension: SYN is reusable).</td></tr>
+<tr><td>10</td><td>Pin sharing</td><td>The encoder shares LED 3–5 nets; HDMI shares the LCD pins and is unused.</td></tr>
+<tr><td>11</td><td>One MAC per engine</td><td>12.5 % load leaves margin; a second MAC in SYN is an easy speed-up if a later feature (e.g. resampling) needs time.</td></tr>
+<tr><td>12</td><td>CPU SDRAM latency</td><td>Directory sorting and tag parsing run from SDRAM data at 6–14 clocks per access; acceptable for a 1 000-file folder (≈ 0.2 s).</td></tr>
+</table>
+</tab>
+<h2 id="v2">Extensions for a second version</h2>
+<ul>
+<li>FLAC or WAV playback through AUD.PCM_W (WAV already works for test files) and an equalizer in the time domain for those.</li>
+<li>Album art from APIC frames as baseline JPEG, decoded by a small hardware IDCT added to the blitter.</li>
+<li>A USB mass-storage path to copy music without removing the card (the OpenUSB-FS IP and a PHY board on the header).</li>
+<li>Layer I and II decoding, reusing SYN.</li>
+</ul>
+
+<h1 id="plan">Project Plan</h1>
+<p>The plan builds the platform first, so that the decoder can be tested on the board as soon as it exists, and develops the model in parallel because both engines depend on it ([[f_plan]]). Each milestone ends with a test on the board or in the SoC bench.</p>
+<fig id="f_plan" src="fig/plan.svg">Milestones (weeks from the start of the RTL phase).</fig>
+<tab id="t_ms" cap="Milestones and their exit tests">
+<table>
+<tr><th style="width:7%">M</th><th style="width:40%">Content</th><th>Exit test</th></tr>
+<tr><td>M1</td><td>SoC skeleton, UART shell, GPIO, SDRAM</td><td>shell prompt; SDRAM test passes with margin on the clock phase</td></tr>
+<tr><td>M2</td><td>SD block engine, FatFs</td><td><code>ls</code> and file hash of a 10 MB file equal to the PC's</td></tr>
+<tr><td>M3</td><td>display, layers, blitter</td><td>test pattern, text page, gradient; LCD monitor PNGs match references</td></tr>
+<tr><td>M4</td><td>AUD, clock mux, formats</td><td>1 kHz tone, correct pitch and format; no click at start and stop</td></tr>
+<tr><td>M5</td><td><code>l3model.py</code>, generators</td><td>model meets V-02 on the compliance streams</td></tr>
+<tr><td>M6</td><td>SPE</td><td>V-03 for every SPE stage on the corpus</td></tr>
+<tr><td>M7</td><td>SYN</td><td>V-01, V-03 complete; first music on the board</td></tr>
+<tr><td>M8</td><td>player, GUI, visualizer</td><td>V-07, V-10, V-11</td></tr>
+<tr><td>M9</td><td>compliance, robustness, release</td><td>all V items; release with bitstream, firmware and this document updated with measured values</td></tr>
+</table>
+</tab>
+</div>

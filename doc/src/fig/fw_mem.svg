@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="130" viewBox="0 0 760 130">
+<rect x="0" y="0" width="760" height="130" fill="#ffffff"/>
+<rect x="10.0" y="20.0" width="589.7" height="40.0" rx="1" fill="#f7dbe2" stroke="#c84063" stroke-width="1"/>
+<text x="304.8" y="37.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#7a1c38" text-anchor="middle">.text + .rodata</text>
+<text x="304.8" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">≈ 25.5 KB</text>
+<rect x="599.7" y="20.0" width="46.2" height="40.0" rx="1" fill="#f5e7ba" stroke="#c7a443" stroke-width="1"/>
+<text x="622.8" y="37.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">.data/.bss</text>
+<text x="622.8" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">2 KB</text>
+<rect x="645.9" y="20.0" width="27.8" height="40.0" rx="1" fill="#f5e7ba" stroke="#c7a443" stroke-width="1"/>
+<text x="659.8" y="37.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">FatFs</text>
+<text x="659.8" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">FATFS + FIL + LFN</text>
+<rect x="673.7" y="20.0" width="76.3" height="40.0" rx="1" fill="#eeeeee" stroke="#9a9a9a" stroke-width="1"/>
+<text x="711.8" y="37.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="700" fill="#333333" text-anchor="middle">stack</text>
+<text x="711.8" y="50.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#555" text-anchor="middle">3.3 KB</text>
+<text x="10.0" y="14.0" font-family="'Roboto Mono', monospace" font-size="7" font-weight="400" fill="#666" text-anchor="start">0x0000_0000</text>
+<text x="750.0" y="14.0" font-family="'Roboto Mono', monospace" font-size="7" font-weight="400" fill="#666" text-anchor="end">0x0000_8000</text>
+<text x="10.0" y="80.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">RAM 32 KB (BSRAM, 1 clock wait): reset vector at 0x0, IRQ vector at 0x10. Budget estimate from comparable builds; the link map is checked</text>
+<text x="10.0" y="92.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="400" fill="#555" text-anchor="start">in CI against a 31 KB limit for text+data+bss. Everything large lives in SDRAM: sector cache, file read-ahead, directory cache, heap.</text>
+</svg>

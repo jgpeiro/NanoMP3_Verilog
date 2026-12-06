@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<defs><marker id="ah777777" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777777"/></marker></defs>
+<defs><marker id="ahc84063" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c84063"/></marker></defs>
+<defs><marker id="ah2f5d9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker></defs>
+<rect x="0" y="0" width="760" height="260" fill="#ffffff"/>
+<rect x="10.0" y="40.0" width="120.0" height="60.0" rx="3" fill="#fde3c8" stroke="#e39b4f" stroke-width="1.1"/>
+<text x="70.0" y="63.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7d420c" text-anchor="middle">bit window</text>
+<text x="70.0" y="75.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">64 bits, MSB = next bit</text>
+<text x="70.0" y="83.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">consume 0–32 / clock</text>
+<rect x="160.0" y="30.0" width="130.0" height="80.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="225.0" y="54.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">walker</text>
+<text x="225.0" y="66.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">node = table root</text>
+<text x="225.0" y="75.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">idx = peek(w) bits</text>
+<text x="225.0" y="83.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">entry = ROM[node + idx]</text>
+<text x="225.0" y="92.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">leaf? emit : node = ptr</text>
+<rect x="160.0" y="130.0" width="130.0" height="50.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="225.0" y="148.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">ROM entry (16 bit)</text>
+<text x="225.0" y="160.2" font-family="'Roboto Mono', monospace" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">leaf: 1 · len · x · y</text>
+<text x="225.0" y="168.6" font-family="'Roboto Mono', monospace" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">node: 0 · w · offset</text>
+<rect x="320.0" y="30.0" width="130.0" height="80.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="385.0" y="54.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">value stage</text>
+<text x="385.0" y="66.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">x ≥ 15: + linbits</text>
+<text x="385.0" y="75.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">sign bit per nonzero</text>
+<text x="385.0" y="83.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">pair → 2 values</text>
+<text x="385.0" y="92.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">quad → 4 values</text>
+<rect x="480.0" y="30.0" width="120.0" height="80.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="1.1"/>
+<text x="540.0" y="54.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#7a1c38" text-anchor="middle">region control</text>
+<text x="540.0" y="66.7" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line &lt; reg1: table t0</text>
+<text x="540.0" y="75.2" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line &lt; reg2: table t1</text>
+<text x="540.0" y="83.6" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">line &lt; 2·bv: table t2</text>
+<text x="540.0" y="92.1" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">then count1 A / B</text>
+<rect x="630.0" y="30.0" width="120.0" height="80.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="1.1"/>
+<text x="690.0" y="58.8" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#5e4a0e" text-anchor="middle">to requantizer</text>
+<text x="690.0" y="71.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">FIFO 4 × (line, is)</text>
+<text x="690.0" y="79.4" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">zero fill to 576</text>
+<text x="690.0" y="87.9" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#444" text-anchor="middle">NZ end per window</text>
+<path d="M130.0,70.0 L160.0,70.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M290.0,70.0 L320.0,70.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M450.0,70.0 L480.0,70.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M600.0,70.0 L630.0,70.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)"/>
+<path d="M225.0,110.0 L225.0,130.0" fill="none" stroke="#2f5d9e" stroke-width="1.3" marker-end="url(#ah2f5d9e)" marker-start="url(#ah2f5d9e)"/>
+<path d="M385.0,110.0 L385.0,140.0 L70.0,140.0 L70.0,100.0" fill="none" stroke="#c84063" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ahc84063)"/>
+<text x="330.0" y="136.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#c84063" text-anchor="middle">consumed bits</text>
+<path d="M540.0,110.0 L540.0,160.0 L290.0,160.0" fill="none" stroke="#777777" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ah777777)"/>
+<text x="415.0" y="156.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.3" font-weight="400" fill="#777777" text-anchor="middle">table root</text>
+<text x="10.0" y="196.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.5" font-weight="400" fill="#555" text-anchor="start" font-style="italic">example with illustrative codes: a 6-bit codeword resolved in two table steps</text>
+<rect x="10.0" y="204.0" width="240.0" height="34.0" rx="2" fill="#ffffff" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="18.0" y="217.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="700" fill="#333333" text-anchor="start">clock 1</text>
+<text x="18.0" y="230.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.6" font-weight="400" fill="#444" text-anchor="start">peek 4 bits 0010 → ROM[root + 2] = node, w = 2</text>
+<rect x="258.0" y="204.0" width="240.0" height="34.0" rx="2" fill="#f7dbe2" stroke="#c84063" stroke-width="0.8"/>
+<text x="266.0" y="217.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="700" fill="#7a1c38" text-anchor="start">clock 2</text>
+<text x="266.0" y="230.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.6" font-weight="400" fill="#444" text-anchor="start">peek 2 bits 11 → ROM[ptr + 3] = leaf, len 2, (x, y)</text>
+<rect x="506.0" y="204.0" width="240.0" height="34.0" rx="2" fill="#f5e7ba" stroke="#c7a443" stroke-width="0.8"/>
+<text x="514.0" y="217.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7" font-weight="700" fill="#5e4a0e" text-anchor="start">same clock</text>
+<text x="514.0" y="230.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.6" font-weight="400" fill="#444" text-anchor="start">consume 6 code bits + 2 sign bits (x ≠ 0, y ≠ 0)</text>
+</svg>

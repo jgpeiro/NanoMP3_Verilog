@@ -1,0 +1,52 @@
+{
+ "signal": [
+  {
+   "name": "clk_27",
+   "wave": "p.........|......."
+  },
+  {
+   "name": "pll_lock",
+   "wave": "0..1......|......."
+  },
+  {
+   "name": "por_cnt",
+   "wave": "=..=======|=.x....",
+   "data": [
+    "0",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "\u2026",
+    "2^15"
+   ]
+  },
+  {
+   "name": "rst_sys (sync)",
+   "wave": "1.........|..0...."
+  },
+  {
+   "name": "sdram_init",
+   "wave": "0.........|..1..0.",
+   "node": ".............a...b"
+  },
+  {
+   "name": "cpu resetn",
+   "wave": "0.........|.....1.",
+   "node": "................c"
+  }
+ ],
+ "edge": [
+  "a<->b 200 \u00b5s + PALL, 8\u00d7REF, MRS",
+  "b~>c release"
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "power-up: 2^15 clocks after PLL lock, then the SDRAM initialisation; the CPU starts when SDRAM is ready"
+ }
+}

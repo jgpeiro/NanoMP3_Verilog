@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250">
+<rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+<line x1="260.0" y1="20.0" x2="260.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="260.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w0</text>
+<line x1="307.0" y1="20.0" x2="307.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="307.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w1</text>
+<line x1="354.0" y1="20.0" x2="354.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="354.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w2</text>
+<line x1="401.0" y1="20.0" x2="401.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="401.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w3</text>
+<line x1="448.0" y1="20.0" x2="448.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="448.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w4</text>
+<line x1="495.0" y1="20.0" x2="495.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="495.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w5</text>
+<line x1="542.0" y1="20.0" x2="542.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="542.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w6</text>
+<line x1="589.0" y1="20.0" x2="589.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="589.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w7</text>
+<line x1="636.0" y1="20.0" x2="636.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="636.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w8</text>
+<line x1="683.0" y1="20.0" x2="683.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="683.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w9</text>
+<line x1="730.0" y1="20.0" x2="730.0" y2="238.0" stroke="#e5e5e5" stroke-width="0.6"/>
+<text x="730.0" y="15.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="6.5" font-weight="400" fill="#888" text-anchor="middle">w10</text>
+<text x="10.0" y="38.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#24562e" text-anchor="start">M1</text>
+<text x="34.0" y="38.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">SoC skeleton: CPU, RAM, UART shell, GPIO, SDRAM test</text>
+<rect x="260.0" y="28.0" width="94.0" height="15.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="0.9"/>
+<text x="10.0" y="61.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#24562e" text-anchor="start">M2</text>
+<text x="34.0" y="61.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">SD + FatFs: ls / cat over the shell</text>
+<rect x="354.0" y="51.0" width="70.5" height="15.0" rx="3" fill="#d8eedb" stroke="#6fae7a" stroke-width="0.9"/>
+<text x="10.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#1d4a80" text-anchor="start">M3</text>
+<text x="34.0" y="84.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">Display: timing, FB, text layer, blitter</text>
+<rect x="354.0" y="74.0" width="117.5" height="15.0" rx="3" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="10.0" y="107.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7d420c" text-anchor="start">M4</text>
+<text x="34.0" y="107.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">AUD: I2S, FIFO, clock mux, test tones</text>
+<rect x="424.5" y="97.0" width="70.5" height="15.0" rx="3" fill="#fde3c8" stroke="#e39b4f" stroke-width="0.9"/>
+<text x="10.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#5e4a0e" text-anchor="start">M5</text>
+<text x="34.0" y="130.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">l3model.py + table generators</text>
+<rect x="260.0" y="120.0" width="141.0" height="15.0" rx="3" fill="#f5e7ba" stroke="#c7a443" stroke-width="0.9"/>
+<text x="10.0" y="153.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#7a1c38" text-anchor="start">M6</text>
+<text x="34.0" y="153.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">SPE: reservoir, Huffman, requant, stereo, alias</text>
+<rect x="401.0" y="143.0" width="141.0" height="15.0" rx="3" fill="#f7dbe2" stroke="#c84063" stroke-width="0.9"/>
+<text x="10.0" y="176.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#382c6b" text-anchor="start">M7</text>
+<text x="34.0" y="176.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">SYN: IMDCT, synthesis, PCM port</text>
+<rect x="495.0" y="166.0" width="141.0" height="15.0" rx="3" fill="#e4dff0" stroke="#8d7fb8" stroke-width="0.9"/>
+<text x="10.0" y="199.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#1d4a80" text-anchor="start">M8</text>
+<text x="34.0" y="199.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">player + GUI pages + visualizer</text>
+<rect x="565.5" y="189.0" width="117.5" height="15.0" rx="3" fill="#dbe8f6" stroke="#6c9bd2" stroke-width="0.9"/>
+<text x="10.0" y="222.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="8" font-weight="700" fill="#333333" text-anchor="start">M9</text>
+<text x="34.0" y="222.0" font-family="Roboto, 'Roboto', Arial, sans-serif" font-size="7.2" font-weight="400" fill="#333" text-anchor="start">compliance, board tests, release</text>
+<rect x="659.5" y="212.0" width="70.5" height="15.0" rx="3" fill="#eeeeee" stroke="#9a9a9a" stroke-width="0.9"/>
+</svg>

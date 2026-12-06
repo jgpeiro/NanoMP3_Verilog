@@ -1,0 +1,48 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p.........."
+  },
+  {
+   "name": "cmd",
+   "wave": "3=5=.6=4=..",
+   "data": [
+    "ACT",
+    "NOP",
+    "WR",
+    "NOP",
+    "PRE",
+    "NOP",
+    "REF",
+    "NOP"
+   ]
+  },
+  {
+   "name": "DQ",
+   "wave": "z.5z.......",
+   "data": [
+    "data"
+   ]
+  },
+  {
+   "name": "DQM",
+   "wave": "=.5=.......",
+   "data": [
+    "F",
+    "0010",
+    "F"
+   ]
+  },
+  {
+   "name": "cpu ready",
+   "wave": "0.10......."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "CPU byte write (DQM) acknowledged at WR; tWR 2 and tRP 2 run in the background; refresh fits between bursts"
+ }
+}

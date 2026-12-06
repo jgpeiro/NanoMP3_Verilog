@@ -1,0 +1,41 @@
+{
+ "signal": [
+  {
+   "name": "line",
+   "wave": "2.|3.|4.|5.|2.",
+   "data": [
+    "0",
+    "10",
+    "12",
+    "284",
+    "0"
+   ]
+  },
+  {
+   "name": "LCD_VS",
+   "wave": "0.|1.|..|..|0."
+  },
+  {
+   "name": "active",
+   "wave": "0.|..|1.|0.|.."
+  },
+  {
+   "name": "FB_BASE latch",
+   "wave": "10|..|..|..|10"
+  },
+  {
+   "name": "VIS update",
+   "wave": "0.|..|..|10|.."
+  },
+  {
+   "name": "IRQ vsync",
+   "wave": "0.|..|..|10|.."
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "one frame: 286 lines = 16.7 ms, 59.9 Hz; buffers swap and bars decay at the start of the vertical blank"
+ }
+}

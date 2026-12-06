@@ -1,0 +1,82 @@
+{
+ "signal": [
+  {
+   "name": "clk_sys",
+   "wave": "p.........."
+  },
+  {
+   "name": "in_valid",
+   "wave": "01......0.."
+  },
+  {
+   "name": "line",
+   "wave": "x3333333x..",
+   "data": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41"
+   ]
+  },
+  {
+   "name": "band b",
+   "wave": "x4.5.....x.",
+   "data": [
+    "b 6 (end 36)",
+    "b 7, q = \u221251"
+   ]
+  },
+  {
+   "name": "pow43 rd",
+   "wave": "x.=======x.",
+   "data": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "MAC",
+   "wave": "x..8888888x",
+   "data": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "xr_we",
+   "wave": "0...1......"
+  },
+  {
+   "name": "xr (s3.20)",
+   "wave": "x...9999999",
+   "data": [
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41"
+   ]
+  }
+ ],
+ "config": {
+  "hscale": 1
+ },
+ "head": {
+  "text": "requantizer: one line per clock, three-stage pipeline (ROM read, multiply, shift/round/write)"
+ }
+}
